@@ -508,3 +508,19 @@ a.float-card:hover { transform: translateY(-2px); }
   .product { padding: 24px; }
   .product-rows > div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* experience: bullets + earlier career */
+.t-points { display: grid; gap: 6px; margin-top: 10px; }
+.t-points li { position: relative; padding-left: 18px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.t-points li::before { content: ""; position: absolute; left: 0; top: .65em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.earlier { margin-top: 48px; }
+.earlier .mono-label { display: block; margin-bottom: 14px; }
+.earlier ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.earlier li { display: grid; gap: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.earlier .t-date { font-size: 12px; }
+.earlier strong { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.e-company { font-size: 14px; color: var(--ink); }
+.e-detail { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.cv-earlier h3 { font-size: 13px; margin: 10px 0 4px; }
+.cv-earlier ul { margin: 0; }
+.cv-earlier li { font-size: 12px; }

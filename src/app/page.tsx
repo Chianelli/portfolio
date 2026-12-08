@@ -2,42 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import data from "../data/online-retail.json";
 import ProjectShowcase from "./ProjectShowcase";
+import { earlier, experience } from "../data/experience";
 import { Arrow, EMAIL, GITHUB, LINKEDIN, SiteFooter, SiteHeader, Spark } from "./site";
 
-const experience = [
-  {
-    date: "2026 — Present",
-    role: "Commercial & Market Intelligence Analyst",
-    company: "Frescatto",
-    sector: "Food industry",
-    detail: "Commercial targets, performance indicators, market intelligence and reporting automation for the sales organisation.",
-    tags: ["Targets", "Market intelligence", "Automation"],
-  },
-  {
-    date: "2024 — 2026",
-    role: "Market Intelligence Analyst",
-    company: "Betunel",
-    sector: "Industrial",
-    detail: "Business performance analysis, forecasting, KPI design and management reporting for leadership.",
-    tags: ["Forecasting", "KPIs", "Reporting"],
-  },
-  {
-    date: "2022 — 2024",
-    role: "Commercial Performance Analyst",
-    company: "Limppano S/A",
-    sector: "FMCG",
-    detail: "Sales performance tracking, dashboards, incentive programmes and data quality across the commercial team.",
-    tags: ["Dashboards", "Incentives", "Data quality"],
-  },
-  {
-    date: "2020 — 2022",
-    role: "Senior Business Performance Analyst",
-    company: "Blume Alimentos",
-    sector: "Food industry",
-    detail: "Commercial KPIs, financial results, profitability analysis and business scenarios.",
-    tags: ["Profitability", "Scenarios", "Finance"],
-  },
-];
 
 const products = [
   {
@@ -199,12 +166,25 @@ export default function Home() {
                 <div className="t-body">
                   <h3>{e.role}</h3>
                   <p className="t-company">{e.company} <span>· {e.sector}</span></p>
-                  <p className="t-detail">{e.detail}</p>
+                  <ul className="t-points">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
                 </div>
                 <ul className="t-tags">{e.tags.map((t) => <li key={t}>{t}</li>)}</ul>
               </li>
             ))}
           </ol>
+          <div className="earlier">
+            <p className="mono-label">Earlier career · 2011 — 2020</p>
+            <ul>
+              {earlier.map((e) => (
+                <li key={e.company}>
+                  <span className="t-date">{e.date}</span>
+                  <strong>{e.role}</strong>
+                  <span className="e-company">{e.company}</span>
+                  <span className="e-detail">{e.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* PROCESS */}
@@ -280,8 +260,9 @@ export default function Home() {
             </p>
             <dl className="edu">
               <div><dt>MBA, Business Management &amp; Information Systems</dt><dd>Universidade Federal Fluminense (UFF)</dd></div>
-              <div><dt>Bachelor&apos;s degree, Business Administration</dt><dd>Brazil</dd></div>
-              <div><dt>Languages</dt><dd>Portuguese (native) · English (studying in Ireland from 2027)</dd></div>
+              <div><dt>Bachelor&apos;s degree, Business Administration</dt><dd>Universidade Estácio de Sá</dd></div>
+              <div><dt>Certifications</dt><dd>Scrum Foundation Professional Certificate (SFPC) · Data Analyst</dd></div>
+              <div><dt>Languages</dt><dd>Portuguese (native) · English (A2, studying in Ireland from 2027)</dd></div>
             </dl>
           </div>
         </section>

@@ -48,7 +48,7 @@ const products = [
     solution: "Online football manager game for Brazil.",
     role: "Co-founder — product, game design and data",
     desc: "A free retro football manager in the browser: run a club from Brazil's Série A–D or Europe, set tactics, trade players and play leagues and cups — solo or in the Resenha multiplayer.",
-    metric: "3,434 signups in 12 months · 84 paying Pro subscribers (2.4%)",
+    metric: "4,400 signups in 12 months · 86 paying Pro subscribers",
     tags: ["Freemium subscription", "Multiplayer", "Lifecycle emails", "Conversion funnel"],
     stack: ["Claude", "ChatGPT"],
   },

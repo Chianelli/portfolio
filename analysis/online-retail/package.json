@@ -1,0 +1,11 @@
+{
+  "name": "online-retail-analysis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "analyse": "node --max-old-space-size=6000 analyse.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

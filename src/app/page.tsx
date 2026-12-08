@@ -69,7 +69,8 @@ export default function Home() {
             </p>
             <div className="hero-cta">
               <a className="btn btn-ink" href="#projects">View projects <Arrow dir="s" /></a>
-              <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
+              <a className="btn btn-ghost" href="/luan-chianelli-cv.pdf" target="_blank" rel="noopener">Download CV <Arrow dir="s" /></a>
+              <a className="link hero-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
             </div>
             <dl className="hero-facts">
               <div><dt>Experience</dt><dd>10+ yrs</dd></div>
@@ -149,26 +150,11 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PROCESS */}
-        <section className="process">
-          <div className="shell">
-            <div className="section-head on-dark">
-              <p className="kicker">02 — How I work</p>
-              <h2>Less dashboard noise,<br />more <em>decisions.</em></h2>
-            </div>
-            <ol className="steps">
-              {steps.map(([n, t, d]) => (
-                <li key={n}><span className="step-n">{n}</span><h3>{t}</h3><p>{d}</p></li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         {/* EXPERIENCE */}
         <section id="experience" className="section shell">
           <div className="section-head split">
             <div>
-              <p className="kicker">03 — Experience</p>
+              <p className="kicker">02 — Experience</p>
               <h2>A decade inside<br /><em>commercial</em> teams.</h2>
             </div>
             <a className="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Full history on LinkedIn <Arrow /></a>
@@ -186,6 +172,21 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* PROCESS */}
+        <section className="process">
+          <div className="shell">
+            <div className="section-head on-dark">
+              <p className="kicker">03 — How I work</p>
+              <h2>Less dashboard noise,<br />more <em>decisions.</em></h2>
+            </div>
+            <ol className="steps">
+              {steps.map(([n, t, d]) => (
+                <li key={n}><span className="step-n">{n}</span><h3>{t}</h3><p>{d}</p></li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* SKILLS */}
@@ -261,6 +262,7 @@ export default function Home() {
             <p className="auth"><span className="pulse" /> Work authorisation: Stamp 2 — up to 20 hrs/week, full-time during holiday periods</p>
             <div className="contact-row">
               <a className="btn btn-accent" href={`mailto:${EMAIL}`}>{EMAIL} <Arrow /></a>
+              <a className="btn btn-outline-light" href="/luan-chianelli-cv.pdf" target="_blank" rel="noopener">Download CV <Arrow dir="s" /></a>
               <a className="btn btn-outline-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
               <a className="btn btn-outline-light" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>
             </div>

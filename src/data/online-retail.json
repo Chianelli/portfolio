@@ -1,0 +1,334 @@
+{
+  "source": "Online Retail II — UCI Machine Learning Repository (Chen, 2019). UK-based online giftware retailer, many customers are wholesalers.",
+  "period": {
+    "from": "2009-12-01",
+    "to": "2011-12-09",
+    "partialMonthExcluded": "2011-12"
+  },
+  "cleaning": {
+    "rawRows": 1067371,
+    "cancelledRows": 19104,
+    "badQtyPrice": 6019,
+    "nonProduct": 4496,
+    "duplicates": 34337,
+    "kept": 1003415,
+    "removedShare": 0.0599
+  },
+  "kpis": {
+    "revenue": 19645066,
+    "orders": 39516,
+    "customers": 5852,
+    "countries": 43,
+    "products": 4731,
+    "cancellationRate": 0.0352,
+    "guestRevenueShare": 0.1312,
+    "yoyGrowth": 0.025,
+    "windowRevenue": [
+      9397714,
+      9632854
+    ],
+    "q4Share": [
+      0.3611,
+      0.372
+    ],
+    "ukShare": 0.8553,
+    "intlGrowth": 0.1208,
+    "ukGrowth": 0.0094,
+    "top10CustomerShare": 0.6121,
+    "rfmCustomers": 4266,
+    "peakHour": 12
+  },
+  "monthly": [
+    {
+      "month": "2009-12",
+      "revenue": 798119,
+      "orders": 1666,
+      "customers": 951,
+      "aov": 479
+    },
+    {
+      "month": "2010-01",
+      "revenue": 612365,
+      "orders": 1049,
+      "customers": 701,
+      "aov": 584
+    },
+    {
+      "month": "2010-02",
+      "revenue": 537927,
+      "orders": 1189,
+      "customers": 771,
+      "aov": 452
+    },
+    {
+      "month": "2010-03",
+      "revenue": 761749,
+      "orders": 1647,
+      "customers": 1051,
+      "aov": 463
+    },
+    {
+      "month": "2010-04",
+      "revenue": 646452,
+      "orders": 1435,
+      "customers": 939,
+      "aov": 450
+    },
+    {
+      "month": "2010-05",
+      "revenue": 643586,
+      "orders": 1484,
+      "customers": 965,
+      "aov": 434
+    },
+    {
+      "month": "2010-06",
+      "revenue": 696651,
+      "orders": 1612,
+      "customers": 1034,
+      "aov": 432
+    },
+    {
+      "month": "2010-07",
+      "revenue": 633079,
+      "orders": 1507,
+      "customers": 924,
+      "aov": 420
+    },
+    {
+      "month": "2010-08",
+      "revenue": 674193,
+      "orders": 1402,
+      "customers": 910,
+      "aov": 481
+    },
+    {
+      "month": "2010-09",
+      "revenue": 869277,
+      "orders": 1789,
+      "customers": 1136,
+      "aov": 486
+    },
+    {
+      "month": "2010-10",
+      "revenue": 1094564,
+      "orders": 2244,
+      "customers": 1492,
+      "aov": 488
+    },
+    {
+      "month": "2010-11",
+      "revenue": 1429752,
+      "orders": 2719,
+      "customers": 1606,
+      "aov": 526
+    },
+    {
+      "month": "2010-12",
+      "revenue": 775715,
+      "orders": 1550,
+      "customers": 884,
+      "aov": 500
+    },
+    {
+      "month": "2011-01",
+      "revenue": 670439,
+      "orders": 1081,
+      "customers": 739,
+      "aov": 620
+    },
+    {
+      "month": "2011-02",
+      "revenue": 507867,
+      "orders": 1093,
+      "customers": 757,
+      "aov": 465
+    },
+    {
+      "month": "2011-03",
+      "revenue": 689842,
+      "orders": 1440,
+      "customers": 973,
+      "aov": 479
+    },
+    {
+      "month": "2011-04",
+      "revenue": 515470,
+      "orders": 1235,
+      "customers": 853,
+      "aov": 417
+    },
+    {
+      "month": "2011-05",
+      "revenue": 740021,
+      "orders": 1668,
+      "customers": 1054,
+      "aov": 444
+    },
+    {
+      "month": "2011-06",
+      "revenue": 737684,
+      "orders": 1525,
+      "customers": 990,
+      "aov": 484
+    },
+    {
+      "month": "2011-07",
+      "revenue": 688253,
+      "orders": 1452,
+      "customers": 946,
+      "aov": 474
+    },
+    {
+      "month": "2011-08",
+      "revenue": 724308,
+      "orders": 1339,
+      "customers": 933,
+      "aov": 541
+    },
+    {
+      "month": "2011-09",
+      "revenue": 1028345,
+      "orders": 1818,
+      "customers": 1259,
+      "aov": 566
+    },
+    {
+      "month": "2011-10",
+      "revenue": 1103331,
+      "orders": 2005,
+      "customers": 1361,
+      "aov": 550
+    },
+    {
+      "month": "2011-11",
+      "revenue": 1451579,
+      "orders": 2751,
+      "customers": 1660,
+      "aov": 528
+    }
+  ],
+  "countries": [
+    {
+      "country": "United Kingdom",
+      "revenue": 16802224,
+      "share": 0.8553
+    },
+    {
+      "country": "EIRE",
+      "revenue": 623414,
+      "share": 0.0317
+    },
+    {
+      "country": "Netherlands",
+      "revenue": 549773,
+      "share": 0.028
+    },
+    {
+      "country": "Germany",
+      "revenue": 383289,
+      "share": 0.0195
+    },
+    {
+      "country": "France",
+      "revenue": 311090,
+      "share": 0.0158
+    },
+    {
+      "country": "Australia",
+      "revenue": 167800,
+      "share": 0.0085
+    },
+    {
+      "country": "Spain",
+      "revenue": 97767,
+      "share": 0.005
+    },
+    {
+      "country": "Switzerland",
+      "revenue": 94025,
+      "share": 0.0048
+    }
+  ],
+  "otherCountriesRevenue": 615684,
+  "segments": [
+    {
+      "segment": "Champions",
+      "customers": 1127,
+      "customerShare": 0.2642,
+      "revenue": 5568975,
+      "revenueShare": 0.6594,
+      "avgRecencyDays": 13
+    },
+    {
+      "segment": "Loyal",
+      "customers": 816,
+      "customerShare": 0.1913,
+      "revenue": 1330899,
+      "revenueShare": 0.1576,
+      "avgRecencyDays": 37
+    },
+    {
+      "segment": "New / promising",
+      "customers": 283,
+      "customerShare": 0.0663,
+      "revenue": 101878,
+      "revenueShare": 0.0121,
+      "avgRecencyDays": 19
+    },
+    {
+      "segment": "Needs attention",
+      "customers": 334,
+      "customerShare": 0.0783,
+      "revenue": 145659,
+      "revenueShare": 0.0172,
+      "avgRecencyDays": 52
+    },
+    {
+      "segment": "At risk",
+      "customers": 616,
+      "customerShare": 0.1444,
+      "revenue": 788409,
+      "revenueShare": 0.0934,
+      "avgRecencyDays": 134
+    },
+    {
+      "segment": "Hibernating",
+      "customers": 1090,
+      "customerShare": 0.2555,
+      "revenue": 509636,
+      "revenueShare": 0.0603,
+      "avgRecencyDays": 210
+    }
+  ],
+  "weekday": [
+    {
+      "day": "Mon",
+      "revenue": 3417095
+    },
+    {
+      "day": "Tue",
+      "revenue": 3880421
+    },
+    {
+      "day": "Wed",
+      "revenue": 3375046
+    },
+    {
+      "day": "Thu",
+      "revenue": 4010545
+    },
+    {
+      "day": "Fri",
+      "revenue": 3166996
+    },
+    {
+      "day": "Sat",
+      "revenue": 9803
+    },
+    {
+      "day": "Sun",
+      "revenue": 1785159
+    }
+  ]
+}

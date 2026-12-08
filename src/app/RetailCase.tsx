@@ -77,7 +77,7 @@ function TrendChart({ data }: { data: Data }) {
         </defs>
         {/* Sep–Nov peak-season bands */}
         {rows.map((r, i) => /-(09|10|11)$/.test(r.month) ? (
-          <rect key={`b${i}`} x={x(i) - step / 2} y={P.t} width={step} height={H - P.t - P.b} className="season" />
+          <rect key={`b${i}`} x={Math.max(P.l, x(i) - step / 2)} y={P.t} width={Math.min(W - P.r, x(i) + step / 2) - Math.max(P.l, x(i) - step / 2)} height={H - P.t - P.b} className="season" />
         ) : null)}
         {ticks.map((t, i) => (
           <g key={i}>
@@ -163,23 +163,11 @@ export default function RetailCase({ data }: { data: Data }) {
   ] as const;
 
   return (
-    <article className="case" aria-labelledby="case-title">
-      <header className="case-head">
-        <div>
-          <span className="tag tag-live">Case study 01 · Retail analytics</span>
-          <h3 id="case-title">Where does a UK online retailer&apos;s growth really come from?</h3>
-          <p>
-            Two years of transactions from a UK giftware e-commerce business (many customers are wholesalers). The brief:
-            explain the flat top-line, find who drives revenue, and suggest where the commercial team should focus next.
-          </p>
-        </div>
-        <dl className="case-meta">
-          <div><dt>Data</dt><dd>{nf.format(c.rawRows)} invoice lines</dd></div>
-          <div><dt>Period</dt><dd>Dec 2009 – Dec 2011</dd></div>
-          <div><dt>Methods</dt><dd>Cleaning, KPI trends, RFM</dd></div>
-          <div><dt>Built with</dt><dd>Node.js, custom SVG charts</dd></div>
-        </dl>
-      </header>
+    <article className="case" aria-label="Online retail case study">
+      <div className="case-step">
+        <span className="step-badge">1</span>
+        <div><h3>The dataset at a glance</h3><p>Totals for the retailer in the public dataset after cleaning — not figures from my employers.</p></div>
+      </div>
 
       <div className="kpis">
         <div><span>Net revenue</span><strong>{money(k.revenue)}</strong></div>
@@ -189,11 +177,21 @@ export default function RetailCase({ data }: { data: Data }) {
         <div><span>Year-on-year</span><strong className="up">+{pct(k.yoyGrowth)}</strong></div>
       </div>
 
+      <div className="case-step">
+        <span className="step-badge">2</span>
+        <div><h3>Analysis</h3><p>Hover or tap the charts to explore the numbers.</p></div>
+      </div>
+
       <TrendChart data={data} />
 
       <div className="case-grid">
         <Countries data={data} />
         <Segments data={data} />
+      </div>
+
+      <div className="case-step">
+        <span className="step-badge">3</span>
+        <div><h3>Method &amp; recommendations</h3><p>How the data was prepared and what the business should do next.</p></div>
       </div>
 
       <div className="case-grid case-grid-text">

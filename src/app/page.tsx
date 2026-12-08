@@ -1,17 +1,7 @@
+import Link from "next/link";
 import Image from "next/image";
-import RetailCase from "./RetailCase";
 import data from "../data/online-retail.json";
-
-const LINKEDIN = "https://www.linkedin.com/in/luan-chianelli/";
-const GITHUB = "https://github.com/Chianelli";
-const EMAIL = "chianelli07@gmail.com";
-
-const nav = [
-  ["Work", "#work"],
-  ["Experience", "#experience"],
-  ["Skills", "#skills"],
-  ["About", "#about"],
-] as const;
+import { Arrow, EMAIL, GITHUB, LINKEDIN, SiteFooter, SiteHeader, Spark } from "./site";
 
 const experience = [
   {
@@ -55,28 +45,12 @@ const steps = [
   ["04", "Recommend", "Translate findings into actions, owners and the next metric to watch."],
 ];
 
-function Arrow({ dir = "ne" }: { dir?: "ne" | "e" | "s" }) {
-  const ch = dir === "e" ? "→" : dir === "s" ? "↓" : "↗";
-  return <span className="arrow" aria-hidden="true">{ch}</span>;
-}
 
 export default function Home() {
-  const k = data.kpis;
+  const revenue = data.monthly.map((m) => m.revenue);
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <header className="nav">
-        <div className="shell nav-inner">
-          <a className="brand" href="#top" aria-label="Luan Chianelli, back to top">
-            <span className="brand-mark">LC</span>
-            <span className="brand-name">Luan Chianelli</span>
-          </a>
-          <nav aria-label="Main">
-            {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-          </nav>
-          <a className="btn btn-sm btn-ink" href="#contact">Contact <Arrow dir="e" /></a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         {/* HERO */}
@@ -94,7 +68,7 @@ export default function Home() {
               use every week. Moving to Ireland in April 2027.
             </p>
             <div className="hero-cta">
-              <a className="btn btn-ink" href="#work">View case study <Arrow dir="s" /></a>
+              <a className="btn btn-ink" href="#projects">View projects <Arrow dir="s" /></a>
               <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
             </div>
             <dl className="hero-facts">
@@ -113,18 +87,12 @@ export default function Home() {
               <span className="mono-label">Arriving April 2027</span>
               <strong>Ireland <span className="flag" aria-hidden="true"><i /><i /><i /></span></strong>
             </div>
-            <div className="float-card fc-bottom">
-              <span className="mono-label">Latest case · retail</span>
-              <strong>£{(k.revenue / 1e6).toFixed(1)}M</strong>
-              <small>{(data.cleaning.rawRows / 1e6).toFixed(2)}M rows analysed</small>
-              <svg viewBox="0 0 120 34" className="spark" aria-hidden="true">
-                <polyline
-                  fill="none"
-                  strokeWidth="2"
-                  points={data.monthly.map((m, i) => `${(i / (data.monthly.length - 1)) * 120},${32 - (m.revenue / 1500000) * 30}`).join(" ")}
-                />
-              </svg>
-            </div>
+            <Link className="float-card fc-bottom" href="/projects/online-retail/">
+              <span className="mono-label">Featured project</span>
+              <strong>Retail sales analysis</strong>
+              <small>Public dataset · 1M+ rows</small>
+              <Spark values={revenue} />
+            </Link>
           </figure>
         </section>
 
@@ -138,26 +106,45 @@ export default function Home() {
           </div>
         </section>
 
-        {/* WORK */}
-        <section id="work" className="section shell">
-          <div className="section-head">
-            <p className="kicker">01 — Selected work</p>
-            <h2>Case studies that start<br />with a <em>business question.</em></h2>
+        {/* PROJECTS */}
+        <section id="projects" className="section shell">
+          <div className="section-head split">
+            <div>
+              <p className="kicker">01 — Portfolio projects</p>
+              <h2>Projects that start<br />with a <em>business question.</em></h2>
+            </div>
+            <p className="head-note">Self-directed analyses built on public datasets — never employer data.</p>
           </div>
-          <RetailCase data={data} />
-
-          <div className="next-cases">
-            <article className="mini-case">
-              <span className="mono-label">In progress</span>
-              <h3>Pricing &amp; profitability</h3>
-              <p>Margin by segment, country and discount band — where is revenue growing but profit is not?</p>
-              <span className="tag">Power BI · Financial sample</span>
+          <div className="projects">
+            <Link className="project project-live" href="/projects/online-retail/">
+              <div className="project-visual">
+                <span className="project-status">Case study</span>
+                <Spark values={revenue} className="project-spark" />
+                <span className="project-chips"><i>Trend</i><i>Markets</i><i>RFM</i></span>
+              </div>
+              <div className="project-body">
+                <span className="mono-label">Retail analytics · UCI Online Retail II</span>
+                <h3>Where does an online retailer&apos;s growth really come from?</h3>
+                <p>Cleaning and analysing 1M+ transactions from a UK e-commerce business to explain a flat top line, find who drives revenue and recommend where to focus.</p>
+                <ul className="project-tags"><li>Data cleaning</li><li>KPI trends</li><li>Customer segmentation</li><li>Data storytelling</li></ul>
+                <span className="project-link">Read the case study <Arrow dir="e" /></span>
+              </div>
+            </Link>
+            <article className="project project-soon">
+              <div className="project-visual soft"><span className="project-status">In progress</span></div>
+              <div className="project-body">
+                <span className="mono-label">Finance · Power BI</span>
+                <h3>Pricing &amp; profitability</h3>
+                <p>Margin by segment, country and discount band — where is revenue growing but profit is not?</p>
+              </div>
             </article>
-            <article className="mini-case">
-              <span className="mono-label">Planned</span>
-              <h3>Sales forecasting</h3>
-              <p>A simple, explainable monthly forecast with seasonality — and how wrong it is allowed to be.</p>
-              <span className="tag">SQL · Python</span>
+            <article className="project project-soon">
+              <div className="project-visual soft"><span className="project-status">Planned</span></div>
+              <div className="project-body">
+                <span className="mono-label">Forecasting · SQL &amp; Python</span>
+                <h3>Sales forecasting</h3>
+                <p>A simple, explainable monthly forecast with seasonality — and how wrong it is allowed to be.</p>
+              </div>
             </article>
           </div>
         </section>
@@ -281,11 +268,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer shell">
-        <span>© 2026 Luan Chianelli</span>
-        <span>Ireland from April 2027 · Built with Next.js</span>
-        <a href="#top">Back to top ↑</a>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

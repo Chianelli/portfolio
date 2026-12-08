@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 // which GitHub Pages publishes (see .github/workflows/deploy.yml).
 const nextConfig: NextConfig = {
   output: "export",
+  trailingSlash: true,
   images: { unoptimized: true },
   turbopack: {
     rules: {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import data from "../data/online-retail.json";
+import ProjectShowcase from "./ProjectShowcase";
 import { Arrow, EMAIL, GITHUB, LINKEDIN, SiteFooter, SiteHeader, Spark } from "./site";
 
 const experience = [
@@ -35,33 +36,6 @@ const experience = [
     sector: "Food industry",
     detail: "Commercial KPIs, financial results, profitability analysis and business scenarios.",
     tags: ["Profitability", "Scenarios", "Finance"],
-  },
-];
-
-const products = [
-  {
-    name: "RetroFoot",
-    logo: "/logos/retrofoot.webp",
-    url: "https://www.retrofoot.com.br",
-    domain: "retrofoot.com.br",
-    solution: "Online football manager game for Brazil.",
-    role: "Co-founder — product, game design and data",
-    desc: "A free retro football manager in the browser: run a club from Brazil's Série A–D or Europe, set tactics, trade players and play leagues and cups — solo or in the Resenha multiplayer.",
-    metric: "3,434 signups in 12 months · 84 paying Pro subscribers (2.4%)",
-    tags: ["Freemium subscription", "Multiplayer", "Lifecycle emails", "Conversion funnel"],
-    stack: ["Claude", "ChatGPT"],
-  },
-  {
-    name: "Quiz Arena Brasil",
-    logo: "/logos/quizarena.svg",
-    url: "https://www.quizarenabrasil.com.br",
-    domain: "quizarenabrasil.com.br",
-    solution: "Live online quiz arena.",
-    role: "Creator — product and content",
-    desc: "Real-time quizzes against other players: themed rooms and competitive arenas, XP, titles and live daily, monthly and all-time rankings. Free, in the browser.",
-    metric: "45 rooms · 30,000+ questions",
-    tags: ["Real-time multiplayer", "Live rankings", "Gamification"],
-    stack: ["Claude", "ChatGPT"],
   },
 ];
 
@@ -138,86 +112,19 @@ export default function Home() {
         <section id="projects" className="section shell">
           <div className="section-head split">
             <div>
-              <p className="kicker">01 — Portfolio projects</p>
+              <p className="kicker">01 — Projects & products</p>
               <h2>Projects that start<br />with a <em>business question.</em></h2>
             </div>
-            <p className="head-note">Self-directed analyses built on public datasets — never employer data.</p>
+            <p className="head-note">Analyses built on public datasets — never employer data — and live products I built with AI. Pick one to see the details.</p>
           </div>
-          <div className="projects">
-            <Link className="project project-live" href="/projects/online-retail/">
-              <div className="project-visual">
-                <span className="project-status">Case study</span>
-                <Spark values={revenue} className="project-spark" />
-                <span className="project-chips"><i>Trend</i><i>Markets</i><i>RFM</i></span>
-              </div>
-              <div className="project-body">
-                <span className="mono-label">Retail analytics · UCI Online Retail II</span>
-                <h3>Where does an online retailer&apos;s growth really come from?</h3>
-                <p>Cleaning and analysing 1M+ transactions from a UK e-commerce business to explain a flat top line, find who drives revenue and recommend where to focus.</p>
-                <ul className="project-tags"><li>Data cleaning</li><li>KPI trends</li><li>Customer segmentation</li><li>Data storytelling</li></ul>
-                <span className="project-link">Read the case study <Arrow dir="e" /></span>
-              </div>
-            </Link>
-            <article className="project project-soon">
-              <div className="project-visual soft"><span className="project-status">In progress</span></div>
-              <div className="project-body">
-                <span className="mono-label">Finance · Power BI</span>
-                <h3>Pricing &amp; profitability</h3>
-                <p>Margin by segment, country and discount band — where is revenue growing but profit is not?</p>
-              </div>
-            </article>
-            <article className="project project-soon">
-              <div className="project-visual soft"><span className="project-status">Planned</span></div>
-              <div className="project-body">
-                <span className="mono-label">Forecasting · SQL &amp; Python</span>
-                <h3>Sales forecasting</h3>
-                <p>A simple, explainable monthly forecast with seasonality — and how wrong it is allowed to be.</p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        {/* PRODUCTS BUILT WITH AI */}
-        <section id="products" className="products">
-          <div className="shell">
-            <div className="section-head split on-dark">
-              <div>
-                <p className="kicker">02 — Built with AI</p>
-                <h2>Live products I built<br />with <em>Claude &amp; ChatGPT.</em></h2>
-              </div>
-              <p className="head-note">Real games with real users — where I apply product analytics, funnels and data to grow them.</p>
-            </div>
-            <div className="product-grid">
-              {products.map((p) => (
-                <article className="product" key={p.name}>
-                  <header className="product-head">
-                    <Image src={p.logo} alt={`${p.name} logo`} width={72} height={72} className="product-logo" />
-                    <div>
-                      <h3>{p.name}</h3>
-                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="product-url">{p.domain} <Arrow /></a>
-                    </div>
-                  </header>
-                  <dl className="product-rows">
-                    <div><dt>Solution</dt><dd>{p.solution}</dd></div>
-                    <div><dt>My role</dt><dd>{p.role}</dd></div>
-                  </dl>
-                  <p className="product-desc">{p.desc}</p>
-                  <p className="product-metric">{p.metric}</p>
-                  <p className="product-label">Highlights</p>
-                  <ul className="product-tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                  <p className="product-label">Built with</p>
-                  <ul className="product-tags tech">{p.stack.map((t) => <li key={t}>{t}</li>)}</ul>
-                </article>
-              ))}
-            </div>
-          </div>
+          <ProjectShowcase revenue={revenue} />
         </section>
 
         {/* EXPERIENCE */}
         <section id="experience" className="section shell">
           <div className="section-head split">
             <div>
-              <p className="kicker">03 — Experience</p>
+              <p className="kicker">02 — Experience</p>
               <h2>A decade inside<br /><em>commercial</em> teams.</h2>
             </div>
             <a className="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Full history on LinkedIn <Arrow /></a>
@@ -241,7 +148,7 @@ export default function Home() {
         <section className="process">
           <div className="shell">
             <div className="section-head on-dark">
-              <p className="kicker">04 — How I work</p>
+              <p className="kicker">03 — How I work</p>
               <h2>Less dashboard noise,<br />more <em>decisions.</em></h2>
             </div>
             <ol className="steps">
@@ -255,7 +162,7 @@ export default function Home() {
         {/* SKILLS */}
         <section id="skills" className="section shell">
           <div className="section-head">
-            <p className="kicker">05 — Skills</p>
+            <p className="kicker">04 — Skills</p>
             <h2>Built through <em>practice,</em><br />still growing.</h2>
           </div>
           <div className="bento">
@@ -294,7 +201,7 @@ export default function Home() {
         {/* ABOUT */}
         <section id="about" className="section shell about">
           <div>
-            <p className="kicker">06 — About</p>
+            <p className="kicker">05 — About</p>
             <h2>Business first.<br /><em>Then</em> the data.</h2>
           </div>
           <div className="about-body">
@@ -319,7 +226,7 @@ export default function Home() {
         {/* CONTACT */}
         <section id="contact" className="contact">
           <div className="shell contact-inner">
-            <p className="kicker">07 — Contact</p>
+            <p className="kicker">06 — Contact</p>
             <h2>Hiring in Ireland?<br />Let&apos;s <em>talk.</em></h2>
             <p className="contact-lead">From April 2027 in Ireland, open to part-time Data, BI and Commercial Analyst roles and internships.</p>
             <p className="auth"><span className="pulse" /> Work authorisation: Stamp 2 — up to 20 hrs/week, full-time during holiday periods</p>

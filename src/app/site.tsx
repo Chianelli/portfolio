@@ -6,7 +6,6 @@ export const EMAIL = "chianelli07@gmail.com";
 
 const nav = [
   ["Projects", "/#projects"],
-  ["Built with AI", "/#products"],
   ["Experience", "/#experience"],
   ["Skills", "/#skills"],
   ["About", "/#about"],

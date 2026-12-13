@@ -56,7 +56,8 @@ window.COURSE = {
         "Everyday phrasal verbs",
         "Irish English expressions",
         "Complaining and solving problems",
-        "Job interviews and your CV"
+        "Job interviews and your CV",
+        "someone / anything, myself / each other"
       ]
     },
     {
@@ -145,6 +146,25 @@ window.COURSE = {
     "suggest": "Let's / Why don't we / How about",
     "could": "could / couldn't (passado)",
     "sequence": "First / Then / After that",
-    "travel": "Viagem: aeroporto e hotel"
+    "travel": "Viagem: aeroporto e hotel",
+    "pp": "Present Perfect (have + particípio)",
+    "pp-ever": "ever / never",
+    "pp-vs-ps": "Present Perfect x Past Simple",
+    "pp-yet": "just / already / yet",
+    "for-since": "for / since / how long",
+    "modal-have": "have to / don't have to",
+    "modal-must": "must / mustn't",
+    "modal-should": "should / shouldn't",
+    "will": "will / won't / shall",
+    "might": "might",
+    "future-choice": "will x going to",
+    "used-to": "used to / be used to",
+    "ger-inf": "Verbo + -ing ou to",
+    "phrasal": "Phrasal verbs",
+    "irish": "Inglês irlandês",
+    "complain": "Reclamações e pedidos educados",
+    "job": "Entrevista e CV",
+    "indef": "someone / anything / nobody",
+    "reflexive": "myself / each other"
   }
 };

@@ -616,7 +616,7 @@ window.COURSE_CONTENT.a2 = {
         min: 5,
         checks: [["Comparativo com -er + than", "\\b\\w+er than\\b"], ["Comparativo com more + than", "\\bmore \\w+ than\\b"], ["Superlativo (the -est / the most / the best)", "\\bthe (\\w+est|most \\w+|best|worst)\\b"], ["Usou better ou worse", "\\b(better|worse)\\b"]],
         avoid: [["Não usar \"more cheaper / more bigger\"", "\\bmore \\w+er\\b"], ["Não usar \"that\" no lugar de than", "\\b\\w+er that\\b"]],
-        model: "The room in Douglas is cheaper than the room in the city centre. The city centre room is more expensive, but it's nearer to my school. Douglas is quieter and safer. The bus from Douglas is slower in the morning. I think Douglas is the best option for me because it's bigger and cheaper."
+        model: "The room in Douglas is cheaper than the room in the city centre. The city centre room is more expensive than the Douglas room, but it's nearer to my school. The location is better. Douglas is quieter and safer. The bus from Douglas is slower in the morning. I think Douglas is the best option for me because it's bigger and cheaper."
       },
       test: [
         { t: "fill", q: "Cork is ___ than Dublin. (small)", a: ["smaller"], tag: "comp" },

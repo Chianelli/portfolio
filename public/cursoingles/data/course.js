@@ -68,12 +68,15 @@ window.COURSE = {
         "Present Perfect Continuous",
         "First conditional and future time clauses",
         "Second conditional: if + would",
+        "Third conditional, wish and should have",
         "Passive voice: notices and contracts",
         "Relative clauses: who, which, where",
         "Linking ideas: although, however, so that",
         "Reported speech",
+        "Question tags and subject questions",
         "Formal emails and indirect questions",
         "Modals of deduction: must, might, can't",
+        "so / such, -ed / -ing adjectives, zero conditional",
         "Final review and free conversation"
       ]
     }
@@ -165,6 +168,30 @@ window.COURSE = {
     "complain": "Reclamações e pedidos educados",
     "job": "Entrevista e CV",
     "indef": "someone / anything / nobody",
-    "reflexive": "myself / each other"
+    "reflexive": "myself / each other",
+    "past-perf": "Past Perfect",
+    "narrative": "Tempos narrativos",
+    "ppc": "Present Perfect Continuous",
+    "ppc-vs-pp": "Continuous x Simple (state verbs)",
+    "cond0": "Zero conditional",
+    "cond1": "First conditional / unless",
+    "cond2": "Second conditional",
+    "cond1-vs-2": "First x second conditional",
+    "cond3": "Third conditional",
+    "wish": "wish / if only",
+    "should-have": "should have / could have",
+    "time-clause-fut": "when / as soon as / until + presente",
+    "passive": "Voz passiva",
+    "relative": "who / which / where / whose",
+    "linkers": "although / however / despite / so that",
+    "reported": "Reported speech",
+    "q-tags": "Question tags",
+    "subj-q": "Subject questions (Who called?)",
+    "email": "E-mail formal",
+    "indirect-q": "Perguntas indiretas",
+    "deduction": "must / might / can't (+ have)",
+    "ed-ing": "-ed x -ing (bored / boring)",
+    "so-such": "so / such",
+    "review-b1": "Revisão geral B1"
   }
 };

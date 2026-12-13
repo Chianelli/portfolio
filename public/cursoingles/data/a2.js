@@ -1015,11 +1015,520 @@ window.COURSE_CONTENT.a2 = {
         { t: "dict", say: "Could you call me back?", tag: "listen" },
         { t: "dict", say: "I'm calling about the room.", a: ["I am calling about the room."], tag: "listen" }
       ]
+    },
+
+    /* ===================== A2.9 DESCRIBING PEOPLE AND PLACES ===================== */
+    {
+      title: "Describing people and places: adverbs, too / enough",
+      goal: "Descrever a aparência e a personalidade das pessoas, descrever lugares e dizer como alguém faz algo (quickly, well).",
+      grammar:
+        "<h2>Describing people</h2>" +
+        '<div class="table-wrap"><table><tr><th>Question</th><th>Answer</th></tr>' +
+        "<tr><td><b>What does he look like?</b> (aparência)</td><td>He's <b>tall</b> and <b>slim</b>. He <b>has</b> short dark hair and a beard.</td></tr>" +
+        "<tr><td><b>What is she like?</b> (personalidade)</td><td>She's <b>friendly</b> and <b>funny</b>, but a bit <b>shy</b>.</td></tr>" +
+        "<tr><td><b>How old is he?</b></td><td>He's in his <b>thirties</b> / about 35.</td></tr></table></div>" +
+        "<p>Ordem: tamanho → cor: <i>long <b>dark</b> hair, short <b>grey</b> hair, big <b>blue</b> eyes</i>. Use <b>has</b> para cabelo, olhos, barba; use <b>is</b> para altura, corpo e personalidade.</p>" +
+        "<h2>Adverbs of manner: how you do something</h2>" +
+        "<ul><li>adjective + <b>-ly</b>: quick → quick<b>ly</b>, slow → slow<b>ly</b>, careful → careful<b>ly</b>, easy → eas<b>ily</b></li>" +
+        "<li>Irregular: good → <b>well</b> · fast → <b>fast</b> · hard → <b>hard</b></li>" +
+        "<li>Adjective describes a <b>noun</b>: <i>She's a <b>good</b> driver.</i> Adverb describes a <b>verb</b>: <i>She drives <b>well</b>.</i></li></ul>" +
+        "<h2>too / enough</h2><ul>" +
+        "<li><b>too</b> + adjective = demais (problema): <i>The room is <b>too</b> small.</i></li>" +
+        "<li>adjective + <b>enough</b> = suficiente: <i>It isn't big <b>enough</b>.</i> · <b>enough</b> + noun: <i>We don't have <b>enough</b> time.</i></li>" +
+        "<li>Cuidado: <b>very</b> = muito (sem problema) · <b>too</b> = demais (com problema): <i>It's very cold</i> × <i>It's too cold to go out.</i></li></ul>",
+      examples: [
+        "What does your landlord look like? He's tall and he has grey hair.",
+        "My manager is very friendly, but she's a bit strict.",
+        "She speaks English really well.",
+        "Could you speak more slowly, please?",
+        "The flat is nice, but it's too far from the city.",
+        "I don't have enough money for a car."
+      ],
+      pronunciation: "<b>What's he like?</b> soa “uóts-i-laik”. Elogio irlandês: <b>He's sound</b> = ele é gente boa. <b>She's a dote</b> = ela é um amor. <b>He's a bit of a messer</b> = ele é meio palhaço/bagunceiro.",
+      phrases: [
+        ["What does she look like?", "Como ela é (fisicamente)?"],
+        ["What's he like?", "Como ele é (personalidade)?"],
+        ["He's sound.", "Ele é gente boa."],
+        ["It's too expensive for me.", "É caro demais pra mim."],
+        ["Is it big enough?", "É grande o suficiente?"]
+      ],
+      vocab: [
+        ["tall", "alto", "He's very tall."],
+        ["short", "baixo, curto", "She's short with short hair."],
+        ["slim", "magro", "He's tall and slim."],
+        ["beard", "barba", "He has a beard."],
+        ["curly hair", "cabelo cacheado", "She has curly hair."],
+        ["friendly", "simpático", "The neighbours are friendly."],
+        ["funny", "engraçado", "My boss is really funny."],
+        ["shy", "tímido", "He's a bit shy."],
+        ["strict", "rigoroso, exigente", "The teacher is strict."],
+        ["lazy", "preguiçoso", "My housemate is lazy."],
+        ["hard-working", "trabalhador", "She's very hard-working."],
+        ["quickly", "rapidamente", "He eats quickly."],
+        ["well", "bem", "You speak English well."],
+        ["enough", "suficiente", "Is there enough space?"]
+      ],
+      dialogue: {
+        title: "Talking about new housemates",
+        lines: [
+          ["Diego", "So, what are your new housemates like?"],
+          ["Luan", "They're sound. Ciara is really friendly and funny."],
+          ["Diego", "What does she look like?"],
+          ["Luan", "She's short, she has long curly red hair. She's a nurse."],
+          ["Diego", "And the other guy?"],
+          ["Luan", "Tom. He's tall, he has a beard. He's a bit shy, but he cooks really well."],
+          ["Diego", "And the house?"],
+          ["Luan", "It's grand, but the kitchen is too small for three people, and there isn't enough hot water in the morning!"]
+        ],
+        questions: [
+          ["What is Ciara like?", ["Friendly and funny", "Shy", "Lazy"], 0],
+          ["What does Ciara look like?", ["Short with long curly red hair", "Tall with a beard", "Tall with short hair"], 0],
+          ["What does Tom do well?", ["He cooks well.", "He sings well.", "He drives well."], 0],
+          ["What's the problem with the house?", ["Small kitchen and not enough hot water", "It's too far", "It's too expensive"], 0]
+        ]
+      },
+      practice: [
+        { t: "mc", q: "\"What does he look like?\" asks about:", o: ["appearance", "personality", "his job"], a: 0, tag: "describe" },
+        { t: "mc", q: "\"What's she like?\" — ___", o: ["She's very friendly.", "She likes pizza.", "She's 1.60 m and has dark hair."], a: 0, tag: "describe", ex: "<b>What's she like?</b> = personalidade." },
+        { t: "mc", q: "She ___ long dark hair.", o: ["has", "is", "have"], a: 0, tag: "describe" },
+        { t: "mc", q: "Choose the correct order:", o: ["short grey hair", "grey short hair", "hair short grey"], a: 0, tag: "describe" },
+        { t: "fill", q: "He drives very ___. (careful)", a: ["carefully"], tag: "adverb" },
+        { t: "fill", q: "You speak English very ___. (good)", a: ["well"], tag: "adverb", ex: "good → <b>well</b> (irregular)." },
+        { t: "fill", q: "Please speak more ___. (slow)", a: ["slowly"], tag: "adverb" },
+        { t: "fill", q: "I can't buy it. It's ___ expensive.", a: ["too"], tag: "too-enough" },
+        { t: "fill", q: "The room isn't big ___ for two people.", a: ["enough"], tag: "too-enough" },
+        { t: "mc", q: "We don't have ___ chairs for everyone.", o: ["enough", "too", "very"], a: 0, tag: "too-enough" },
+        { t: "fix", q: "He is a beard.", a: ["He has a beard."], tag: "describe", ex: "Barba, cabelo e olhos usam <b>has</b>." },
+        { t: "fix", q: "He speaks English very good.", a: ["He speaks English very well."], tag: "adverb" },
+        { t: "order", w: ["What", "does", "your", "boss", "look", "like?"], tag: "describe" },
+        { t: "lmc", say: "My new manager is in her forties. She's very hard-working, but she's quite strict about being on time.", q: "What is the manager strict about?", o: ["Being on time", "The uniform", "Phones"], a: 0, tag: "listen" },
+        { t: "dict", say: "He's tall and he has a beard.", a: ["He is tall and he has a beard."], tag: "listen" }
+      ],
+      speaking: {
+        sentences: [
+          "What does your landlord look like?",
+          "He's tall and he has short grey hair.",
+          "She's really friendly and funny.",
+          "Could you speak more slowly, please?",
+          "The flat is too far from the city.",
+          "It isn't big enough for us."
+        ],
+        task: "Descreva em 45 segundos duas pessoas importantes para você: aparência (tall, hair, eyes) e personalidade (friendly, funny...). Diga também algo que cada uma faz bem (she cooks really well)."
+      },
+      writing: {
+        prompt: "Escreva 6 frases descrevendo um colega de trabalho e o lugar onde você trabalha: aparência, personalidade, algo que ele faz bem (advérbio) e um problema do lugar (too / enough).",
+        min: 6,
+        checks: [["Aparência com has (hair, eyes, beard)", "\\bhas (\\w+ )*(hair|eyes|beard|glasses)\\b"], ["Personalidade com is (friendly, funny...)", "\\b(is|'s) (very |really |quite |a bit )?(friendly|funny|shy|strict|lazy|hard-working|kind|nice|quiet|serious|sound)\\b"], ["Advérbio de modo (-ly ou well)", "\\b\\w+ly\\b|\\bwell\\b"], ["Usou too ou enough", "\\b(too|enough)\\b"]],
+        avoid: [["Não usar \"is ... hair\" (cabelo usa has)", "\\b(is|'s) (long|short|dark|curly|blond|grey|red) hair\\b"], ["Não usar \"very good\" depois de verbo (speaks very good)", "\\b(speaks|works|cooks|drives|plays|sings) (\\w+ )?(very )?good\\b"]],
+        model: "My colleague Marcos is in his thirties. He's tall and slim, and he has short black hair. He's very friendly and hard-working. He speaks to clients really well and he works quickly. Our office is nice, but it's too hot in summer. There aren't enough parking spaces for everyone."
+      },
+      test: [
+        { t: "mc", q: "\"What's your new boss like?\"", o: ["She's very nice, but a bit strict.", "She likes coffee.", "She's like her mother."], a: 0, tag: "describe" },
+        { t: "mc", q: "He ___ blue eyes.", o: ["has", "is", "are"], a: 0, tag: "describe" },
+        { t: "mc", q: "\"Tímido\" in English:", o: ["shy", "lazy", "strict"], a: 0, tag: "describe" },
+        { t: "mc", q: "In Cork, \"He's sound\" means:", o: ["He's a nice guy.", "He's noisy.", "He's sleeping."], a: 0, tag: "describe" },
+        { t: "fill", q: "She works very ___. (hard)", a: ["hard"], tag: "adverb" },
+        { t: "fill", q: "Drive ___! It's raining. (careful)", a: ["carefully"], tag: "adverb" },
+        { t: "fill", q: "He did the test ___. (easy)", a: ["easily"], tag: "adverb" },
+        { t: "fill", q: "I'm ___ tired to go out tonight.", a: ["too"], tag: "too-enough" },
+        { t: "fill", q: "Are you old ___ to drive?", a: ["enough"], tag: "too-enough" },
+        { t: "mc", q: "Choose the correct sentence.", o: ["We don't have enough time.", "We don't have time enough too.", "We don't have too time."], a: 0, tag: "too-enough" },
+        { t: "fix", q: "She is long hair.", a: ["She has long hair."], tag: "describe" },
+        { t: "fix", q: "He runs very quick.", a: ["He runs very quickly.", "He runs very fast."], tag: "adverb" },
+        { t: "fix", q: "This coat is enough big.", a: ["This coat is big enough."], tag: "too-enough" },
+        { t: "order", w: ["What", "is", "your", "teacher", "like?"], tag: "describe" },
+        { t: "lmc", say: "The house is lovely, but the rooms are too small and there isn't enough light.", q: "What are the problems?", o: ["Small rooms and not enough light", "Too expensive", "Noisy neighbours"], a: 0, tag: "listen" },
+        { t: "lmc", say: "He's in his twenties, quite tall, with curly blond hair and glasses.", q: "Which is true?", o: ["He wears glasses.", "He has a beard.", "He's in his forties."], a: 0, tag: "listen" },
+        { t: "dict", say: "Could you speak more slowly, please?", tag: "listen" }
+      ]
+    },
+
+    /* ===================== A2.10 PAST CONTINUOUS ===================== */
+    {
+      title: "Past Continuous: when / while",
+      goal: "Contar o que estava acontecendo quando algo aconteceu: um imprevisto, um acidente, uma surpresa.",
+      grammar:
+        "<h2>Past Continuous: was / were + -ing</h2>" +
+        "<p>Use for an action <b>in progress</b> at a moment in the past (o que estava acontecendo).</p>" +
+        '<div class="table-wrap"><table><tr><th>Subject</th><th>Affirmative</th><th>Negative</th><th>Question</th></tr>' +
+        "<tr><td>I / He / She / It</td><td>I <b>was working</b>.</td><td>She <b>wasn't listening</b>.</td><td><b>Was</b> it <b>raining</b>?</td></tr>" +
+        "<tr><td>You / We / They</td><td>We <b>were waiting</b>.</td><td>They <b>weren't sleeping</b>.</td><td>What <b>were</b> you <b>doing</b>?</td></tr></table></div>" +
+        "<h2>Past Continuous + Past Simple</h2>" +
+        "<p>The long action (background) = <b>Past Continuous</b>. The short action that interrupts = <b>Past Simple</b>.</p>" +
+        "<ul><li><i>I <b>was walking</b> home <b>when</b> it <b>started</b> to rain.</i></li>" +
+        "<li><i><b>While</b> I <b>was waiting</b> for the bus, I <b>met</b> Sean.</i></li>" +
+        "<li><b>when</b> + short action (Past Simple) · <b>while</b> + long action (Past Continuous)</li></ul>" +
+        "<h3>Two long actions at the same time</h3><p><i>While I <b>was cooking</b>, my housemate <b>was watching</b> TV.</i></p>" +
+        "<h3>Story starters</h3><p><i>It <b>was raining</b> and I <b>was walking</b> to work...</i> → depois a história continua no Past Simple: <i>Suddenly, a dog <b>ran</b> in front of me.</i></p>" +
+        '<div class="tip">Verbos de estado (know, like, want) não usam -ing: <i>I <b>knew</b> the answer</i> (não “was knowing”).</div>',
+      examples: [
+        "I was riding to work when my phone rang.",
+        "While I was waiting for the bus, it started to rain.",
+        "What were you doing at eight last night?",
+        "She wasn't listening when the teacher explained it.",
+        "We were having dinner when the lights went out.",
+        "While I was cooking, my housemate was cleaning."
+      ],
+      pronunciation: "<b>was</b> e <b>were</b> ficam fracos: <i>I was waiting</i> soa “ai uâz uêitin”. <i>What were you doing?</i> soa “uót-uâr-iu-dúin”.",
+      phrases: [
+        ["What were you doing?", "O que você estava fazendo?"],
+        ["I was just leaving.", "Eu estava saindo."],
+        ["Sorry, I wasn't listening.", "Desculpe, não estava prestando atenção."],
+        ["You'll never guess what happened!", "Você não vai acreditar no que aconteceu!"]
+      ],
+      vocab: [
+        ["while", "enquanto", "While I was sleeping..."],
+        ["suddenly", "de repente", "Suddenly, the bus stopped."],
+        ["ring (rang)", "tocar (telefone)", "My phone rang."],
+        ["fall (fell)", "cair", "I fell off my bike."],
+        ["break (broke)", "quebrar", "I broke my phone."],
+        ["crash", "bater (veículo)", "A car crashed into a wall."],
+        ["slip", "escorregar", "I slipped on the wet road."],
+        ["happen", "acontecer", "What happened?"],
+        ["accident", "acidente", "There was an accident."],
+        ["lights went out", "a luz acabou", "The lights went out."],
+        ["luckily", "por sorte", "Luckily, nobody was hurt."],
+        ["meanwhile", "enquanto isso", "Meanwhile, the bus left."],
+        ["on my way", "no caminho", "I was on my way home."],
+        ["guess", "adivinhar", "Guess what happened!"]
+      ],
+      dialogue: {
+        title: "A bad morning",
+        lines: [
+          ["Aoife", "Luan, you're late! What happened?"],
+          ["Luan", "You'll never guess! I was cycling to school when it started to rain really hard."],
+          ["Aoife", "Oh no!"],
+          ["Luan", "And while I was going down Barrack Street, I slipped and fell off the bike."],
+          ["Aoife", "Are you okay? Were you going fast?"],
+          ["Luan", "No, luckily I wasn't. I'm fine, but my phone broke."],
+          ["Aoife", "Poor you! What were you doing on a bike in this weather?"],
+          ["Luan", "It was sunny when I left the house! Typical Cork."]
+        ],
+        questions: [
+          ["What was Luan doing when it started to rain?", ["Cycling to school", "Walking home", "Waiting for the bus"], 0],
+          ["Where did he fall?", ["On Barrack Street", "At school", "At home"], 0],
+          ["Was he going fast?", ["No, he wasn't.", "Yes, he was.", "He doesn't remember."], 0],
+          ["What broke?", ["His phone", "His bike", "His arm"], 0]
+        ]
+      },
+      practice: [
+        { t: "fill", q: "I ___ working when you called.", a: ["was"], tag: "past-cont" },
+        { t: "fill", q: "They ___ watching the match at nine.", a: ["were"], tag: "past-cont" },
+        { t: "fill", q: "She was ___ when the phone rang. (sleep)", a: ["sleeping"], tag: "past-cont" },
+        { t: "fill", q: "We ___ having dinner when the lights went out. ", a: ["were"], tag: "past-cont" },
+        { t: "mc", q: "I was walking home when I ___ Diego.", o: ["met", "was meeting", "meet"], a: 0, tag: "past-cont", ex: "Ação curta que interrompe → Past Simple: <b>met</b>." },
+        { t: "mc", q: "___ I was waiting, it started to rain.", o: ["While", "When", "During"], a: 0, tag: "past-cont", ex: "<b>while</b> + ação longa." },
+        { t: "mc", q: "What ___ you doing at 8 p.m. yesterday?", o: ["were", "did", "was"], a: 0, tag: "past-cont" },
+        { t: "mc", q: "Choose the correct sentence.", o: ["She wasn't listening.", "She didn't listening.", "She wasn't listen."], a: 0, tag: "past-cont" },
+        { t: "mc", q: "I ___ the answer. (state verb)", o: ["knew", "was knowing", "was know"], a: 0, tag: "past-cont" },
+        { t: "fix", q: "I was cook when you called.", a: ["I was cooking when you called."], tag: "past-cont" },
+        { t: "fix", q: "When I was walking, I was seeing an accident.", a: ["When I was walking, I saw an accident.", "While I was walking, I saw an accident."], tag: "past-cont" },
+        { t: "order", w: ["What", "were", "you", "doing", "last", "night?"], tag: "past-cont" },
+        { t: "order", w: ["It", "was", "raining", "when", "I", "left."], tag: "past-cont" },
+        { t: "lmc", say: "I was driving to work when a cat ran in front of the car. Luckily I stopped in time.", q: "What happened?", o: ["A cat ran in front of the car.", "He crashed the car.", "He was late for work."], a: 0, tag: "listen" },
+        { t: "dict", say: "What were you doing?", tag: "listen" }
+      ],
+      speaking: {
+        sentences: [
+          "I was riding to work when my phone rang.",
+          "While I was waiting for the bus, it started to rain.",
+          "What were you doing last night?",
+          "We were having dinner when the lights went out.",
+          "Sorry, I wasn't listening.",
+          "You'll never guess what happened!"
+        ],
+        task: "Conte em 60 segundos um imprevisto que aconteceu com você (no trânsito, no trabalho, numa viagem). Comece com o cenário (It was raining, I was riding...) e depois conte o que aconteceu (Suddenly...)."
+      },
+      writing: {
+        prompt: "Escreva uma história curta (6 frases) sobre um imprevisto. Use o Past Continuous para o cenário e o Past Simple para o que aconteceu. Use when e while.",
+        min: 6,
+        checks: [["Past Continuous (was/were + -ing)", "\\b(was|were) \\w+ing\\b"], ["Usou when", "\\bwhen\\b"], ["Usou while", "\\bwhile\\b"], ["Past Simple (verbo no passado)", "\\b(\\w+ed|went|saw|met|fell|broke|rang|ran|came|took|got|had|left|found|lost|said|told)\\b"]],
+        avoid: [["Não esquecer o -ing (was walk)", "\\b(was|were) (walk|go|ride|drive|cook|wait|work|sleep|watch|rain)\\b"], ["Estado não usa -ing (was knowing / was wanting)", "\\b(was|were) (knowing|wanting|liking|understanding)\\b"]],
+        model: "Last winter I was riding my motorcycle to work. It was raining and the road was wet. While I was going down the avenue, a car stopped suddenly in front of me. I braked, but I slipped and fell. Luckily, I wasn't going fast and I was fine. When I arrived at work, everyone was laughing at my wet clothes!"
+      },
+      test: [
+        { t: "fill", q: "He ___ sleeping when I arrived.", a: ["was"], tag: "past-cont" },
+        { t: "fill", q: "You ___ listening to me! (negativa)", a: [["weren't", "were not"]], tag: "past-cont" },
+        { t: "fill", q: "I was ___ for the bus when I saw her. (wait)", a: ["waiting"], tag: "past-cont" },
+        { t: "fill", q: "___ I was cooking, he was cleaning.", a: ["While"], tag: "past-cont" },
+        { t: "mc", q: "She was crossing the road when the car ___.", o: ["stopped", "was stopping", "stops"], a: 0, tag: "past-cont" },
+        { t: "mc", q: "___ it raining when you left?", o: ["Was", "Did", "Were"], a: 0, tag: "past-cont" },
+        { t: "mc", q: "Choose the correct sentence.", o: ["I was having a shower when the phone rang.", "I had a shower when the phone was ringing all the time.", "I was have a shower when the phone rang."], a: 0, tag: "past-cont" },
+        { t: "mc", q: "What were they doing? — They ___ football.", o: ["were playing", "played", "was playing"], a: 0, tag: "past-cont" },
+        { t: "fix", q: "I were working all day.", a: ["I was working all day."], tag: "past-cont" },
+        { t: "fix", q: "While I walked home, it was starting to snow.", a: ["While I was walking home, it started to snow."], tag: "past-cont" },
+        { t: "fix", q: "What you were doing?", a: ["What were you doing?"], tag: "past-cont" },
+        { t: "order", w: ["I", "slipped", "while", "I", "was", "running."], tag: "past-cont" },
+        { t: "order", w: ["Sorry,", "I", "wasn't", "listening."], tag: "past-cont" },
+        { t: "lmc", say: "While we were having lunch, someone stole my bag from the chair.", q: "When was the bag stolen?", o: ["During lunch", "On the bus", "At night"], a: 0, tag: "listen" },
+        { t: "lmc", say: "I was just leaving the office when my boss asked me to stay for a meeting.", q: "What was he doing when the boss asked?", o: ["Leaving the office", "Having a meeting", "Arriving"], a: 0, tag: "listen" },
+        { t: "dict", say: "It was raining when I left.", a: ["It was raining when I left the house."], tag: "listen" }
+      ]
+    },
+
+    /* ===================== A2.11 VERB PATTERNS, QUANTIFIERS, TIME CLAUSES ===================== */
+    {
+      title: "want to / enjoy -ing, a few / a little, mine / yours",
+      goal: "Falar de desejos e necessidades (want to, need to), do que você curte fazer, de pequenas quantidades, de quem é algo (mine, yours) e da ordem das ações (before, after, when).",
+      grammar:
+        "<h2>Verb patterns: to + verb or -ing?</h2>" +
+        '<div class="table-wrap"><table><tr><th>+ to + verb</th><th>+ -ing</th></tr>' +
+        "<tr><td><b>want</b> to · <b>need</b> to · <b>would like</b> to · <b>decide</b> to · <b>hope</b> to · <b>try</b> to · <b>learn</b> to · <b>plan</b> to</td>" +
+        "<td><b>enjoy</b> · <b>finish</b> · <b>stop</b> · <b>don't mind</b> · <b>keep</b> · <b>like/love/hate</b> (also with to)</td></tr></table></div>" +
+        "<p><i>I <b>want to</b> find a job. I <b>need to</b> open a bank account. I <b>enjoy living</b> here. <b>Stop talking</b>!</i></p>" +
+        "<p>Depois de preposição, sempre <b>-ing</b>: <i>I'm good <b>at cooking</b>. Thanks <b>for helping</b>. Before <b>leaving</b>...</i></p>" +
+        "<h2>a few / a little</h2><ul>" +
+        "<li><b>a few</b> + countable (plural): <i>a few friends, a few days</i></li>" +
+        "<li><b>a little</b> + uncountable: <i>a little money, a little time, a little English</i></li></ul>" +
+        "<h2>Possessive pronouns: mine, yours...</h2>" +
+        '<div class="table-wrap"><table><tr><th>my</th><th>your</th><th>his</th><th>her</th><th>our</th><th>their</th></tr>' +
+        "<tr><td><b>mine</b></td><td><b>yours</b></td><td><b>his</b></td><td><b>hers</b></td><td><b>ours</b></td><td><b>theirs</b></td></tr></table></div>" +
+        "<p>Ficam <b>sozinhos</b>, sem nome depois: <i>This is <b>my</b> bag. → This bag is <b>mine</b>.</i> · <i>Is this <b>yours</b>?</i></p>" +
+        "<h2>before / after / when / as soon as</h2>" +
+        "<p><i><b>Before</b> I go to work, I have breakfast. <b>After</b> I finish work, I go to the gym. Call me <b>as soon as</b> you arrive.</i><br>Atenção: falando do futuro, depois dessas palavras use o <b>presente</b>: <i>Call me when you <b>arrive</b></i> (não “will arrive”).</p>",
+      examples: [
+        "I want to find a part-time job.",
+        "I need to renew my visa before December.",
+        "I really enjoy living in Cork.",
+        "I speak a little Spanish and I have a few Irish friends.",
+        "Is this phone yours? No, it's not mine.",
+        "Text me as soon as you get home."
+      ],
+      pronunciation: "<b>want to</b> vira <b>wanna</b> e <b>going to</b> vira <b>gonna</b> na fala rápida: “I wanna go”. <b>Need to</b> soa “nîd-tâ”. <b>Grand so, text me when you're home.</b>",
+      phrases: [
+        ["I'd like to book a table.", "Gostaria de reservar uma mesa."],
+        ["I need to go.", "Preciso ir."],
+        ["Thanks for helping me.", "Obrigado por me ajudar."],
+        ["Is this yours?", "Isso é seu?"],
+        ["Text me when you get home.", "Me manda mensagem quando chegar em casa."]
+      ],
+      vocab: [
+        ["want to", "querer", "I want to travel."],
+        ["need to", "precisar", "I need to pay the rent."],
+        ["decide to", "decidir", "I decided to move to Cork."],
+        ["try to", "tentar", "I'm trying to save money."],
+        ["enjoy", "curtir", "I enjoy cooking."],
+        ["finish", "terminar", "I finished studying at ten."],
+        ["stop", "parar", "Stop worrying!"],
+        ["a few", "alguns, poucos (contáveis)", "A few days ago."],
+        ["a little", "um pouco (incontáveis)", "I speak a little Irish."],
+        ["mine", "meu (sozinho)", "That's mine."],
+        ["yours", "seu (sozinho)", "Is this yours?"],
+        ["before", "antes", "Before work, I run."],
+        ["after", "depois", "After dinner, I study."],
+        ["as soon as", "assim que", "Call me as soon as you can."]
+      ],
+      dialogue: {
+        title: "Plans and a lost key",
+        lines: [
+          ["Tom", "Luan, is this key yours? It was on the kitchen table."],
+          ["Luan", "No, it's not mine. Mine is in my bag. Maybe it's Ciara's."],
+          ["Tom", "Okay. So, what do you want to do this year?"],
+          ["Luan", "I want to find a part-time job and I need to save a little money."],
+          ["Tom", "Do you enjoy working in restaurants?"],
+          ["Luan", "I don't mind it. I tried to get a job at a café a few weeks ago."],
+          ["Tom", "My cousin needs a few people for his bar. I'll ask him after I finish work."],
+          ["Luan", "Brilliant! Text me as soon as you know. Thanks for helping me!"]
+        ],
+        questions: [
+          ["Whose key is it?", ["Probably Ciara's", "Luan's", "Tom's"], 0],
+          ["What does Luan want to do?", ["Find a part-time job", "Move house", "Buy a car"], 0],
+          ["When did he try to get a job at a café?", ["A few weeks ago", "Yesterday", "Last year"], 0],
+          ["When will Tom ask his cousin?", ["After he finishes work", "Tomorrow morning", "Next week"], 0]
+        ]
+      },
+      practice: [
+        { t: "fill", q: "I want ___ find a job.", a: ["to"], tag: "verb-pattern" },
+        { t: "fill", q: "I enjoy ___ in Cork. (live)", a: ["living"], tag: "verb-pattern" },
+        { t: "fill", q: "She decided ___ to Dublin. (move)", a: ["to move"], tag: "verb-pattern" },
+        { t: "fill", q: "Have you finished ___ ? (eat)", a: ["eating"], tag: "verb-pattern" },
+        { t: "mc", q: "Thanks for ___ me.", o: ["helping", "help", "to help"], a: 0, tag: "verb-pattern", ex: "Depois de preposição (for) → <b>-ing</b>." },
+        { t: "mc", q: "I have ___ friends in Cork.", o: ["a few", "a little", "much"], a: 0, tag: "quant" },
+        { t: "mc", q: "Can I have ___ milk in my tea?", o: ["a little", "a few", "many"], a: 0, tag: "quant" },
+        { t: "mc", q: "This isn't my umbrella. ___ is black.", o: ["Mine", "My", "Me"], a: 0, tag: "poss-pron" },
+        { t: "mc", q: "Is this coat ___?", o: ["yours", "your", "you"], a: 0, tag: "poss-pron" },
+        { t: "mc", q: "Call me when you ___.", o: ["arrive", "will arrive", "arriving"], a: 0, tag: "time-clause", ex: "Depois de <b>when</b> (futuro) → presente." },
+        { t: "fix", q: "I need open a bank account.", a: ["I need to open a bank account."], tag: "verb-pattern" },
+        { t: "fix", q: "This book is my.", a: ["This book is mine.", "This is my book."], tag: "poss-pron" },
+        { t: "order", w: ["Text", "me", "as", "soon", "as", "you", "get", "home."], tag: "time-clause" },
+        { t: "lmc", say: "Before you leave, can you close the windows? And after you finish, put the keys in the box.", q: "Where should the keys go?", o: ["In the box", "On the table", "Under the door"], a: 0, tag: "listen" },
+        { t: "dict", say: "I need to go.", tag: "listen" }
+      ],
+      speaking: {
+        sentences: [
+          "I want to find a part-time job.",
+          "I need to save a little money.",
+          "I really enjoy living in Cork.",
+          "Is this yours? No, it's not mine.",
+          "Thanks for helping me.",
+          "Text me as soon as you get home."
+        ],
+        task: "Fale 45 segundos sobre seus objetivos: 2 coisas que você quer fazer (want to), 2 que você precisa fazer antes da viagem (need to... before I go), e 2 coisas que você curte fazer (enjoy -ing)."
+      },
+      writing: {
+        prompt: "Escreva 6 frases sobre a sua preparação para o intercâmbio: o que você quer e precisa fazer, o que você curte, e a ordem das coisas (before / after / as soon as). Use também a few ou a little.",
+        min: 6,
+        checks: [["want to / need to + verbo", "\\b(want|wants|need|needs|would like|'d like) to \\w+"], ["enjoy / finish / don't mind + -ing", "\\b(enjoy|enjoys|finish|finished|mind|stop|stopped) \\w+ing\\b"], ["Usou before / after / as soon as / when", "\\b(before|after|as soon as|when)\\b"], ["Usou a few ou a little", "\\ba (few|little)\\b"]],
+        avoid: [["Não usar \"want/need\" sem to (I need open)", "\\b(want|need|needs|wants) (go|open|find|buy|save|study|learn|get|have|work|pay)\\b"], ["Não usar \"enjoy to\"", "\\benjoy to\\b"], ["Depois de when/as soon as no futuro, não use will", "\\b(when|as soon as|before|after) (I|you|we|he|she|they) will\\b"]],
+        model: "I want to live in Cork next year. Before I go, I need to save a little money and renew my passport. I also need to find a room. I enjoy studying English, but I need to practise speaking more. I have a few friends in Ireland, and they want to help me. As soon as I arrive, I'm going to look for a part-time job."
+      },
+      test: [
+        { t: "fill", q: "I'd like ___ a table for two. (book)", a: ["to book"], tag: "verb-pattern" },
+        { t: "fill", q: "Stop ___ ! It's fine. (worry)", a: ["worrying"], tag: "verb-pattern" },
+        { t: "fill", q: "I'm trying ___ money. (save)", a: ["to save"], tag: "verb-pattern" },
+        { t: "fill", q: "She's good at ___ . (cook)", a: ["cooking"], tag: "verb-pattern" },
+        { t: "mc", q: "I don't mind ___ on Saturdays.", o: ["working", "to work", "work"], a: 0, tag: "verb-pattern" },
+        { t: "mc", q: "I speak ___ Irish.", o: ["a little", "a few", "many"], a: 0, tag: "quant" },
+        { t: "mc", q: "We stayed in Galway for ___ days.", o: ["a few", "a little", "much"], a: 0, tag: "quant" },
+        { t: "mc", q: "That's not her phone. ___ is pink.", o: ["Hers", "Her", "She"], a: 0, tag: "poss-pron" },
+        { t: "mc", q: "Our flat is smaller than ___.", o: ["theirs", "their", "them"], a: 0, tag: "poss-pron" },
+        { t: "mc", q: "I'll call you after I ___ work.", o: ["finish", "will finish", "finishing"], a: 0, tag: "time-clause" },
+        { t: "fix", q: "I enjoy to cook.", a: ["I enjoy cooking."], tag: "verb-pattern" },
+        { t: "fix", q: "Is this bag your?", a: ["Is this bag yours?", "Is this your bag?"], tag: "poss-pron" },
+        { t: "fix", q: "I have a little friends here.", a: ["I have a few friends here."], tag: "quant" },
+        { t: "order", w: ["Thanks", "for", "helping", "me."], tag: "verb-pattern" },
+        { t: "lmc", say: "I decided to leave my job because I wanted to study full-time for a few months.", q: "Why did the person leave the job?", o: ["To study full-time", "To travel", "The pay was bad"], a: 0, tag: "listen" },
+        { t: "lmc", say: "As soon as you get the keys, send me a photo of the contract.", q: "When should you send the photo?", o: ["When you get the keys", "Before you sign", "Next week"], a: 0, tag: "listen" },
+        { t: "dict", say: "Is this yours?", tag: "listen" }
+      ]
     }
+,
+
+    /* ===================== A2.12 TRAVEL ===================== */
+    {
+      title: "Travel: airport, hotel, into / out of, Let's, could",
+      goal: "Viajar com segurança: aeroporto, hotel e passeios; dar e entender direções com movimento (into, across, through); sugerir planos (Let's, Why don't we); contar uma viagem em ordem (first, then, after that).",
+      grammar:
+        "<h2>Prepositions of movement</h2>" +
+        '<div class="table-wrap"><table><tr><th>Preposition</th><th>Example</th></tr>' +
+        "<tr><td><b>into / out of</b></td><td>Get <b>into</b> the taxi. Get <b>out of</b> the car.</td></tr>" +
+        "<tr><td><b>across</b> (de um lado ao outro)</td><td>Walk <b>across</b> the bridge.</td></tr>" +
+        "<tr><td><b>through</b> (por dentro)</td><td>Go <b>through</b> security. Walk <b>through</b> the park.</td></tr>" +
+        "<tr><td><b>along</b> (ao longo)</td><td>Walk <b>along</b> the river.</td></tr>" +
+        "<tr><td><b>up / down</b></td><td>Go <b>up</b> the stairs. Walk <b>down</b> the street.</td></tr>" +
+        "<tr><td><b>past</b> (passar por)</td><td>Go <b>past</b> the church.</td></tr>" +
+        "<tr><td><b>towards</b> (em direção a)</td><td>Walk <b>towards</b> the station.</td></tr></table></div>" +
+        "<h2>Suggestions</h2><ul>" +
+        "<li><b>Let's</b> + verb: <i>Let's take the train.</i></li>" +
+        "<li><b>Why don't we</b> + verb? <i>Why don't we rent a car?</i></li>" +
+        "<li><b>How about</b> + -ing? <i>How about visiting Kinsale?</i></li>" +
+        "<li>Answer: <i>Good idea! / I'm not sure. / I'd rather take the bus.</i></li></ul>" +
+        "<h2>could / couldn't: past ability</h2>" +
+        "<p><b>could</b> = conseguia, podia (passado de can): <i>I <b>couldn't</b> find the hotel. I <b>could</b> swim when I was five.</i></p>" +
+        "<h2>Sequencing a story</h2>" +
+        "<p><b>First</b>, ... <b>Then</b>, ... <b>After that</b>, ... <b>Finally</b>, ... <i>First, we checked in. Then we left our bags. After that, we walked along the river. Finally, we had dinner.</i></p>" +
+        "<h3>Airport & hotel</h3><p><b>check in / check out · boarding pass · gate · luggage / bags · delayed · cancelled · book a room · single / double room · reservation</b></p>",
+      examples: [
+        "Go through security and walk towards gate 12.",
+        "Let's take the bus to the airport.",
+        "Why don't we book a double room?",
+        "I couldn't find my boarding pass.",
+        "Walk across the bridge and go past the church.",
+        "First, we checked in. Then, we walked along the river."
+      ],
+      pronunciation: "Anúncios de aeroporto são rápidos: <b>Flight EI 712 to Lisbon is now boarding at gate 4</b> · <b>delayed</b> (“di-lêid”) · <b>final call</b>. Na Irlanda: <i>We'll go for a spin</i> = vamos dar uma volta de carro.",
+      phrases: [
+        ["I'd like to check in, please.", "Gostaria de fazer o check-in."],
+        ["I have a reservation under the name Luan.", "Tenho uma reserva no nome Luan."],
+        ["What time is check-out?", "Que horas é o check-out?"],
+        ["My flight is delayed.", "Meu voo está atrasado."],
+        ["Why don't we go by train?", "Por que não vamos de trem?"]
+      ],
+      vocab: [
+        ["flight", "voo", "My flight is at six."],
+        ["boarding pass", "cartão de embarque", "Have your boarding pass ready."],
+        ["gate", "portão", "Go to gate 12."],
+        ["luggage", "bagagem", "Is this all your luggage?"],
+        ["security", "segurança / raio-x", "Go through security."],
+        ["delayed", "atrasado", "The flight is delayed."],
+        ["cancelled", "cancelado", "The train was cancelled."],
+        ["check in", "fazer check-in", "Can I check in now?"],
+        ["check out", "fazer check-out", "Check-out is at eleven."],
+        ["reservation", "reserva", "I have a reservation."],
+        ["double room", "quarto de casal", "A double room for two nights."],
+        ["across", "atravessando", "Walk across the bridge."],
+        ["through", "através de", "Walk through the park."],
+        ["towards", "em direção a", "Walk towards the river."]
+      ],
+      dialogue: {
+        title: "A weekend in Galway",
+        lines: [
+          ["Receptionist", "Good evening. Welcome to the Harbour Hotel."],
+          ["Luan", "Hi. I have a reservation under the name Luan, a double room for two nights."],
+          ["Receptionist", "Yes, here it is. Can I see your passport?"],
+          ["Luan", "Sure. Sorry we're late, our train was delayed and then we couldn't find a taxi."],
+          ["Receptionist", "No problem. Breakfast is from seven to ten, and check-out is at eleven."],
+          ["Luan", "Great. How do we get to the Latin Quarter?"],
+          ["Receptionist", "Walk along the river, go across the bridge and through the square. Five minutes."],
+          ["Luan", "Thanks! Let's leave the bags and go for dinner, Carla."]
+        ],
+        questions: [
+          ["How many nights is the reservation?", ["Two", "One", "Three"], 0],
+          ["Why were they late?", ["The train was delayed and no taxi.", "The flight was cancelled.", "They got lost."], 0],
+          ["What time is check-out?", ["11:00", "10:00", "7:00"], 0],
+          ["How do they get to the Latin Quarter?", ["Along the river, across the bridge, through the square", "By taxi", "Up the hill past the church"], 0]
+        ]
+      },
+      practice: [
+        { t: "mc", q: "Get ___ the taxi.", o: ["into", "on", "across"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "Walk ___ the bridge to the other side.", o: ["across", "into", "up"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "Go ___ security with your boarding pass.", o: ["through", "along", "past"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "We walked ___ the river for an hour.", o: ["along", "into", "out of"], a: 0, tag: "prep-move" },
+        { t: "fill", q: "___ take the train. It's faster.", a: ["Let's"], tag: "suggest" },
+        { t: "fill", q: "Why ___ we rent a car?", a: ["don't"], tag: "suggest" },
+        { t: "fill", q: "How about ___ Kinsale? (visit)", a: ["visiting"], tag: "suggest" },
+        { t: "fill", q: "I ___ find my passport. I looked everywhere! (negativa, passado)", a: [["couldn't", "could not"]], tag: "could" },
+        { t: "mc", q: "When I was ten, I ___ swim very well.", o: ["could", "can", "could to"], a: 0, tag: "could" },
+        { t: "mc", q: "First, we checked in. ___, we had dinner.", o: ["Then", "First", "Before"], a: 0, tag: "sequence" },
+        { t: "fix", q: "Let's to go to the beach.", a: ["Let's go to the beach."], tag: "suggest" },
+        { t: "fix", q: "I can't find the hotel yesterday.", a: ["I couldn't find the hotel yesterday.", "I could not find the hotel yesterday."], tag: "could" },
+        { t: "order", w: ["I", "have", "a", "reservation", "for", "two", "nights."], tag: "travel" },
+        { t: "lmc", say: "This is the final call for flight EI 241 to Barcelona. Please go to gate 9 immediately.", q: "Which gate?", o: ["9", "4", "24"], a: 0, tag: "listen" },
+        { t: "dict", say: "My flight is delayed.", tag: "listen" }
+      ],
+      speaking: {
+        sentences: [
+          "I have a reservation under the name Luan.",
+          "What time is check-out?",
+          "My flight is delayed.",
+          "Why don't we rent a car?",
+          "Walk across the bridge and go past the church.",
+          "I couldn't find my boarding pass."
+        ],
+        task: "Conte em 60 segundos uma viagem que você fez, em ordem: First... Then... After that... Finally... Inclua algo que você não conseguiu fazer (I couldn't...)."
+      },
+      writing: {
+        prompt: "Escreva 6 frases para um amigo sugerindo um fim de semana fora de Cork e contando uma viagem anterior. Use Let's / Why don't we, could/couldn't, uma preposição de movimento e First / Then / After that.",
+        min: 6,
+        checks: [["Sugestão (Let's / Why don't we / How about)", "\\b(let's|why don't we|how about)\\b"], ["Usou could ou couldn't", "\\b(could|couldn't)\\b"], ["Preposição de movimento", "\\b(into|out of|across|through|along|past|towards|up|down)\\b"], ["Sequência (First / Then / After that / Finally)", "\\b(first|then|after that|finally)\\b"]],
+        avoid: [["Não usar \"Let's to\"", "\\blet's to\\b"], ["Não usar \"How about + verbo básico\"", "\\bhow about (go|visit|take|rent|stay|book)\\b"]],
+        model: "Why don't we go to Dingle next weekend? Let's take the bus on Saturday morning. Last year I went to Killarney with my wife. First, we checked in at a small hotel. Then we walked through the national park and along the lake. It rained a lot, so we couldn't climb the mountain, but it was brilliant."
+      },
+      test: [
+        { t: "mc", q: "Get ___ the bus at the next stop. (sair)", o: ["off", "out of", "into"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "Get ___ the car. We're here. (sair do carro)", o: ["out of", "off", "across"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "Go ___ the stairs to the second floor.", o: ["up", "through", "along"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "Walk ___ the church and turn left.", o: ["past", "into", "out of"], a: 0, tag: "prep-move" },
+        { t: "mc", q: "\"Cartão de embarque\":", o: ["boarding pass", "board card", "flight ticket card"], a: 0, tag: "travel" },
+        { t: "fill", q: "___ go to the cinema tonight!", a: ["Let's"], tag: "suggest" },
+        { t: "fill", q: "How about ___ a taxi? (take)", a: ["taking"], tag: "suggest" },
+        { t: "fill", q: "She ___ speak English when she was a child. (negativa, passado)", a: [["couldn't", "could not"]], tag: "could" },
+        { t: "fill", q: "The train was ___, so we took the bus. (cancelado)", a: [["cancelled", "canceled"]], tag: "travel" },
+        { t: "fix", q: "Why we don't take the train?", a: ["Why don't we take the train?"], tag: "suggest" },
+        { t: "fix", q: "Yesterday I can't sleep.", a: ["Yesterday I couldn't sleep.", "Yesterday I could not sleep."], tag: "could" },
+        { t: "fix", q: "Walk across of the park.", a: ["Walk across the park.", "Walk through the park."], tag: "prep-move" },
+        { t: "order", w: ["What", "time", "is", "check-out?"], tag: "travel" },
+        { t: "order", w: ["First,", "we", "checked", "in."], tag: "sequence" },
+        { t: "lmc", say: "We're sorry to announce that the 14:30 train to Dublin is delayed by approximately forty minutes.", q: "How late is the train?", o: ["About 40 minutes", "About 14 minutes", "It's cancelled"], a: 0, tag: "listen" },
+        { t: "lmc", say: "Breakfast is served from half seven to ten in the restaurant on the ground floor.", q: "Where is breakfast?", o: ["Ground floor restaurant", "In the room", "Second floor"], a: 0, tag: "listen" },
+        { t: "dict", say: "Why don't we rent a car?", tag: "listen" }
+      ]
+    }
+
   ],
 
   exam: {
-    intro: "Prova final do A2: passado (was/were e verbos), perguntas e direções, comida e quantidades, comparações, planos, saúde e telefone. Muitas questões de escuta com situações reais de Cork.",
+    intro: "Prova final do A2: passado (was/were, verbos e Past Continuous), perguntas e direções, comida e quantidades, comparações, planos, saúde, telefone, descrever pessoas e padrões de verbos. Muitas questões de escuta com situações reais de Cork.",
     speaking: [
       "Conversa de 3 minutos sobre o seu último fim de semana (onde foi, o que fez, como foi) e os planos para o próximo.",
       "Ligue para o GP: marque uma consulta, explique os sintomas e há quanto tempo começaram.",

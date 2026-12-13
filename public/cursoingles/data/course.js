@@ -19,7 +19,10 @@ window.COURSE = {
         "Prepositions: in / on / at",
         "Can / can't: ability and requests",
         "Numbers, prices, times and dates",
-        "Present Continuous: right now"
+        "Present Continuous: right now",
+        "Shopping for clothes: this / that, a / the, plurals",
+        "Likes and dislikes: like + -ing, me / him / her, and / but / because",
+        "Have got, imperatives, would like, spelling"
       ]
     },
     {
@@ -33,33 +36,43 @@ window.COURSE = {
         "Comparatives and superlatives",
         "Future: going to and plans",
         "Health: pharmacy and GP",
-        "Phone calls and messages"
+        "Phone calls and messages",
+        "Describing people and places: adverbs, too / enough",
+        "Past Continuous: when / while",
+        "want to / enjoy -ing, a few / a little, mine / yours",
+        "Travel: airport, hotel, into / out of, Let's, could"
       ]
     },
     {
       id: "a2p", name: "A2+", title: "Mais segurança",
-      desc: "Experiências, regras e conselhos, atendimento ao cliente, phrasal verbs, expressões irlandesas e reclamações.",
+      desc: "Experiências, regras e conselhos, previsões, hábitos do passado, phrasal verbs, expressões irlandesas, reclamações e entrevista de emprego.",
       roadmap: [
-        "Present Perfect: experiences",
-        "Present Perfect vs Past Simple: for / since",
+        "Present Perfect: experiences (ever / never)",
+        "Present Perfect: just / already / yet, for / since",
         "Modals: should, have to, must",
-        "Will: promises and quick decisions",
+        "Will, might and going to",
+        "Used to: past habits",
+        "Verb + -ing or to: remember, stop, try",
         "Everyday phrasal verbs",
         "Irish English expressions",
-        "Complaining and solving problems"
+        "Complaining and solving problems",
+        "Job interviews and your CV"
       ]
     },
     {
       id: "b1", name: "B1", title: "Independência",
-      desc: "Contar histórias, negociar, falar de hipóteses, entender avisos e contratos, dar opinião e relatar o que alguém disse.",
+      desc: "Contar histórias, negociar, falar de hipóteses, entender avisos e contratos, ligar ideias, relatar o que alguém disse, escrever e-mails formais e fazer deduções.",
       roadmap: [
-        "Past Continuous: telling stories",
-        "First conditional: if + will",
+        "Narrative tenses: Past Perfect",
+        "Present Perfect Continuous",
+        "First conditional and future time clauses",
         "Second conditional: if + would",
         "Passive voice: notices and contracts",
         "Relative clauses: who, which, where",
-        "Giving opinions, agreeing and disagreeing",
+        "Linking ideas: although, however, so that",
         "Reported speech",
+        "Formal emails and indirect questions",
+        "Modals of deduction: must, might, can't",
         "Final review and free conversation"
       ]
     }
@@ -91,10 +104,14 @@ window.COURSE = {
     "date": "Datas e meses",
     "pc": "Present Continuous",
     "pc-vs-ps": "Present Continuous x Present Simple",
-    "spell": "Ortografia",
     "vocab": "Vocabulário",
     "listen": "Escuta",
     "very": "very x a lot",
+    "demo": "this / that / these / those",
+    "plural": "Plurais",
+    "obj-pron": "me / him / her / them",
+    "like-ing": "like / love / hate + -ing",
+    "conj": "and / but / because / so",
     "past-be": "Past: was / were",
     "past": "Past Simple (regulares)",
     "past-irr": "Past Simple (irregulares)",
@@ -111,6 +128,23 @@ window.COURSE = {
     "going-to": "going to",
     "future-pc": "Planos com Present Continuous",
     "health": "Saúde e sintomas",
-    "phone": "Telefone e mensagens"
+    "phone": "Telefone e mensagens",
+    "describe": "Descrever pessoas",
+    "adverb": "Advérbios (quickly, well)",
+    "too-enough": "too / enough",
+    "past-cont": "Past Continuous",
+    "verb-pattern": "to + verbo ou -ing",
+    "quant": "a few / a little",
+    "poss-pron": "mine / yours / hers",
+    "time-clause": "before / after / when / as soon as",
+    "spell": "Ortografia e soletrar",
+    "have-got": "have got",
+    "imperative": "Imperativo (Sign here / Don't...)",
+    "would-like": "would like",
+    "prep-move": "into / across / through / along",
+    "suggest": "Let's / Why don't we / How about",
+    "could": "could / couldn't (passado)",
+    "sequence": "First / Then / After that",
+    "travel": "Viagem: aeroporto e hotel"
   }
 };

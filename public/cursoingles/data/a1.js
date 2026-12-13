@@ -1033,11 +1033,399 @@ window.COURSE_CONTENT.a1 = {
         { t: "dict", say: "It's raining again.", a: ["It is raining again."], tag: "listen" },
         { t: "dict", say: "What are you doing?", tag: "listen" }
       ]
+    },
+
+    /* ===================== A1.9 THIS / THAT, ARTICLES, PLURALS (CLOTHES) ===================== */
+    {
+      title: "Shopping for clothes: this / that, a / the, plurals",
+      goal: "Comprar roupas e coisas numa loja: apontar (this, that), perguntar preço e tamanho, e usar a / an / the e plurais corretamente.",
+      grammar:
+        "<h2>this / that / these / those</h2>" +
+        '<div class="table-wrap"><table><tr><th></th><th>perto de mim</th><th>longe de mim</th></tr>' +
+        "<tr><td><b>1 coisa</b></td><td><b>this</b> jacket</td><td><b>that</b> jacket</td></tr>" +
+        "<tr><td><b>2 ou mais</b></td><td><b>these</b> shoes</td><td><b>those</b> shoes</td></tr></table></div>" +
+        "<p><i>How much is <b>this</b> scarf? How much are <b>those</b> boots?</i> Plural sempre com <b>are</b>.</p>" +
+        "<h2>a / an / the</h2><ul>" +
+        "<li><b>a / an</b> = um, uma, primeira vez que você fala da coisa: <i>I need <b>a</b> jacket.</i> (<b>an</b> antes de som de vogal: an umbrella, an hour)</li>" +
+        "<li><b>the</b> = a coisa específica, que os dois já sabem qual é: <i>Can I try on <b>the</b> blue jacket?</i></li>" +
+        "<li>Coisas únicas: <b>the</b> city centre, <b>the</b> sun, <b>the</b> bus station.</li>" +
+        "<li>Sem artigo para falar em geral: <i>I like jeans. Clothes are expensive in Ireland.</i></li></ul>" +
+        "<h2>Plurals</h2><ul>" +
+        "<li>Regra: <b>+s</b> (shirt → shirts) · <b>+es</b> depois de -s, -sh, -ch, -x (dress → dresses, watch → watches)</li>" +
+        "<li>consoante + y → <b>ies</b> (city → cities) · -f → <b>ves</b> (scarf → scarves)</li>" +
+        "<li>Irregulares: man → <b>men</b> · woman → <b>women</b> · child → <b>children</b> · person → <b>people</b> · foot → <b>feet</b> · tooth → <b>teeth</b></li>" +
+        "<li>Sempre plural: <b>jeans, trousers, shorts, glasses</b> → <i>These jeans <b>are</b> nice.</i> Para contar: <i>a pair of jeans</i>.</li></ul>" +
+        "<h3>Cores e tamanho</h3><p>A cor vem <b>antes</b> da coisa: <i>a <b>black</b> jacket, <b>blue</b> jeans</i>. Tamanho: <i>What size are you? I'm a medium. Do you have this in a large?</i></p>",
+      examples: [
+        "How much is this jacket?",
+        "How much are those boots?",
+        "Can I try on the black one?",
+        "These jeans are too small. Do you have them in a larger size?",
+        "I need a warm coat and an umbrella.",
+        "There are a lot of people in the shop today."
+      ],
+      pronunciation: "<b>this</b> (i curto) × <b>these</b> (i longo, “dhiiz”). <b>th</b> com a língua entre os dentes. Na loja: <b>Are you alright there?</b> = Posso ajudar? Resposta: <b>I'm just looking, thanks.</b> Provador = <b>fitting room</b>.",
+      phrases: [
+        ["Can I try this on?", "Posso provar?"],
+        ["Where are the fitting rooms?", "Onde fica o provador?"],
+        ["Do you have this in a medium?", "Tem esse em M?"],
+        ["It's too big. / It's too small.", "Ficou grande. / Ficou pequeno."],
+        ["I'll take it.", "Vou levar."]
+      ],
+      vocab: [
+        ["jacket", "jaqueta", "This jacket is warm."],
+        ["coat", "casaco", "You need a coat in Cork."],
+        ["jumper", "suéter, blusa de lã (Irl/UK)", "A wool jumper."],
+        ["jeans", "calça jeans", "These jeans are nice."],
+        ["trousers", "calça (social)", "Black trousers for work."],
+        ["shoes", "sapatos", "Those shoes are expensive."],
+        ["boots", "botas", "Waterproof boots."],
+        ["scarf", "cachecol", "A green scarf."],
+        ["umbrella", "guarda-chuva", "Always take an umbrella!"],
+        ["size", "tamanho", "What size are you?"],
+        ["try on", "provar (roupa)", "Can I try it on?"],
+        ["black", "preto", "A black coat."],
+        ["grey", "cinza", "A grey jumper."],
+        ["waterproof", "impermeável", "Is this jacket waterproof?"]
+      ],
+      dialogue: {
+        title: "Buying a coat on Patrick Street",
+        lines: [
+          ["Assistant", "Hi there, are you alright?"],
+          ["Luan", "Yes, thanks. I need a warm coat. How much is this one?"],
+          ["Assistant", "That one is eighty-nine euro. It's waterproof too."],
+          ["Luan", "Great. Can I try it on? I'm a large."],
+          ["Assistant", "Sure. The fitting rooms are over there."],
+          ["Luan", "Hmm, it's too big. Do you have it in a medium?"],
+          ["Assistant", "We do, but only in grey. The black ones are all sold out."],
+          ["Luan", "Grey is fine. I'll take it. And how much are those scarves?"],
+          ["Assistant", "Those are fifteen each."]
+        ],
+        questions: [
+          ["How much is the coat?", ["€89", "€98", "€19"], 0],
+          ["What's the problem with the first coat?", ["It's too big.", "It's too small.", "It isn't waterproof."], 0],
+          ["What colour does Luan buy?", ["Grey", "Black", "Blue"], 0],
+          ["How much is one scarf?", ["€15", "€50", "€5"], 0]
+        ]
+      },
+      practice: [
+        { t: "mc", q: "How much ___ these shoes?", o: ["are", "is", "be"], a: 0, tag: "demo", ex: "these = plural → <b>are</b>." },
+        { t: "mc", q: "(a jaqueta está longe de você) How much is ___ jacket?", o: ["that", "this", "those"], a: 0, tag: "demo" },
+        { t: "mc", q: "(as botas estão nas suas mãos) ___ boots are great.", o: ["These", "Those", "This"], a: 0, tag: "demo" },
+        { t: "fill", q: "I need ___ umbrella.", a: ["an"], tag: "article", ex: "Som de vogal → <b>an</b>." },
+        { t: "fill", q: "I need a jacket. Can I try on ___ blue one?", a: ["the"], tag: "article", ex: "Uma específica (a azul) → <b>the</b>." },
+        { t: "fill", q: "One child, two ___.", a: ["children"], tag: "plural" },
+        { t: "fill", q: "One woman, three ___.", a: ["women"], tag: "plural" },
+        { t: "fill", q: "One scarf, two ___.", a: ["scarves"], tag: "plural" },
+        { t: "mc", q: "Choose the correct sentence.", o: ["These jeans are too small.", "This jeans is too small.", "These jean is too small."], a: 0, tag: "plural", ex: "<b>jeans</b> é sempre plural." },
+        { t: "mc", q: "Choose the correct sentence.", o: ["I want a black jacket.", "I want a jacket black.", "I want an black jacket."], a: 0, tag: "article", ex: "Cor antes da coisa." },
+        { t: "fix", q: "There are many peoples in the shop.", a: ["There are many people in the shop.", "There are a lot of people in the shop."], tag: "plural" },
+        { t: "fix", q: "How much is those shoes?", a: ["How much are those shoes?"], tag: "demo" },
+        { t: "order", w: ["Can", "I", "try", "this", "on?"], tag: "demo" },
+        { t: "lmc", say: "The red jumpers are thirty euro, and the grey ones are twenty-five.", q: "How much are the grey jumpers?", o: ["€25", "€30", "€35"], a: 0, tag: "listen" },
+        { t: "dict", say: "Do you have this in a medium?", tag: "listen" }
+      ],
+      speaking: {
+        sentences: [
+          "How much is this jacket?",
+          "How much are those boots?",
+          "Can I try this on?",
+          "It's too big. Do you have it in a medium?",
+          "These jeans are too small.",
+          "I'll take it, thanks."
+        ],
+        task: "Simule uma compra (45 segundos): diga o que você precisa, pergunte o preço de duas coisas (this / those), peça para provar, diga que ficou grande e peça outro tamanho."
+      },
+      writing: {
+        prompt: "Você vai para Cork no inverno. Escreva 5 frases sobre as roupas que você precisa comprar e o que viu numa loja (use this/that/these/those, a/an/the, cores e plurais).",
+        min: 5,
+        checks: [["Usou this ou that", "\\b(this|that)\\b"], ["Usou these ou those", "\\b(these|those)\\b"], ["Usou a ou an", "\\b(a|an) \\w+"], ["Usou the", "\\bthe\\b"], ["Usou uma cor", "\\b(black|white|grey|gray|blue|red|green|brown|yellow|pink|purple|orange)\\b"]],
+        avoid: [["Não usar \"these/those + is\"", "\\b(these|those) \\w+ is\\b"], ["Não usar \"peoples\" / \"childrens\"", "\\b(peoples|childrens|womans|mans)\\b"], ["Não usar \"a\" antes de vogal (a umbrella)", "\\ba (umbrella|orange|old|apple|hour)\\b"]],
+        model: "I need a warm coat and an umbrella for Cork. In the shop, I saw a black coat and a grey jumper. This coat is eighty euro, but it's waterproof. Those boots are nice, but they are too expensive. I'm going to buy the black coat and a pair of jeans."
+      },
+      test: [
+        { t: "mc", q: "How much ___ this scarf?", o: ["is", "are", "it"], a: 0, tag: "demo" },
+        { t: "mc", q: "___ trousers are too long. (nas suas mãos)", o: ["These", "This", "That"], a: 0, tag: "demo" },
+        { t: "mc", q: "Look at ___ people over there!", o: ["those", "these", "that"], a: 0, tag: "demo" },
+        { t: "mc", q: "I have ___ interview tomorrow.", o: ["an", "a", "the"], a: 0, tag: "article" },
+        { t: "mc", q: "Where is ___ bus station?", o: ["the", "a", "an"], a: 0, tag: "article" },
+        { t: "fill", q: "One person, two ___.", a: ["people"], tag: "plural" },
+        { t: "fill", q: "One dress, two ___.", a: ["dresses"], tag: "plural" },
+        { t: "fill", q: "My ___ hurt. (foot, plural)", a: ["feet"], tag: "plural" },
+        { t: "fill", q: "Two ___. (city)", a: ["cities"], tag: "plural" },
+        { t: "fix", q: "I want a jacket blue.", a: ["I want a blue jacket."], tag: "article" },
+        { t: "fix", q: "This jeans is nice.", a: ["These jeans are nice."], tag: "plural" },
+        { t: "fix", q: "I need a umbrella.", a: ["I need an umbrella."], tag: "article" },
+        { t: "order", w: ["Do", "you", "have", "these", "in", "black?"], tag: "demo" },
+        { t: "order", w: ["Where", "are", "the", "fitting", "rooms?"], tag: "article" },
+        { t: "lmc", say: "Sorry, we don't have that coat in a small. We only have medium and large.", q: "Which size isn't available?", o: ["Small", "Medium", "Large"], a: 0, tag: "listen" },
+        { t: "lmc", say: "These boots are on sale today. They were ninety, now they're sixty.", q: "What's the price today?", o: ["€60", "€90", "€16"], a: 0, tag: "listen" },
+        { t: "dict", say: "Can I try this on?", tag: "listen" }
+      ]
+    },
+
+    /* ===================== A1.10 LIKES, OBJECT PRONOUNS, CONNECTORS ===================== */
+    {
+      title: "Likes and dislikes: like + -ing, me / him / her, and / but / because",
+      goal: "Falar do que você gosta e não gosta, falar sobre outras pessoas sem repetir o nome, e ligar frases com and, but, because.",
+      grammar:
+        "<h2>like / love / hate + -ing</h2>" +
+        '<div class="table-wrap"><table><tr><th>Verb</th><th>Example</th></tr>' +
+        "<tr><td>love ❤️❤️</td><td>I <b>love</b> watching football.</td></tr>" +
+        "<tr><td>like ❤️</td><td>I <b>like</b> cooking.</td></tr>" +
+        "<tr><td>don't mind 😐</td><td>I <b>don't mind</b> working on Saturdays.</td></tr>" +
+        "<tr><td>don't like 👎</td><td>I <b>don't like</b> getting up early.</td></tr>" +
+        "<tr><td>hate 👎👎</td><td>I <b>hate</b> waiting for the bus.</td></tr></table></div>" +
+        "<p>Depois de like/love/hate, uma atividade vai com <b>-ing</b>: <i>I like <b>running</b>.</i> Com uma coisa, use o nome direto: <i>I like <b>coffee</b>.</i> Pergunta: <b>Do you like</b> living in Cork? Para he/she: <i>She <b>likes</b> dancing.</i></p>" +
+        "<p><b>would like</b> é diferente: = queria, quero agora (educado): <i>I'd like a coffee.</i></p>" +
+        "<h2>Object pronouns: me, you, him, her, it, us, them</h2>" +
+        '<div class="table-wrap"><table><tr><th>Subject</th><th>I</th><th>you</th><th>he</th><th>she</th><th>it</th><th>we</th><th>they</th></tr>' +
+        "<tr><th>Object</th><td><b>me</b></td><td><b>you</b></td><td><b>him</b></td><td><b>her</b></td><td><b>it</b></td><td><b>us</b></td><td><b>them</b></td></tr></table></div>" +
+        "<p>O pronome objeto vem <b>depois</b> do verbo ou da preposição: <i>Call <b>me</b>. I like <b>her</b>. Can you help <b>us</b>? I live with <b>them</b>.</i></p>" +
+        "<h2>and / but / because / so</h2><ul>" +
+        "<li><b>and</b> = e (soma): <i>I like Cork <b>and</b> I like the people.</i></li>" +
+        "<li><b>but</b> = mas (contraste): <i>I like Cork, <b>but</b> it's very rainy.</i></li>" +
+        "<li><b>because</b> = porque (motivo): <i>I study English <b>because</b> I want to live in Ireland.</i></li>" +
+        "<li><b>so</b> = então, por isso (resultado): <i>It's raining, <b>so</b> I'm taking the bus.</i></li></ul>",
+      examples: [
+        "I love riding my motorcycle.",
+        "I don't like getting up early, but I go to the gym at six.",
+        "My wife likes cooking. I love her food!",
+        "Can you call me later?",
+        "I'm learning English because I want to work in Ireland.",
+        "It's very cold, so I'm wearing a jumper."
+      ],
+      pronunciation: "<b>him</b> e <b>her</b> ficam quase mudos na fala: <i>I like him</i> soa “ai laik im”; <i>call her</i> soa “cól âr”. <b>because</b> vira <b>'cause</b> (“cóz”) na fala rápida. Para dizer que adora algo em Cork: <i>I'm mad about it!</i>",
+      phrases: [
+        ["What do you like doing at the weekend?", "O que você gosta de fazer no fim de semana?"],
+        ["I'm really into football.", "Curto muito futebol."],
+        ["I don't mind.", "Tanto faz / não me importo."],
+        ["Me too. / Me neither.", "Eu também. / Eu também não."],
+        ["Call me later.", "Me liga mais tarde."]
+      ],
+      vocab: [
+        ["love", "amar, adorar", "I love the sea."],
+        ["hate", "odiar", "I hate the rain."],
+        ["don't mind", "não me importo", "I don't mind walking."],
+        ["enjoy", "curtir, gostar", "I enjoy cooking."],
+        ["hobby", "passatempo", "What are your hobbies?"],
+        ["gym", "academia", "I go to the gym."],
+        ["running", "corrida", "She loves running."],
+        ["reading", "leitura", "I like reading."],
+        ["dancing", "dançar", "They love dancing."],
+        ["music", "música", "What music do you like?"],
+        ["because", "porque", "I'm happy because it's sunny."],
+        ["but", "mas", "It's cheap, but it's small."],
+        ["so", "então, por isso", "I'm tired, so I'm going home."],
+        ["me too", "eu também", "I love pizza. Me too!"]
+      ],
+      dialogue: {
+        title: "Getting to know a classmate",
+        lines: [
+          ["Marta", "So Luan, what do you like doing at the weekend?"],
+          ["Luan", "I love going to the beach, but here it's too cold!"],
+          ["Marta", "Ha! Me too. I'm from Spain. Do you like football?"],
+          ["Luan", "Yes, I'm really into football. I watch it with my friends."],
+          ["Marta", "My boyfriend loves it too. You should meet him."],
+          ["Luan", "Sure! Does he play?"],
+          ["Marta", "He plays on Sundays. I don't like watching, so I go running."],
+          ["Luan", "Running in the rain? I hate getting wet!"]
+        ],
+        questions: [
+          ["What does Luan love doing?", ["Going to the beach", "Running", "Cooking"], 0],
+          ["Where is Marta from?", ["Spain", "Brazil", "Ireland"], 0],
+          ["Who plays football on Sundays?", ["Marta's boyfriend", "Marta", "Luan"], 0],
+          ["What does Luan hate?", ["Getting wet", "Football", "Running"], 0]
+        ]
+      },
+      practice: [
+        { t: "fill", q: "I love ___ football. (watch)", a: ["watching"], tag: "like-ing", ex: "love + <b>-ing</b>." },
+        { t: "fill", q: "She hates ___ up early. (get)", a: ["getting"], tag: "like-ing", ex: "get → dobra o t → <b>getting</b>." },
+        { t: "fill", q: "My brother ___ cooking. (like)", a: ["likes"], tag: "like-ing", ex: "He → <b>likes</b>." },
+        { t: "mc", q: "I like Diego. I see ___ every day.", o: ["him", "he", "his"], a: 0, tag: "obj-pron", ex: "Depois do verbo → <b>him</b>." },
+        { t: "mc", q: "Can you help ___? We're lost.", o: ["us", "we", "our"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "My parents live in Rio. I call ___ on Sundays.", o: ["them", "they", "their"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "Where's my phone? I can't find ___.", o: ["it", "him", "them"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "I study English ___ I want to work in Ireland.", o: ["because", "but", "so"], a: 0, tag: "conj" },
+        { t: "mc", q: "The room is cheap, ___ it's very small.", o: ["but", "because", "so"], a: 0, tag: "conj" },
+        { t: "mc", q: "It's raining, ___ I'm taking the bus.", o: ["so", "but", "because"], a: 0, tag: "conj" },
+        { t: "fix", q: "I like play football.", a: ["I like playing football.", "I like to play football."], tag: "like-ing" },
+        { t: "fix", q: "Call I later.", a: ["Call me later."], tag: "obj-pron" },
+        { t: "order", w: ["What", "do", "you", "like", "doing", "at", "the", "weekend?"], tag: "like-ing" },
+        { t: "lmc", say: "I don't mind working at night, but I hate working on Sundays because I can't see my family.", q: "Why does she hate working on Sundays?", o: ["She can't see her family.", "It's at night.", "The pay is bad."], a: 0, tag: "listen" },
+        { t: "dict", say: "I don't like getting up early.", a: ["I do not like getting up early."], tag: "listen" }
+      ],
+      speaking: {
+        sentences: [
+          "I love riding my motorcycle.",
+          "I don't like getting up early.",
+          "What do you like doing at the weekend?",
+          "My wife likes cooking. I love her food.",
+          "Can you call me later?",
+          "I'm learning English because I want to work in Ireland."
+        ],
+        task: "Grave 45 segundos sobre você: 2 coisas que você adora fazer, 1 que você não se importa de fazer, 1 que você odeia, e por quê (because). Fale também do que uma pessoa da sua família gosta (he likes / she likes)."
+      },
+      writing: {
+        prompt: "Escreva 6 frases para se apresentar num grupo de intercambistas em Cork, falando dos seus gostos. Use like/love/hate + -ing, pelo menos um pronome objeto (me, him, her, them) e as palavras because e but.",
+        min: 6,
+        checks: [["like / love / hate / enjoy + -ing", "\\b(like|likes|love|loves|hate|hates|enjoy|enjoys|mind) \\w+ing\\b"], ["Usou um pronome objeto (me, him, her, us, them)", "\\b(me|him|us|them)\\b|\\b(with|call|see|meet|help|love|like) her\\b"], ["Usou because", "\\bbecause\\b"], ["Usou but", "\\bbut\\b"]],
+        avoid: [["Não usar \"like play / love watch\" (falta o -ing)", "\\b(like|love|hate|enjoy) (play|watch|go|cook|read|run|swim|dance|ride|walk|travel)\\b"], ["Não usar \"help I / call I / with he\"", "\\b(help|call|with|see|love|like) (I|he|she|we|they)\\b"]],
+        model: "Hi everyone! I'm Luan from Brazil. I love riding my motorcycle and I like cooking. I don't mind getting up early, but I hate waiting for the bus. My wife loves reading and I buy books for her. I'm learning English because I want to work in Ireland. Message me if you want to play football!"
+      },
+      test: [
+        { t: "fill", q: "We love ___ in the sea. (swim)", a: ["swimming"], tag: "like-ing" },
+        { t: "fill", q: "Does she like ___ ? (dance)", a: ["dancing"], tag: "like-ing" },
+        { t: "fill", q: "He ___ waiting. He's very impatient. (hate)", a: ["hates"], tag: "like-ing" },
+        { t: "mc", q: "This is Ana. Do you know ___?", o: ["her", "she", "hers"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "Please send ___ the address.", o: ["me", "I", "my"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "These shoes are great. I love ___.", o: ["them", "it", "they"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "Diego and I are going out. Come with ___!", o: ["us", "we", "our"], a: 0, tag: "obj-pron" },
+        { t: "mc", q: "I'm tired ___ I worked all day.", o: ["because", "so", "but"], a: 0, tag: "conj" },
+        { t: "mc", q: "I wanted to go out, ___ it was raining.", o: ["but", "and", "because"], a: 0, tag: "conj" },
+        { t: "mc", q: "I love pizza. — ___! (eu também)", o: ["Me too", "I too", "Me also"], a: 0, tag: "conj" },
+        { t: "fix", q: "She like reading.", a: ["She likes reading.", "She likes to read."], tag: "like-ing" },
+        { t: "fix", q: "I love watch films.", a: ["I love watching films.", "I love to watch films."], tag: "like-ing" },
+        { t: "fix", q: "Can you help I?", a: ["Can you help me?"], tag: "obj-pron" },
+        { t: "order", w: ["I", "don't", "mind", "working", "on", "Saturdays."], tag: "like-ing" },
+        { t: "lmc", say: "My housemate loves cooking, so I wash the dishes. It's a good deal!", q: "Who washes the dishes?", o: ["The speaker", "The housemate", "Nobody"], a: 0, tag: "listen" },
+        { t: "lmc", say: "I'm not into football, but my husband is mad about it. He watches every match.", q: "Who loves football?", o: ["Her husband", "She does", "Both of them"], a: 0, tag: "listen" },
+        { t: "dict", say: "Can you call me later?", tag: "listen" }
+      ]
     }
+,
+
+    /* ===================== A1.11 HAVE GOT, IMPERATIVES, WOULD LIKE, SPELLING ===================== */
+    {
+      title: "Have got, imperatives, would like, spelling",
+      goal: "Fazer um cadastro (academia, escola, médico): soletrar nome e e-mail, dizer o que você tem, entender instruções (Fill in this form) e pedir o que você quer com I'd like.",
+      grammar:
+        "<h2>The alphabet: spelling your name</h2>" +
+        "<p>Vogais que confundem: <b>A</b> (“ei”) · <b>E</b> (“í”) · <b>I</b> (“ai”) · <b>O</b> (“ou”) · <b>U</b> (“iú”). Também: <b>G</b> (“dji”) × <b>J</b> (“djei”) · <b>H</b> (“eitch”, na Irlanda muitas vezes “heitch”) · <b>R</b> (“ar”) · <b>W</b> (“dâbliu”) · <b>Y</b> (“uai”) · <b>Z</b> (“zed”).</p>" +
+        "<p>Letras repetidas: <b>double L</b> (ll), <b>double S</b>. E-mail: <b>@ = at</b> · <b>. = dot</b> · <b>_ = underscore</b> · <b>- = dash</b>.</p>" +
+        "<h2>have got = have (posse)</h2>" +
+        '<div class="table-wrap"><table><tr><th></th><th>Affirmative</th><th>Negative</th><th>Question</th></tr>' +
+        "<tr><td>I / you / we / they</td><td>I<b>'ve got</b> a car.</td><td>I <b>haven't got</b> a car.</td><td><b>Have</b> you <b>got</b> a car?</td></tr>" +
+        "<tr><td>he / she / it</td><td>She<b>'s got</b> two kids.</td><td>She <b>hasn't got</b> a car.</td><td><b>Has</b> she <b>got</b> a car?</td></tr></table></div>" +
+        "<p>Muito comum na Irlanda e no Reino Unido. Significa o mesmo que <i>have</i>: <i>I've got a cold = I have a cold</i>. Short answers: <b>Yes, I have. / No, she hasn't.</b> Só no presente (no passado use <i>had</i>).</p>" +
+        "<h2>Imperatives: instructions</h2><ul>" +
+        "<li>Verbo na forma básica, sem sujeito: <b>Fill in</b> this form. <b>Sign</b> here. <b>Take</b> a seat. <b>Wait</b> here, please.</li>" +
+        "<li>Negativo: <b>Don't</b> + verbo: <b>Don't</b> park here. <b>Don't</b> worry.</li>" +
+        "<li>Sugestão para nós: <b>Let's</b> + verbo: <b>Let's</b> go!</li></ul>" +
+        "<h2>would like = want (educado)</h2>" +
+        "<p><b>I'd like</b> + coisa: <i>I'd like a membership, please.</i> · <b>I'd like to</b> + verbo: <i>I'd like to join the gym.</i> · Pergunta: <b>Would you like</b> a coffee? → <i>Yes, please. / No, thanks.</i></p>",
+      examples: [
+        "My name is Luan. That's L-U-A-N.",
+        "My email is luan dot c at gmail dot com.",
+        "I've got a Brazilian passport, but I haven't got a PPS number yet.",
+        "Have you got any ID? Yes, I have.",
+        "Please fill in this form and sign here.",
+        "I'd like to join the gym, please."
+      ],
+      pronunciation: "Ao soletrar, fale devagar e agrupe: “L-U... A-N”. Se não entender uma letra, pergunte: <b>Is that B for Brazil or P for Paris?</b> <b>I've got</b> soa “aiv gót”; <b>She's got</b> soa “shíz gót”.",
+      phrases: [
+        ["How do you spell that?", "Como se soletra?"],
+        ["Could you fill in this form, please?", "Pode preencher este formulário?"],
+        ["Have you got any ID?", "Tem documento?"],
+        ["I'd like to sign up, please.", "Quero me inscrever."],
+        ["Don't worry.", "Não se preocupe."]
+      ],
+      vocab: [
+        ["spell", "soletrar", "Can you spell your surname?"],
+        ["form", "formulário", "Fill in this form."],
+        ["fill in", "preencher", "Please fill in your details."],
+        ["sign", "assinar", "Sign here, please."],
+        ["date of birth", "data de nascimento", "What's your date of birth?"],
+        ["ID", "documento de identidade", "Have you got any ID?"],
+        ["membership", "inscrição, plano (academia)", "A monthly membership."],
+        ["join", "entrar, se inscrever", "I'd like to join the gym."],
+        ["at", "arroba (@)", "luan at gmail dot com"],
+        ["dot", "ponto (.)", "gmail dot com"],
+        ["double", "dobrado (letras)", "Double L."],
+        ["take a seat", "sente-se", "Take a seat, please."],
+        ["wait", "esperar", "Wait here, please."],
+        ["I'd like", "eu gostaria", "I'd like a coffee."]
+      ],
+      dialogue: {
+        title: "Joining a gym in Cork",
+        lines: [
+          ["Receptionist", "Hi there! How can I help?"],
+          ["Luan", "Hi. I'd like to join the gym, please."],
+          ["Receptionist", "No problem. Have you got any ID?"],
+          ["Luan", "Yes, I've got my passport."],
+          ["Receptionist", "Perfect. What's your surname?"],
+          ["Luan", "It's Chianelli. C-H-I-A-N-E-double L-I."],
+          ["Receptionist", "Thanks. And your email?"],
+          ["Luan", "luan dot c at gmail dot com."],
+          ["Receptionist", "Grand. Fill in this form, sign at the bottom, and don't forget your towel tomorrow!"]
+        ],
+        questions: [
+          ["What does Luan want?", ["To join the gym", "To buy a towel", "To cancel a membership"], 0],
+          ["What ID has he got?", ["His passport", "His driving licence", "His student card"], 0],
+          ["How many Ls are in his surname?", ["Two together (double L)", "One", "None"], 0],
+          ["What must he bring tomorrow?", ["A towel", "His passport", "The form"], 0]
+        ]
+      },
+      practice: [
+        { t: "lmc", say: "My name is Gareth. G-A-R-E-T-H.", q: "How do you write the name?", o: ["Gareth", "Jareth", "Garett"], a: 0, tag: "spell" },
+        { t: "lmc", say: "It's Ellen, double L.", q: "Which one?", o: ["Ellen", "Elen", "Ellenn"], a: 0, tag: "spell" },
+        { t: "dict", say: "sean at gmail dot com", a: ["sean@gmail.com"], inst: "Ouça e escreva o e-mail (use @ e .).", tag: "spell" },
+        { t: "fill", q: "I ___ got two brothers.", a: [["have", "'ve"]], tag: "have-got" },
+        { t: "fill", q: "She ___ got a car. (has)", a: [["has", "'s"]], tag: "have-got" },
+        { t: "fill", q: "___ you got any ID?", a: ["Have"], tag: "have-got" },
+        { t: "fill", q: "He ___ got a PPS number yet. (negativa)", a: [["hasn't", "has not"]], tag: "have-got" },
+        { t: "mc", q: "Has she got a bike? (short answer: yes)", o: ["Yes, she has.", "Yes, she's got.", "Yes, she does."], a: 0, tag: "have-got" },
+        { t: "mc", q: "Instruction on a form:", o: ["Sign here.", "You sign here?", "Signing here."], a: 0, tag: "imperative" },
+        { t: "mc", q: "Sign on a car park:", o: ["Don't park here.", "No parks here.", "Not park here."], a: 0, tag: "imperative" },
+        { t: "mc", q: "In a café, politely:", o: ["I'd like a tea, please.", "I like a tea, please.", "I want tea."], a: 0, tag: "would-like", ex: "<b>I'd like</b> = eu gostaria (pedido). <i>I like</i> = eu gosto (em geral)." },
+        { t: "fix", q: "I would like join the gym.", a: ["I would like to join the gym.", "I'd like to join the gym."], tag: "would-like" },
+        { t: "fix", q: "She have got a dog.", a: ["She has got a dog.", "She's got a dog."], tag: "have-got" },
+        { t: "order", w: ["Please", "fill", "in", "this", "form."], tag: "imperative" },
+        { t: "order", w: ["Would", "you", "like", "a", "coffee?"], tag: "would-like" }
+      ],
+      speaking: {
+        sentences: [
+          "My name is Luan. That's L-U-A-N.",
+          "I've got a Brazilian passport.",
+          "I haven't got a PPS number yet.",
+          "I'd like to join the gym, please.",
+          "How do you spell that?",
+          "Could you fill in this form, please?"
+        ],
+        task: "Soletre em voz alta: seu nome completo, sua rua, seu e-mail. Depois diga 4 coisas que você tem e não tem (I've got... I haven't got...)."
+      },
+      writing: {
+        prompt: "Escreva 5 frases: 2 sobre o que você tem e não tem (have got), 2 instruções que um professor dá na sala (imperativo, uma com Don't) e 1 pedido educado com I'd like.",
+        min: 5,
+        checks: [["Usou 've got / has got", "\\b('ve|have|'s|has) got\\b"], ["Usou haven't got / hasn't got", "\\b(haven't|hasn't|have not|has not) got\\b"], ["Imperativo negativo (Don't...)", "\\bdon't [a-z]+"], ["Usou I'd like / I would like", "\\b(I'd like|I would like)\\b"]],
+        avoid: [["Não usar \"she have got / he have got\"", "\\b(she|he|it) have got\\b"], ["Não usar \"I'd like + verbo\" sem to", "\\b(I'd|would) like (join|go|have|book|buy|open|see|speak)\\b"]],
+        model: "I've got a Brazilian passport and a motorcycle licence. I haven't got an Irish bank account yet. Open your books on page ten. Don't use your phone in class. I'd like to book a speaking test, please."
+      },
+      test: [
+        { t: "lmc", say: "It's Weston. W-E-S-T-O-N.", q: "How do you write it?", o: ["Weston", "Wesson", "Uestom"], a: 0, tag: "spell" },
+        { t: "lmc", say: "The code is H-J-seven-two.", q: "What's the code?", o: ["HJ72", "AG72", "HG72"], a: 0, tag: "spell" },
+        { t: "dict", say: "maria underscore silva at yahoo dot com", a: ["maria_silva@yahoo.com"], inst: "Ouça e escreva o e-mail (use @, _ e .).", tag: "spell" },
+        { t: "fill", q: "They ___ got a big house.", a: [["have", "'ve"]], tag: "have-got" },
+        { t: "fill", q: "My sister ___ got three children.", a: [["has", "'s"]], tag: "have-got" },
+        { t: "fill", q: "I ___ got any cash. (negativa)", a: [["haven't", "have not"]], tag: "have-got" },
+        { t: "mc", q: "___ he got a car?", o: ["Has", "Have", "Does"], a: 0, tag: "have-got" },
+        { t: "mc", q: "Have you got a pen? (short answer: no)", o: ["No, I haven't.", "No, I haven't got.", "No, I don't got."], a: 0, tag: "have-got" },
+        { t: "mc", q: "Receptionist: \"___ a seat, please.\"", o: ["Take", "Takes", "You take"], a: 0, tag: "imperative" },
+        { t: "mc", q: "\"Não se preocupe\":", o: ["Don't worry.", "No worry you.", "Not worry."], a: 0, tag: "imperative" },
+        { t: "mc", q: "Would you like some water? — ___", o: ["Yes, please.", "Yes, I would like.", "Yes, I like."], a: 0, tag: "would-like" },
+        { t: "fix", q: "I like a coffee, please.", a: ["I'd like a coffee, please.", "I would like a coffee, please.", "Can I have a coffee, please?"], tag: "would-like" },
+        { t: "fix", q: "Not touch the paintings.", a: ["Don't touch the paintings.", "Do not touch the paintings."], tag: "imperative" },
+        { t: "fix", q: "Do you have got a passport?", a: ["Have you got a passport?", "Do you have a passport?"], tag: "have-got" },
+        { t: "order", w: ["How", "do", "you", "spell", "your", "surname?"], tag: "spell" },
+        { t: "order", w: ["I'd", "like", "to", "join", "the", "gym."], tag: "would-like" },
+        { t: "dict", say: "Sign here, please.", tag: "imperative" }
+      ]
+    }
+
   ],
 
   exam: {
-    intro: "Prova final do A1: tudo o que você aprendeu (to be, there is/are, possessivos, Present Simple, in/on/at, can, números/horas e Present Continuous), com várias questões de escuta. Situações reais de Cork.",
+    intro: "Prova final do A1: tudo o que você aprendeu (to be, there is/are, possessivos, Present Simple, in/on/at, can, números/horas, Present Continuous, compras e gostos), com várias questões de escuta. Situações reais de Cork.",
     speaking: [
       "Apresentação de 1 minuto: nome, idade, país, família, profissão e rotina.",
       "Simule a visita a um quarto: pergunte 5 coisas ao landlord (Is there...? Are there any...? How much...?).",

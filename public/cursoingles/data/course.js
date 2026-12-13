@@ -94,6 +94,23 @@ window.COURSE = {
     "spell": "Ortografia",
     "vocab": "Vocabulário",
     "listen": "Escuta",
-    "very": "very x a lot"
+    "very": "very x a lot",
+    "past-be": "Past: was / were",
+    "past": "Past Simple (regulares)",
+    "past-irr": "Past Simple (irregulares)",
+    "past-neg": "Past: didn't",
+    "past-q": "Past: perguntas com did",
+    "wh": "Perguntas com Wh-",
+    "dir": "Direções",
+    "count": "Contáveis e incontáveis",
+    "some-any": "some / any",
+    "much-many": "much / many / how much / how many",
+    "order-food": "Pedir comida",
+    "comp": "Comparativos",
+    "sup": "Superlativos",
+    "going-to": "going to",
+    "future-pc": "Planos com Present Continuous",
+    "health": "Saúde e sintomas",
+    "phone": "Telefone e mensagens"
   }
 };

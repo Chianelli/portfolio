@@ -7,7 +7,12 @@
   var C = window.COURSE;
   var CONTENT = window.COURSE_CONTENT;
   var app = document.getElementById("app");
-  var STORE_KEY = "efc-progress-v1";
+  var PROFILES = [
+    { id: "luan", name: "Luan", key: "efc-progress-v1" },      // original key: keeps Luan's existing progress
+    { id: "lorena", name: "Lorena", key: "efc-progress-v1-lorena" }
+  ];
+  var PROFILE = null;
+  var STORE_KEY = null;
   var STEPS = [
     { id: "grammar", label: "1 Gramática" },
     { id: "vocab", label: "2 Vocabulário" },
@@ -40,11 +45,22 @@
   function blankState() {
     return { v: 1, lessons: {}, exams: {}, srs: {}, tagErr: {}, tagOk: {}, days: [], settings: { rate: 0.95 } };
   }
-  var S = (function () {
+  function loadState() {
     try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && s.v === 1) return s; } catch (e) {}
     return blankState();
-  })();
+  }
+  var S = blankState();
+  function setProfile(id) {
+    PROFILE = PROFILES.filter(function (p) { return p.id === id; })[0] || null;
+    if (!PROFILE) { STORE_KEY = null; S = blankState(); return; }
+    STORE_KEY = PROFILE.key;
+    S = loadState();
+    try { sessionStorage.setItem("efc-profile", PROFILE.id); localStorage.setItem("efc-last-profile", PROFILE.id); } catch (e) {}
+    var who = document.getElementById("who");
+    if (who) { who.textContent = "👤 " + PROFILE.name; who.hidden = false; }
+  }
   function save() {
+    if (!STORE_KEY) return;
     var d = today();
     if (S.days[S.days.length - 1] !== d) { S.days.push(d); if (S.days.length > 400) S.days = S.days.slice(-400); }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
@@ -476,7 +492,7 @@
     var lp = levelProgress(lv);
     var weak = weakPoints(4);
     app.innerHTML =
-      '<h1>Olá, Luan! 👋</h1><p class="muted">Seu caminho: A1 → A2 → A2+ → B1, com foco na vida real em Cork. Você só avança quando provar que aprendeu.</p>' +
+      '<h1>Olá, ' + esc(PROFILE.name) + '! 👋</h1><p class="muted">Seu caminho: A1 → A2 → A2+ → B1, com foco na vida real em Cork. Você só avança quando provar que aprendeu.</p>' +
       cta +
       '<div class="grid2">' +
       '<div class="card"><div class="spread"><h3>Revisão de hoje</h3>' + (due ? '<span class="pill warn">' + due + " itens</span>" : '<span class="pill ok">em dia</span>') + "</div>" +
@@ -928,7 +944,7 @@
     $all("[data-rate]").forEach(function (b) { b.onclick = function () { S.settings.rate = +b.dataset.rate; save(); viewProgress(); }; });
     $("#exp").onclick = function () {
       var blob = new Blob([JSON.stringify(S)], { type: "application/json" });
-      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "english-for-cork-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "english-for-cork-" + PROFILE.id + "-backup-" + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a); a.click(); a.remove();
     };
     $("#imp").onchange = function (e) {
@@ -947,9 +963,27 @@
     };
   }
 
+  /* ---------- profile chooser ---------- */
+  function viewProfiles() {
+    var last = ""; try { last = localStorage.getItem("efc-last-profile") || ""; } catch (e) {}
+    var who = document.getElementById("who"); if (who) who.hidden = true;
+    app.innerHTML = '<div class="profiles"><h1>Quem vai estudar agora?</h1>' +
+      '<p class="muted">Cada pessoa tem o seu próprio progresso, revisões e provas, salvos neste navegador.</p>' +
+      '<div class="profile-list">' + PROFILES.map(function (p) {
+        var st = null; try { st = JSON.parse(localStorage.getItem(p.key)); } catch (e) {}
+        var done = 0; if (st && st.lessons) for (var k in st.lessons) if (st.lessons[k].passed) done++;
+        return '<button class="profile-btn' + (p.id === last ? " last" : "") + '" data-profile="' + p.id + '"><span class="avatar">' + esc(p.name[0]) + '</span>' +
+          '<b>' + esc(p.name) + '</b><span class="small muted">' + (done ? done + (done === 1 ? " aula concluída" : " aulas concluídas") : "Começar do zero") + "</span></button>";
+      }).join("") + "</div></div>";
+    $all("[data-profile]").forEach(function (b) {
+      b.onclick = function () { setProfile(b.dataset.profile); route(); };
+    });
+  }
+
   /* ---------- router ---------- */
   function route() {
     if (window.speechSynthesis) speechSynthesis.cancel();
+    if (!PROFILE) { viewProfiles(); return; }
     var h = (location.hash || "#/").replace(/^#\/?/, "").split("/");
     if (h[0] === "lesson") viewLesson(h[1], h[2]);
     else if (h[0] === "exam") viewExam(h[1]);
@@ -960,6 +994,11 @@
     updateBadge();
   }
   window.addEventListener("hashchange", route);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#who")) { e.preventDefault(); setProfile(null); try { sessionStorage.removeItem("efc-profile"); } catch (x) {} viewProfiles(); }
+  });
+  // same tab (reload) keeps the chosen person; a new visit asks again
+  try { var sp = sessionStorage.getItem("efc-profile"); if (sp) setProfile(sp); } catch (e) {}
   // a link to the page already open (e.g. "retake test") should re-render it
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href^='#']");
@@ -968,5 +1007,5 @@
   route();
 
   // exposed for automated checks
-  window.__efc = { normalize: normalize, checkItem: checkItem, ITEMS: ITEMS, LESSONS: LESSONS };
+  window.__efc = { setProfile: setProfile, normalize: normalize, checkItem: checkItem, ITEMS: ITEMS, LESSONS: LESSONS };
 })();

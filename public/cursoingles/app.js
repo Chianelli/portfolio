@@ -241,16 +241,39 @@
     }
     return { score: n ? dp[0][0] / n : 0, hit: hit };
   }
-  function listen(onResult, onError) {
-    var r = new SR();
-    r.lang = "en-IE"; r.interimResults = false; r.maxAlternatives = 4;
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // iOS Safari often has no en-IE recognizer and ends silently, so try the next English variant.
+  var SR_LANGS = IOS ? ["en-US", "en-GB"] : ["en-IE", "en-GB", "en-US"];
+  var srLang = 0;
+  try { var savedLang = +localStorage.getItem("efc-sr-lang"); if (savedLang > 0 && savedLang < SR_LANGS.length) srLang = savedLang; } catch (e) {}
+  /* Calls done(alts, err) exactly once. Interim results are kept because iOS
+     Safari sometimes ends the session without ever marking a result final. */
+  function listen(done) {
+    var r = new SR(), alts = [], finished = false, t0 = Date.now(), err = null, langTried = srLang;
+    r.lang = SR_LANGS[srLang]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 4;
+    function finish() {
+      if (finished) return; finished = true;
+      if (!alts.length && (err === "language-not-supported" || (!err && Date.now() - t0 < 1500)) && langTried < SR_LANGS.length - 1) {
+        // ended instantly with nothing: this language is probably unsupported here
+        srLang = langTried + 1; try { localStorage.setItem("efc-sr-lang", srLang); } catch (e) {}
+        err = "retry";
+      }
+      done(alts, err);
+    }
     r.onresult = function (e) {
-      var alts = []; for (var k = 0; k < e.results[0].length; k++) alts.push(e.results[0][k].transcript);
-      onResult(alts);
+      var out = [];
+      for (var k = 0; k < e.results[e.results.length - 1].length; k++) {
+        var t = ""; for (var i = 0; i < e.results.length; i++) t += (e.results[i][Math.min(k, e.results[i].length - 1)].transcript || "") + " ";
+        t = t.trim(); if (t && out.indexOf(t) < 0) out.push(t);
+      }
+      if (out.length) alts = out;
+      if (e.results[e.results.length - 1].isFinal) { try { r.stop(); } catch (x) {} }
     };
-    r.onerror = function (e) { onError(e.error || "erro"); };
-    r.onend = function () { onError(null); };
-    try { r.start(); } catch (e) { onError("start"); }
+    r.onerror = function (e) { if (e.error !== "no-speech" && e.error !== "aborted") err = e.error || "erro"; };
+    r.onend = finish;
+    // safety net: stop after 8 s in case the browser never ends the session
+    setTimeout(function () { if (!finished) { try { r.stop(); } catch (x) {} setTimeout(finish, 800); } }, 8000);
+    try { r.start(); } catch (e) { err = "start"; finish(); }
     return r;
   }
 
@@ -707,16 +730,16 @@
       $("#selfdone").onclick = function () { markStep(L, "speak"); $("#spk-next").innerHTML = nextStepLink(L, "speak"); };
       return;
     }
-    var rec = null;
+    var rec = null, fails = {};
     $all(".speak-item", stage).forEach(function (box) {
       var k = +box.dataset.k, target = list[k], mic = $(".mic", box), out = $(".heard", box);
       mic.onclick = function () {
         if (rec) { try { rec.stop(); } catch (e) {} return; }
         if (window.speechSynthesis) speechSynthesis.cancel();
         mic.classList.add("rec"); out.innerHTML = '<span class="muted">Ouvindo... fale agora.</span>';
-        var got = false;
-        rec = listen(function (alts) {
-          got = true;
+        rec = listen(function (alts, err) {
+          mic.classList.remove("rec"); rec = null;
+          if (!alts.length) { fails[k] = (fails[k] || 0) + 1; return noHear(box, k, err); }
           var tw = words(target), bestR = null, bestAlt = "";
           alts.forEach(function (a) { var r = lcsMatch(tw, words(a)); if (!bestR || r.score > bestR.score) { bestR = r; bestAlt = a; } });
           best[k] = Math.max(best[k] || 0, bestR.score);
@@ -724,14 +747,22 @@
           out.innerHTML = '<div>Entendi: “' + esc(bestAlt) + '”</div><div>' + shown + ' <b>' + pct(bestR.score) + "%</b></div>" +
             (bestR.score < 0.7 ? '<div class="muted">As palavras sublinhadas não foram entendidas. Ouça o modelo e tente de novo, mais devagar.</div>' : "");
           status();
-        }, function (err) {
-          mic.classList.remove("rec"); rec = null;
-          if (err && err !== "no-speech" && err !== "aborted") out.innerHTML = '<span class="muted">Não consegui usar o microfone (' + esc(err) + "). Verifique a permissão do microfone no navegador.</span>";
-          else if (!got && err !== null) out.innerHTML = '<span class="muted">Não ouvi nada. Toque em 🎙️ e fale perto do microfone.</span>';
-          else if (!got && err === null && /Ouvindo/.test(out.textContent)) out.innerHTML = '<span class="muted">Não ouvi nada. Toque em 🎙️ e tente de novo.</span>';
         });
       };
     });
+    function noHear(box, k, err) {
+      var out = $(".heard", box), msg;
+      if (err === "retry") msg = "Ajustei o reconhecimento de voz para este aparelho. Toque em 🎙️ de novo e fale logo em seguida.";
+      else if (err === "not-allowed" || err === "service-not-allowed")
+        msg = "O navegador bloqueou o microfone ou o reconhecimento de voz." + (IOS ? " No iPhone: Ajustes › Apps › Safari › Microfone = Permitir, e Ajustes › Geral › Teclado › Ativar Ditado ligado. Depois recarregue a página." : " Permita o microfone para este site e recarregue a página.");
+      else if (err && err !== "start") msg = "O reconhecimento de voz falhou (" + esc(err) + "). Toque em 🎙️ e tente de novo.";
+      else msg = "Não ouvi nada. Toque em 🎙️, espere um instante e fale perto do microfone.";
+      var manual = (fails[k] >= 2 || err === "not-allowed" || err === "service-not-allowed")
+        ? '<div class="mt"><button class="btn sm ghost selfok">Não está funcionando: ouvi o modelo e repeti em voz alta ✓</button></div>' : "";
+      out.innerHTML = '<span class="muted">' + msg + "</span>" + manual;
+      var b = $(".selfok", out);
+      if (b) b.onclick = function () { best[k] = Math.max(best[k] || 0, 0.7); out.innerHTML = '<span class="muted">✓ Marcada como repetida.</span>'; status(); };
+    }
     if (LS(L.id).steps.speak) $("#spk-next").innerHTML = nextStepLink(L, "speak");
   }
 

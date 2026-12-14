@@ -278,21 +278,51 @@
   }
 
   /* ---------- quiz engine ---------- */
+  // What to do, step by step, plus a worked example, for each exercise type.
   var INST = {
-    mc: "Escolha a resposta certa.",
-    lmc: "Ouça e escolha a resposta certa.",
-    fill: "Complete as lacunas.",
-    fix: "Reescreva a frase corrigida.",
-    order: "Toque nas palavras para montar a frase.",
-    dict: "Ouça e escreva o que você escutou.",
-    write: "Escreva a resposta em inglês."
+    mc: { t: "Escolha a resposta certa.",
+      how: "Leia a frase. Toque na opção que completa o espaço <b>___</b> (ou que responde à pergunta) e depois em <b>Verificar</b>.",
+      ex: "<i>She ___ a nurse.</i> → opções: <b>is</b> / are / am → toque em <b>is</b>." },
+    lmc: { t: "Ouça e responda.",
+      how: "Toque em 🔊 para ouvir (quantas vezes quiser; 🐢 toca mais devagar). Depois leia a pergunta e toque na resposta certa.",
+      ex: "Áudio: <i>“I'm from Cork.”</i> Pergunta: <i>Where is she from?</i> → toque em <b>Cork</b>." },
+    fill: { t: "Escreva a palavra que falta.",
+      how: "Toque no espaço em branco e digite a palavra que falta (só a palavra, não a frase toda). Se aparecer uma <b>pista</b>, ela diz qual palavra usar: escreva essa palavra <b>na forma certa</b> para a frase.",
+      ex: "<i>He ___ in Cork.</i> Pista: <i>live</i> → escreva <b>lives</b>." },
+    fix: { t: "Corrija a frase.",
+      how: "A frase tem <b>um erro</b>. Descubra qual é e escreva a <b>frase inteira</b> de novo, já corrigida, na caixa.",
+      ex: "<i>She have a car.</i> → escreva <b>She has a car.</b>" },
+    order: { t: "Monte a frase.",
+      how: "Toque nas palavras de baixo <b>na ordem certa</b>. Elas sobem para formar a frase. Tocou errado? Toque na palavra lá em cima para devolvê-la.",
+      ex: "[Irish.] [is] [She] → toque <b>She</b>, <b>is</b>, <b>Irish.</b>" },
+    dict: { t: "Ouça e escreva.",
+      how: "Toque em 🔊, ouça e escreva <b>exatamente</b> o que ouviu, a frase inteira (pode ouvir várias vezes; 🐢 é mais devagar).",
+      ex: "Áudio: <i>“Nice to meet you.”</i> → escreva <b>Nice to meet you.</b>" },
+    write: { t: "Escreva a resposta em inglês.", how: "", ex: "" }
   };
+  // a trailing "(...)" in a question is a clue; show it apart from the sentence
+  function splitClue(q) {
+    var m = /^(.*?)\s*\(([^()]+)\)\s*$/.exec(q || "");
+    return m && /___|\?|\.$/.test(m[1]) ? { q: m[1], clue: m[2] } : { q: q, clue: "" };
+  }
+  function instHtml(it) {
+    var d = INST[it.t] || INST.write;
+    var seen = (S.settings.seen = S.settings.seen || {});
+    var n = seen[it.t] || 0;
+    seen[it.t] = n + 1;
+    var title = it.inst || d.t;
+    return '<div class="q-inst"><b>' + esc(title) + "</b>" +
+      (d.how ? '<details class="q-help"' + (n < 2 ? " open" : "") + '><summary>Como fazer?</summary><div>' + d.how + '</div><div class="q-ex">Exemplo: ' + d.ex + "</div></details>" : "") +
+      "</div>";
+  }
+  function clueHtml(c) { return c ? '<div class="q-clue">💡 Pista: <b>' + esc(c) + "</b></div>" : ""; }
   function renderItem(it, box) {
-    var html = '<div class="q-inst">' + esc(it.inst || INST[it.t] || "") + "</div>";
+    var html = instHtml(it);
+    var sc = splitClue(it.q);
     var api = {};
     if (it.t === "mc" || it.t === "lmc") {
       if (it.t === "lmc") html += '<div class="row" style="margin:6px 0 10px">' + speakBtn(it.say) + speakBtn(it.say, "🐢").replace("data-say", "data-slow data-say") + '<span class="muted small">Toque para ouvir (🐢 = devagar)</span></div>';
-      html += '<div class="q-prompt">' + esc(it.q) + '</div><div class="opts">';
+      html += '<div class="q-prompt">' + esc(sc.q) + "</div>" + clueHtml(sc.clue) + '<div class="opts">';
       var order = it.keep ? it.o.map(function (_, i) { return i; }) : shuffle(it.o.map(function (_, i) { return i; }));
       order.forEach(function (i) { html += '<button class="opt" data-i="' + i + '">' + esc(it.o[i]) + "</button>"; });
       html += "</div>";
@@ -316,10 +346,10 @@
       };
       if (it.t === "lmc") setTimeout(function () { speak(it.say); }, 250);
     } else if (it.t === "fill") {
-      var parts = it.q.split("___");
+      var parts = sc.q.split("___");
       html += '<div class="fill-line">' + esc(parts[0]);
       for (var i = 1; i < parts.length; i++) html += '<input class="blank" autocomplete="off" autocapitalize="off" spellcheck="false" data-b="' + (i - 1) + '">' + esc(parts[i]);
-      html += "</div>";
+      html += "</div>" + clueHtml(sc.clue);
       if (it.hint) html += '<div class="muted small mt">Dica: ' + esc(it.hint) + "</div>";
       box.innerHTML = html;
       var ins = $all("input.blank", box);
@@ -346,8 +376,8 @@
     } else {
       // fix, dict, write
       if (it.t === "dict") html += '<div class="row" style="margin:6px 0 10px">' + speakBtn(it.say) + speakBtn(it.say, "🐢").replace("data-say", "data-slow data-say") + '<span class="muted small">Toque para ouvir (🐢 = devagar)</span></div>' + (it.hint ? '<div class="muted small">Dica: ' + esc(it.hint) + "</div>" : "");
-      if (it.q) html += '<div class="q-prompt">' + esc(it.q) + "</div>";
-      html += '<input class="txt" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Escreva aqui...">';
+      if (it.q) html += (it.t === "fix" ? '<div class="small muted">Frase com erro:</div><div class="q-prompt q-wrong">' : '<div class="q-prompt">') + esc(sc.q) + "</div>" + clueHtml(sc.clue);
+      html += '<input class="txt" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="' + (it.t === "fix" ? "Escreva a frase inteira, corrigida..." : it.t === "dict" ? "Escreva a frase que você ouviu..." : "Escreva aqui...") + '">';
       box.innerHTML = html;
       var inp = $("input.txt", box);
       api.get = function () { return inp.value; };
@@ -361,6 +391,32 @@
     return api;
   }
 
+  // Wrong answer: show what was typed, the right answer with the missing words marked, and a tip.
+  function wrongHtml(it, r) {
+    var h = "<b>✗ Ainda não.</b>";
+    var given = String(r.given == null ? "" : r.given).trim();
+    if (given) h += '<div class="mt small">Sua resposta: <span class="given">' + esc(given) + "</span></div>";
+    var right = correctHtml(it), marked = -1;
+    if (it.t === "fix" || it.t === "dict" || it.t === "order") {
+      var target = String(correctText(it)), tw = target.split(/\s+/);
+      var m = lcsMatch(words(target), words(given));
+      if (tw.length === words(target).length) {
+        marked = m.hit.filter(function (x) { return !x; }).length;
+        right = tw.map(function (w, i) { return m.hit[i] ? esc(w) : "<mark>" + esc(w) + "</mark>"; }).join(" ");
+      }
+    }
+    h += '<div>Resposta certa: <span class="ans">' + right + "</span></div>";
+    var tip = {
+      fill: "Escreva só a palavra que falta, na forma certa para a frase.",
+      fix: "As palavras marcadas são as que estavam erradas ou faltando. Escreva a frase inteira de novo.",
+      dict: "As palavras marcadas você não escreveu igual. Ouça de novo com 🐢.",
+      order: "As palavras marcadas estão fora do lugar.",
+      mc: "", lmc: "Toque em 🔊 de novo e ouça prestando atenção nessa parte."
+    }[it.t];
+    if (marked === 0) tip = r.note ? "" : "Confira a pontuação, as letras maiúsculas e a ortografia.";
+    if (tip) h += '<div class="small muted mt">' + tip + "</div>";
+    return h;
+  }
   function trackTag(it, ok) {
     var tag = it.tag || "vocab";
     var m = ok ? S.tagOk : S.tagErr;
@@ -425,7 +481,7 @@
         if (r.ok) firstTry[it.id] = true; else if (mode === "drill" || mode === "review") queue.push(it);
         save();
         fb.innerHTML = '<div class="feedback ' + (r.ok ? "ok" : "bad") + '">' +
-          (r.ok ? "<b>✓ Correct!</b>" : "<b>✗ Not quite.</b> Resposta: <span class=\"ans\">" + correctHtml(it) + "</span>") +
+          (r.ok ? "<b>✓ Certo!</b>" : wrongHtml(it, r)) +
           (r.note ? "<div>" + esc(r.note) + "</div>" : "") +
           (it.ex ? '<div class="mt small">' + it.ex + "</div>" : "") +
           ((it.t === "dict" || it.t === "lmc") ? '<div class="mt small muted">Áudio: “' + esc(it.say) + "”</div>" : "") +

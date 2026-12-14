@@ -1007,7 +1007,12 @@
           '<b>' + esc(p.name) + '</b><span class="small muted">' + (done ? done + (done === 1 ? " aula concluída" : " aulas concluídas") : "Começar do zero") + "</span></button>";
       }).join("") + "</div></div>";
     $all("[data-profile]").forEach(function (b) {
-      b.onclick = function () { setProfile(b.dataset.profile); route(); };
+      b.onclick = function () {
+        setProfile(b.dataset.profile);
+        // course text is personalised per person at load time (data/personalize.js)
+        if ((window.COURSE_PERSONA || "luan") !== PROFILE.id) { location.reload(); return; }
+        route();
+      };
     });
   }
 

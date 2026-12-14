@@ -1,4 +1,4 @@
-/* Personalises the course text for the chosen learner.
+/* Personalises the course text for the chosen learner (Lorena: 31, lawyer, married to Luan).
    The content is written for Luan; for Lorena his name, the pronouns that refer
    to him and the first-person details about his wife are rewritten before the
    engine starts. Runs on page load, after the content files and before app.js. */
@@ -19,7 +19,9 @@
       "I wake up at six o'clock. I have breakfast at home and I go to work by bus. I start work at nine and I finish at six. I usually have dinner at eight. My husband gets up at seven. He works in sales and he never works on Sundays.",
     "Hi Aoife! I'm at home now. I'm studying English and drinking a coffee. It's raining a lot today. My wife is cooking dinner and my son is playing video games. What are you doing?":
       "Hi Aoife! I'm at home now. I'm studying English and drinking a coffee. It's raining a lot today. My husband is cooking dinner and my son is playing video games. What are you doing?",
-    "My wife likes cooking. I love her food!": "My husband likes cooking. I love his food!",
+    "vendedor": "advogado(a)",
+    "Trabalho com vendas.": "Trabalho com direito.",
+        "My wife likes cooking. I love her food!": "My husband likes cooking. I love his food!",
     "My wife likes cooking. I love her food.": "My husband likes cooking. I love his food.",
     "Hi everyone! I'm Luan from Brazil. I love riding my motorcycle and I like cooking. I don't mind getting up early, but I hate waiting for the bus. My wife loves reading and I buy books for her. I'm learning English because I want to work in Ireland. Message me if you want to play football!":
       "Hi everyone! I'm Lorena from Brazil. I love going to the beach and I like cooking. I don't mind getting up early, but I hate waiting for the bus. My husband loves football and I watch the matches with him. I'm learning English because I want to work in Ireland. Message me if you want to go for a coffee!"
@@ -27,8 +29,16 @@
   var ALWAYS = [
     [/\bL-U-A-N\b/g, "L-O-R-E-N-A"],
     [/\bLuan\b/g, "Lorena"],
-    [/\bsalesman\b/g, "saleswoman"],
-    [/\bsalesmen\b/g, "saleswomen"],
+    // Lorena: 31 years old (born 1995), lawyer
+    [/\bsalesman\b/g, "lawyer"],
+    [/\bin sales\b/g, "in law"],
+    [/\b38\b/g, "31"],
+    [/\b1988\b/g, "1995"],
+    [/\bFifteen years\b/g, "Eight years"],
+    [/\bfifteen years\b/g, "eight years"],
+    [/\b15 years\b/g, "8 years"],
+    [/' experience in customer service\b/g, "' experience in civil law"],
+    [/\bworked with customers\b/g, "worked with clients"],
     [/\bwith my wife\b/g, "with my husband"]
   ];
   // Only inside units that are about Luan himself.

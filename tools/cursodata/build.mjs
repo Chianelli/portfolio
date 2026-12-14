@@ -9,6 +9,10 @@ const marked = new Marked({ gfm: true });
 
 function prep(md) {
   return md
+    // DAX lessons: a ```sql check block reproduces the DAX result in PostgreSQL. Show the result as
+    // "expected result" and tuck the SQL into a collapsible box under it.
+    .replace(/```sql check\n([\s\S]*?)```\s*<!-- result -->([\s\S]*?)<!-- \/result -->/g,
+      (_, sql, res) => `<div class="result expected"><div class="result-h">Resultado esperado no visual (conferido com SQL)</div>\n\n${res.trim()}\n\n<details class="check"><summary>Ver a query SQL de conferência</summary>\n\n\`\`\`sql\n${sql}\`\`\`\n\n</details>\n\n</div>`)
     .replace(/<!-- result -->\s*/g, '<div class="result"><div class="result-h">Resultado</div>\n\n')
     .replace(/\s*<!-- \/result -->/g, "\n\n</div>")
     .replace(/```sql norun/g, "```sql");

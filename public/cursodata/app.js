@@ -29,7 +29,7 @@
   }
 
   /* ---------- SQL highlighter (tokens: comment, string, number, keyword, function) ---------- */
-  var KW = "SELECT FROM WHERE AND OR NOT IN IS NULL AS ON JOIN INNER LEFT RIGHT FULL OUTER CROSS GROUP BY HAVING ORDER ASC DESC LIMIT TOP DISTINCT CASE WHEN THEN ELSE END BETWEEN LIKE ILIKE CREATE TABLE ALTER ADD COLUMN DROP INSERT INTO VALUES UPDATE SET DELETE BEGIN COMMIT ROLLBACK PRIMARY KEY FOREIGN REFERENCES UNIQUE CHECK DEFAULT CONSTRAINT INTEGER INT BIGINT NUMERIC DECIMAL VARCHAR CHAR TEXT DATE TIMESTAMP BOOLEAN NULLS FIRST LAST WITH UNION ALL EXCEPT INTERSECT EXISTS IF CASCADE INTERVAL QUARTER YEAR MONTH FOR EXPLAIN ANALYZE VIEW MATERIALIZED REFRESH INDEX RECURSIVE OVER PARTITION ROWS RANGE PRECEDING FOLLOWING CURRENT ROW UNBOUNDED FILTER".split(" ");
+  var KW = "SELECT FROM WHERE AND OR NOT IN IS NULL AS ON JOIN INNER LEFT RIGHT FULL OUTER CROSS GROUP BY HAVING ORDER ASC DESC LIMIT TOP DISTINCT CASE WHEN THEN ELSE END BETWEEN LIKE ILIKE CREATE TABLE ALTER ADD COLUMN DROP INSERT INTO VALUES UPDATE SET DELETE BEGIN COMMIT ROLLBACK PRIMARY KEY FOREIGN REFERENCES UNIQUE CHECK DEFAULT CONSTRAINT INTEGER INT BIGINT NUMERIC DECIMAL VARCHAR CHAR TEXT DATE TIMESTAMP BOOLEAN NULLS FIRST LAST WITH UNION ALL EXCEPT INTERSECT EXISTS IF CASCADE INTERVAL QUARTER YEAR MONTH FOR EXPLAIN ANALYZE VIEW SCHEMA MATERIALIZED REFRESH INDEX RECURSIVE OVER PARTITION ROWS RANGE PRECEDING FOLLOWING CURRENT ROW UNBOUNDED FILTER".split(" ");
   var FN = "COUNT SUM AVG MIN MAX ROUND COALESCE NULLIF CAST ABS TRIM UPPER LOWER INITCAP LENGTH LEN REPLACE SUBSTRING SPLIT_PART CONCAT DATE_TRUNC EXTRACT TO_CHAR TO_DATE CURRENT_DATE CURRENT_TIMESTAMP GETDATE DATEADD DATEDIFF DATEPART DATETRUNC ISNULL FORMAT CONVERT ROW_NUMBER RANK DENSE_RANK LAG LEAD GENERATE_SERIES STRING_AGG".split(" ");
   var KWS = {}, FNS = {};
   KW.forEach(function (k) { KWS[k] = 1; }); FN.forEach(function (k) { FNS[k] = 1; });
@@ -48,11 +48,28 @@
     }
     return out;
   }
+  /* ---------- DAX / M highlighter: comments, strings, [Columns], 'Tables', numbers, functions ---------- */
+  var DAXFN = "SUM SUMX AVERAGE AVERAGEX MIN MINX MAX MAXX COUNT COUNTA COUNTX COUNTROWS COUNTBLANK DISTINCTCOUNT DIVIDE CALCULATE CALCULATETABLE FILTER ALL ALLEXCEPT ALLSELECTED ALLNOBLANKROW REMOVEFILTERS KEEPFILTERS VALUES DISTINCT RELATED RELATEDTABLE USERELATIONSHIP CROSSFILTER TREATAS RANKX TOPN SELECTEDVALUE HASONEVALUE ISFILTERED ISINSCOPE ISBLANK BLANK IF SWITCH TRUE FALSE AND OR NOT IN TOTALYTD TOTALMTD TOTALQTD DATESYTD DATESMTD DATESQTD SAMEPERIODLASTYEAR DATEADD DATESINPERIOD DATESBETWEEN PARALLELPERIOD PREVIOUSMONTH PREVIOUSYEAR ENDOFMONTH STARTOFMONTH LASTDATE FIRSTDATE LASTNONBLANK CALENDAR CALENDARAUTO ADDCOLUMNS SUMMARIZE SUMMARIZECOLUMNS SELECTCOLUMNS GENERATESERIES DATE YEAR MONTH DAY QUARTER WEEKDAY FORMAT EOMONTH TODAY ROUND INT ABS CONCATENATEX COALESCE MAXX RETURN VAR DEFINE EVALUATE MEASURE ORDER BY ASC DESC USERPRINCIPALNAME USERNAME LOOKUPVALUE EARLIER CONTAINSSTRING let in each Table Text Date Number List Record Value type".split(" ");
+  var DAXS = {}; DAXFN.forEach(function (k) { DAXS[k.toUpperCase()] = 1; });
+  function highlightDAX(src) {
+    var re = /(\/\/[^\n]*|--[^\n]*)|("(?:[^"]|"")*")|(\[[^\]\n]*\])|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_.]*)|([\s\S])/g, out = "", m;
+    while ((m = re.exec(src))) {
+      if (m[1]) out += '<span class="tok-c">' + esc(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="tok-s">' + esc(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="tok-col">' + esc(m[3]) + "</span>";
+      else if (m[4]) out += '<span class="tok-t">' + esc(m[4]) + "</span>";
+      else if (m[5]) out += '<span class="tok-n">' + m[5] + "</span>";
+      else if (m[6]) out += DAXS[m[6].toUpperCase()] ? '<span class="tok-f">' + esc(m[6]) + "</span>" : esc(m[6]);
+      else out += esc(m[7]);
+    }
+    return out;
+  }
   function enhanceCode(root) {
     Array.prototype.forEach.call(root.querySelectorAll("pre > code"), function (code) {
       var lang = (code.className.match(/language-(\w+)/) || [])[1] || "";
       var raw = code.textContent;
       if (lang === "sql") code.innerHTML = highlightSQL(raw);
+      else if (lang === "dax" || lang === "m") code.innerHTML = highlightDAX(raw);
       var pre = code.parentNode;
       if (lang) { var t = document.createElement("span"); t.className = "lang-tag"; t.textContent = lang; pre.appendChild(t); }
       var b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copiar";

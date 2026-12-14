@@ -76,3 +76,12 @@ li.task { list-style: none; margin-left: -1.3em; }
 .crumbs { font-size: .9rem; margin-bottom: 8px; }
 .meta { color: var(--muted); font-size: .92rem; margin: 0 0 10px; }
 .diag td:nth-child(5) { white-space: nowrap; }
+
+/* DAX highlighting and DAX-check blocks (Module 3) */
+.tok-col { color: #0f766e; }
+.tok-t { color: #9333ea; }
+.result.expected { border-color: #86d3b0; background: #f6fdf9; }
+.result.expected .result-h { color: #065f46; }
+details.check { margin: .25rem 0 1rem; font-size: .9rem; }
+details.check > summary { cursor: pointer; color: #475569; }
+details.check pre { margin-top: .5rem; }

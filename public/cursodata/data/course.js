@@ -72,7 +72,7 @@ window.COURSE = {
         "3.6 FILTER, ALL, REMOVEFILTERS, ALLEXCEPT, ALLSELECTED (% do total)",
         "3.7 Iteradores: SUMX, AVERAGEX, RANKX e TOPN",
         "3.8 Time intelligence I: YTD, MTD, SAMEPERIODLASTYEAR e YoY %",
-        "3.9 Time intelligence II: DATEADD, DATESINPERIOD, média móvel e meta x realizado",
+        "3.9 Time intelligence II: DATEADD, DATESINPERIOD, média móvel, meta x realizado e estoque",
         "3.10 Transição de contexto, USERELATIONSHIP, SELECTEDVALUE e SWITCH",
         "3.11 Power Query avançado: query folding, parâmetros e funções",
         "3.12 Power BI Service: workspaces, refresh, gateway, RLS e incremental refresh",

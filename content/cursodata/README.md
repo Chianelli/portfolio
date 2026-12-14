@@ -6,6 +6,7 @@ As aulas são escritas em Markdown (`m1/1-01.md` ...). A página em `public/curs
 - `m2/*.md`: aulas do Módulo 2. Base: `public/cursodata/data/setup_m2.sql`, gerada por `tools/cursodata/gen_m2.py` (determinística).
 - `m3/*.md`: aulas do Módulo 3 (Power BI e DAX). Base: `public/cursodata/data/setup_m3.sql` (schema `bi`, rodar depois do `setup.sql` e do `setup_m2.sql`) e os CSVs em `public/cursodata/data/m3/`, exportados desse schema.
 - `m4/*.md`: aulas do Módulo 4 (Python e pandas). Arquivos em `public/cursodata/data/m4/` (export do ERP, Excel do CRM, SQLite, JSON e `lv_cleaning.py`), gerados por `tools/cursodata/gen_m4.py` (determinístico) a partir de `orders`, `accounts` e `products` do Módulo 2 exportados em CSV (`orders_src.csv`, `accounts_src.csv`, `products_src.csv`). Gráficos em `public/cursodata/img/m4/`.
+- `m5/*.md`: aulas do Módulo 5 (estatística, métricas, qualidade). Arquivos novos em `public/cursodata/data/m5/`, gerados por `tools/cursodata/gen_m5.py` (determinístico) a partir dos arquivos do Módulo 4; as aulas usam os arquivos de `data/m4` e `data/m5` na mesma pasta. Gráficos em `public/cursodata/img/m5/`.
 - `public/cursodata/data/course.js`: grade dos 6 módulos e diagnóstico.
 - `public/cursodata/data/m1.js`, `m2.js`, `m3.js`: gerados. Não edite à mão.
 - `public/cursodata/data/setup.sql`: base de treino PostgreSQL.
@@ -18,16 +19,19 @@ node tools/cursodata/build.mjs content/cursodata/m1 public/cursodata/data/m1.js 
 node tools/cursodata/build.mjs content/cursodata/m2 public/cursodata/data/m2.js m2
 node tools/cursodata/build.mjs content/cursodata/m3 public/cursodata/data/m3.js m3
 node tools/cursodata/build.mjs content/cursodata/m4 public/cursodata/data/m4.js m4
+node tools/cursodata/build.mjs content/cursodata/m5 public/cursodata/data/m5.js m5
 ```
 
 Blocos ```` ```sql norun ```` não são executados (erros didáticos, T-SQL).
 
 DAX não roda fora do Power BI. No Módulo 3, um bloco ```` ```dax ```` é seguido de um bloco ```` ```sql check ```` com a query PostgreSQL equivalente: o `fill-results` executa a query e grava o resultado, e o `build` mostra esse resultado como "Resultado esperado" com a query recolhida embaixo.
 
-Python (Módulo 4) roda de verdade com `tools/cursodata/fill-python.py`, que executa os blocos ```` ```python ```` de cada aula em sequência, como um notebook (um namespace por aula, numa cópia temporária da pasta de dados), e grava a saída: tabelas, texto impresso e gráficos em PNG. Precisa de pandas, NumPy, matplotlib, seaborn, openpyxl, pyarrow, requests, SQLAlchemy e pytest.
+Python (Módulo 4) roda de verdade com `tools/cursodata/fill-python.py`, que executa os blocos ```` ```python ```` de cada aula em sequência, como um notebook (um namespace por aula, numa cópia temporária da pasta de dados), e grava a saída: tabelas, texto impresso e gráficos em PNG. Precisa de pandas, NumPy, matplotlib, seaborn, openpyxl, pyarrow, requests, SQLAlchemy e pytest; o Módulo 5 também usa SciPy, statsmodels e scikit-learn.
 
 ```bash
 python tools/cursodata/fill-python.py content/cursodata/m4 public/cursodata/data/m4 public/cursodata/img/m4 /cursodata/img/m4
+# Módulo 5: junte data/m4 e data/m5 numa pasta antes (ex.: /tmp/m5data)
+python tools/cursodata/fill-python.py content/cursodata/m5 /tmp/m5data public/cursodata/img/m5 /cursodata/img/m5
 ```
 
 Blocos ```` ```python norun ```` não são executados (conexões com bancos reais e APIs externas). Blocos ```` ```python error ```` devem levantar uma exceção, que aparece como "Erro esperado".

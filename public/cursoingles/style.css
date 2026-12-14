@@ -197,3 +197,15 @@ textarea.txt { min-height: 140px; resize: vertical; }
   .topbar { flex-wrap: wrap; row-gap: 6px; }
   .topbar .topnav { width: 100%; justify-content: space-between; order: 3; }
 }
+
+/* exercise help */
+.q-inst b { color: var(--ink, #1d2521); }
+.q-help { margin: 6px 0 10px; font-size: .9rem; background: var(--brand-soft); border-radius: 10px; padding: 6px 10px; }
+.q-help summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+.q-help > div { margin-top: 6px; color: var(--ink, #1d2521); }
+.q-ex { color: var(--muted) !important; }
+.q-clue { margin: -4px 0 12px; font-size: .95rem; color: var(--brand-2); }
+.fill-line + .q-clue { margin-top: 10px; }
+.q-wrong { text-decoration: underline wavy #e3a1a1; text-underline-offset: 5px; }
+.feedback .given { text-decoration: line-through; color: var(--bad); }
+.feedback mark { background: #fde68a; padding: 0 2px; border-radius: 3px; }

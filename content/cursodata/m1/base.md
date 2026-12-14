@@ -431,3 +431,27 @@ Baixe todos para **a mesma pasta** do seu notebook:
 Depois da limpeza (aula 4.5), a base do ERP fica com **333 linhas** e **€ 205.769,80** de receita. A base oficial do SQLite tem 335 linhas e € 209.035,80; a diferença é explicada linha a linha na reconciliação da aula 4.6.
 
 **Como ler os resultados do Módulo 4.** Todo bloco de Python das aulas foi executado de verdade, em sequência, como num notebook: o que aparece embaixo de "Resultado" (tabelas, textos impressos e gráficos) é a saída real do código. Blocos marcados com **Erro esperado** mostram o erro que aquele código gera de propósito, para você reconhecer a mensagem quando ela aparecer no seu computador.
+
+## Módulo 5: estatística, métricas e qualidade
+
+O Módulo 5 continua na mesma pasta de trabalho do Módulo 4: as aulas usam os arquivos do Módulo 4 (o ERP, o CRM, os produtos e o `lv_cleaning.py`) **e** os arquivos novos abaixo. Baixe todos para a mesma pasta do notebook.
+
+Instale também três pacotes de estatística e modelagem:
+
+```bash
+pip install scipy statsmodels scikit-learn
+```
+
+As aulas foram executadas com SciPy 1.18, statsmodels 0.15 e scikit-learn 1.10.
+
+| Arquivo | O que é | Usado em |
+| --- | --- | --- |
+| <a href="/cursodata/data/m5/online_customers.csv" download>online_customers.csv</a> | 2.351 clientes da loja online D2C (jan/2025 a jun/2026), com data de cadastro, canal de aquisição e país | 5.1, 5.3, 5.4, 5.5, 5.8 |
+| <a href="/cursodata/data/m5/online_orders.csv" download>online_orders.csv</a> | 5.519 pedidos desses clientes | 5.1 a 5.5, 5.8 |
+| <a href="/cursodata/data/m5/marketing_spend.csv" download>marketing_spend.csv</a> | Investimento mensal em aquisição por canal | 5.3, 5.4, 5.8 |
+| <a href="/cursodata/data/m5/checkout_ab_test.csv" download>checkout_ab_test.csv</a> | Teste A/B do novo checkout: 15.000 sessões em maio/2026 | 5.6 |
+| <a href="/cursodata/data/m5/forecast_2026.csv" download>forecast_2026.csv</a> | Plano de demanda de jan-jun/2026 em unidades, por produto e mês | 5.7 |
+| <a href="/cursodata/data/m5/payments_sample.csv" download>payments_sample.csv</a> | Um mês de transações com cartão (12.000), com score da regra antifraude e rótulo de fraude confirmada | 5.2, 5.3, 5.5, 5.10, 5.11 |
+| <a href="/cursodata/data/m5/finance_revenue_monthly.csv" download>finance_revenue_monthly.csv</a> | Receita líquida mensal segundo Finance, para reconciliar com o ERP | 5.11 |
+
+A loja online D2C, o teste A/B e a base de pagamentos são dados **simulados** com regras realistas (sazonalidade, retenção que cai com o tempo, fraude rara e concentrada em alguns sinais), gerados por um script determinístico. Os números das aulas são a saída real do código sobre esses arquivos.

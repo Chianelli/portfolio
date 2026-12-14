@@ -385,3 +385,49 @@ UNION ALL SELECT 'dim_channel',    COUNT(*) FROM bi.dim_channel;
 <!-- /result -->
 
 **Como ler os blocos verdes "Resultado esperado".** O DAX só roda dentro do Power BI. Em cada aula do Módulo 3, as medidas importantes vêm com uma query SQL equivalente, executada de verdade nesta base; a tabela verde mostra o número que o seu visual deve exibir. A query fica recolhida embaixo, para você comparar a lógica do DAX com o SQL dos Módulos 1 e 2.
+
+## Módulo 4: Python e os arquivos "do mundo real"
+
+O Módulo 4 usa a mesma história da Lee Valley (os 18 meses do Módulo 2), mas agora como ela chega de verdade para um analista: um **export do ERP** em CSV europeu, um **Excel do CRM** com problemas, uma planilha de metas no formato largo, um banco SQLite e uma resposta de API em JSON. Limpar e cruzar esses arquivos é o próprio conteúdo das aulas 4.4 a 4.6.
+
+### Como montar o ambiente Python (15 minutos, uma vez só)
+
+Escolha **um** dos dois caminhos:
+
+1. **Anaconda (mais simples):** instale o [Anaconda Distribution](https://www.anaconda.com/download). Ele já traz Python, pandas, NumPy, matplotlib, seaborn, openpyxl e o Jupyter. Abra o **Jupyter Lab** pelo Anaconda Navigator.
+2. **Python + ambiente virtual (o padrão das empresas):** instale o Python 3.12 ou mais novo em [python.org](https://www.python.org/downloads/) (no Windows, marque *Add python.exe to PATH*) e o [VS Code](https://code.visualstudio.com/) com as extensões **Python** e **Jupyter**. Depois, no terminal, dentro da pasta do curso:
+
+```bash
+# cria um ambiente isolado para o projeto
+python -m venv .venv
+# ativa o ambiente (Windows). No Mac/Linux: source .venv/bin/activate
+.venv\Scripts\activate
+pip install pandas numpy matplotlib seaborn openpyxl pyarrow requests sqlalchemy pytest jupyter
+```
+
+Para conferir, rode num notebook:
+
+```python
+import pandas as pd, numpy as np
+print(pd.__version__, np.__version__)
+```
+
+As aulas foram executadas com **pandas 3.1** e **NumPy 2.5**. Se o seu pandas for 2.x, quase tudo funciona igual; as diferenças que importam (texto como `str`, *Copy-on-Write* e os apelidos de frequência `"ME"`/`"MS"`) são explicadas nas aulas onde aparecem.
+
+### Os arquivos
+
+Baixe todos para **a mesma pasta** do seu notebook:
+
+| Arquivo | O que é | Problemas de propósito (você vai corrigir) |
+| --- | --- | --- |
+| <a href="/cursodata/data/m4/orders_erp.csv" download>orders_erp.csv</a> | Export do ERP: 342 linhas de pedidos, jan/2025 a jun/2026 | Separador `;`, vírgula decimal, datas dd/mm/aaaa, canal escrito de jeitos diferentes, 6 linhas duplicadas, 3 linhas sem quantidade, 1 pedido de uma conta que não existe no CRM |
+| <a href="/cursodata/data/m4/accounts_crm.xlsx" download>accounts_crm.xlsx</a> | Cadastro de contas do CRM (aba `Accounts`), 21 linhas | Espaços sobrando na cidade, segmento vazio, uma conta repetida com o segmento em minúsculas |
+| <a href="/cursodata/data/m4/products.csv" download>products.csv</a> | Os 8 produtos, com custo e preço de lista | Nenhum: arquivo limpo |
+| <a href="/cursodata/data/m4/targets_2026_wide.csv" download>targets_2026_wide.csv</a> | Metas de 2026 por canal, um mês por coluna (como a planilha do comercial) | Formato largo, para treinar o `melt` (aula 4.7) |
+| <a href="/cursodata/data/m4/lee_valley.sqlite" download>lee_valley.sqlite</a> | Banco SQLite com `orders`, `accounts` e `products` na versão oficial (335 linhas de pedidos) | Nenhum: é a "fonte da verdade" para reconciliar com o ERP (aulas 4.6 e 4.10) |
+| <a href="/cursodata/data/m4/fx_eur_gbp_sample.json" download>fx_eur_gbp_sample.json</a> | Taxas EUR→GBP fictícias, uma por mês, no formato de uma resposta de API | Nenhum (aula 4.10) |
+| <a href="/cursodata/data/m4/lv_cleaning.py" download>lv_cleaning.py</a> | As funções de limpeza que você constrói na aula 4.5 | Use a partir da aula 4.6: `from lv_cleaning import load_clean_data` |
+
+Depois da limpeza (aula 4.5), a base do ERP fica com **333 linhas** e **€ 205.769,80** de receita. A base oficial do SQLite tem 335 linhas e € 209.035,80; a diferença é explicada linha a linha na reconciliação da aula 4.6.
+
+**Como ler os resultados do Módulo 4.** Todo bloco de Python das aulas foi executado de verdade, em sequência, como num notebook: o que aparece embaixo de "Resultado" (tabelas, textos impressos e gráficos) é a saída real do código. Blocos marcados com **Erro esperado** mostram o erro que aquele código gera de propósito, para você reconhecer a mensagem quando ela aparecer no seu computador.

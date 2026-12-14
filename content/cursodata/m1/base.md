@@ -455,3 +455,25 @@ As aulas foram executadas com SciPy 1.18, statsmodels 0.15 e scikit-learn 1.10.
 | <a href="/cursodata/data/m5/finance_revenue_monthly.csv" download>finance_revenue_monthly.csv</a> | Receita líquida mensal segundo Finance, para reconciliar com o ERP | 5.11 |
 
 A loja online D2C, o teste A/B e a base de pagamentos são dados **simulados** com regras realistas (sazonalidade, retenção que cai com o tempo, fraude rara e concentrada em alguns sinais), gerados por um script determinístico. Os números das aulas são a saída real do código sobre esses arquivos.
+
+## Módulo 6: plataformas, projetos de portfólio e entrevistas
+
+**Aulas 6.1 a 6.3** usam os mesmos arquivos do Módulo 4 (e o banco `curso` com o schema `bi`). A 6.1 grava arquivos Parquet: se o pandas reclamar, instale `pip install pyarrow`. O código de Microsoft Fabric, PySpark e Snowflake das aulas 6.2 e 6.3 é para colar nos ambientes de teste de cada plataforma e não roda no site.
+
+**Projeto 1 (aulas 6.4 e 6.5)** usa o banco `curso` com o schema `bi` do Módulo 3 **mais** a tabela de forecast. Rode este script depois do `setup.sql`, do `setup_m2.sql` e do `setup_m3.sql`:
+
+| Arquivo | O que é |
+| --- | --- |
+| <a href="/cursodata/data/setup_p1.sql" download>setup_p1.sql</a> | Cria `bi.fact_forecast`: plano de demanda de jan-jun/2026 por produto e mês (48 linhas, 16.270 unidades) |
+
+A aula 6.5 também usa `lee_valley.sqlite` e `targets_2026_wide.csv`, do Módulo 4, para gerar os gráficos do README.
+
+**Projeto 2 (aulas 6.6 e 6.7)** usa uma base nova, maior que a do Módulo 5. Baixe os três arquivos para a mesma pasta do notebook:
+
+| Arquivo | O que é |
+| --- | --- |
+| <a href="/cursodata/data/m6/p2_transactions.csv" download>p2_transactions.csv</a> | Export bruto de 41.167 transações com cartão da *Liffey Pay* (abr-jun/2026, horário em UTC), com duplicadas, valores faltando, estornos e libras, além do score do fornecedor e do rótulo de fraude |
+| <a href="/cursodata/data/m6/p2_customers.csv" download>p2_customers.csv</a> | 4.000 clientes, com país de residência e data de cadastro |
+| <a href="/cursodata/data/m6/p2_pipeline.py" download>p2_pipeline.py</a> | As funções do pipeline (carga, features sem vazamento, regras e scorecard), usadas na aula 6.7 |
+
+A *Liffey Pay* é fictícia, e os dados são **simulados** por um script determinístico, com três padrões de fraude (invasão de conta, teste de cartão e, só em junho, fraude com gift cards). Para replicar o método em dados públicos maiores, a aula 6.7 mostra como adaptar o pipeline ao **PaySim**, um dataset sintético de cerca de 6,3 milhões de transações disponível no Kaggle.

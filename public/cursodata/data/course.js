@@ -139,7 +139,7 @@ window.COURSE = {
     {
       id: "p2", module: "m6", title: "Payment Anomaly & Risk Analytics",
       stack: ["Python", "pandas", "Estatística"], target: "Dublin: bancos, fintech, fraud/risk",
-      summary: "Pipeline reproduzível em pandas sobre transações públicas: limpeza, regras de anomalia, precision/recall e trade-off de falsos positivos, com write-up em inglês."
+      summary: "Pipeline reproduzível em pandas sobre 41 mil transações simuladas (replicável no PaySim): limpeza, features sem vazamento, regras explicáveis, validação fora do tempo, precision/recall com intervalo de confiança e write-up em inglês."
     }
   ]
 };

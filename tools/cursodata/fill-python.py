@@ -94,7 +94,9 @@ def run_block(code, ns):
 
 failures = 0
 for f in sorted(p for p in lessons_dir.iterdir() if re.fullmatch(r"\d-\d\d\.md", p.name)):
-    md = re.sub(r"<!-- result -->(?:(?!<!-- result -->).)*?<!-- /result -->", "<!-- result -->", f.read_text(), flags=re.S)
+    # strip old results of PYTHON blocks only (SQL results in mixed lessons belong to fill-results.mjs)
+    md = re.sub(r"(```python[^\n]*\n(?:(?!```).)*?```\n\n?<!-- result -->)(?:(?!<!-- result -->).)*?<!-- /result -->",
+                r"\1", f.read_text(), flags=re.S)
     work = Path(tempfile.mkdtemp())
     for item in data_dir.iterdir():
         (shutil.copytree if item.is_dir() else shutil.copy)(item, work / item.name)

@@ -320,3 +320,68 @@ SELECT * FROM orders ORDER BY line_id LIMIT 10;
 <p class="rows">10 linhas</p>
 
 <!-- /result -->
+
+## Módulo 3: o modelo estrela para o Power BI
+
+O Módulo 3 usa a mesma história (os 18 meses do Módulo 2), reorganizada como um **modelo estrela**: três fatos e quatro dimensões, prontas para o Power BI. Há dois jeitos de usar:
+
+1. **Só Power BI (recomendado para o módulo):** baixe os 7 CSVs abaixo e carregue com **Obter dados → Texto/CSV**. Confira os tipos no Power Query (datas como *Data*, preços como *Número decimal*).
+2. **Power BI + PostgreSQL:** rode o `setup_m3.sql` **depois** do `setup.sql` e do `setup_m2.sql`. Ele cria o schema `bi` com as mesmas tabelas, que você pode ler no Power BI com o conector PostgreSQL (necessário para praticar *query folding* na aula 3.11) e consultar em SQL para conferir os seus números.
+
+<p><a class="btn" href="/cursodata/data/setup_m3.sql" download>⬇ Baixar setup_m3.sql</a></p>
+
+| Arquivo / tabela | Tipo | Grão (uma linha = ...) | Chave ou colunas de ligação |
+| --- | --- | --- | --- |
+| <a href="/cursodata/data/m3/fact_sales.csv" download>fact_sales.csv</a> | Fato | uma linha de produto num pedido | `order_date`, `ship_date`, `account_key`, `product_key`, `channel` |
+| <a href="/cursodata/data/m3/fact_targets.csv" download>fact_targets.csv</a> | Fato | um mês × um canal (2025 e 2026 inteiros) | `month_start`, `channel` |
+| <a href="/cursodata/data/m3/fact_inventory.csv" download>fact_inventory.csv</a> | Fato (semiaditiva) | foto de um produto num armazém, no fim de cada mês de 2026 | `snapshot_date`, `product_key` |
+| <a href="/cursodata/data/m3/dim_date.csv" download>dim_date.csv</a> | Dimensão | um dia, de 01/01/2025 a 31/12/2026 | `date` |
+| <a href="/cursodata/data/m3/dim_product.csv" download>dim_product.csv</a> | Dimensão | um produto | `product_key` |
+| <a href="/cursodata/data/m3/dim_account.csv" download>dim_account.csv</a> | Dimensão | uma conta (com `segment` sem nulos e `region`) | `account_key` |
+| <a href="/cursodata/data/m3/dim_channel.csv" download>dim_channel.csv</a> | Dimensão | um canal | `channel` |
+
+Relacionamentos (todos muitos-para-um, filtro em direção única, da dimensão para a fato):
+
+| De (lado \*) | Para (lado 1) | Ativo? |
+| --- | --- | --- |
+| `fact_sales[order_date]` | `dim_date[date]` | Sim |
+| `fact_sales[ship_date]` | `dim_date[date]` | **Não** (usado com `USERELATIONSHIP`, aula 3.10) |
+| `fact_sales[product_key]` | `dim_product[product_key]` | Sim |
+| `fact_sales[account_key]` | `dim_account[account_key]` | Sim |
+| `fact_sales[channel]` | `dim_channel[channel]` | Sim |
+| `fact_targets[month_start]` | `dim_date[date]` | Sim |
+| `fact_targets[channel]` | `dim_channel[channel]` | Sim |
+| `fact_inventory[snapshot_date]` | `dim_date[date]` | Sim |
+| `fact_inventory[product_key]` | `dim_product[product_key]` | Sim |
+
+Antes de começar: desligue **Data/hora automática**, marque `dim_date` como **tabela de datas** e ordene `month_name` por `month_number` (aula 3.2). A `fact_sales` não tem coluna de receita: receita é medida (`SUMX`, aula 3.7).
+
+As metas de 2026 são a receita do mesmo mês de 2025 + 15%, arredondada para a centena; o 2º semestre de 2026 só tem meta (ainda não há vendas). Tamanho de cada tabela:
+
+```sql
+SELECT 'fact_sales' AS tabela, COUNT(*) AS linhas FROM bi.fact_sales
+UNION ALL SELECT 'fact_targets',   COUNT(*) FROM bi.fact_targets
+UNION ALL SELECT 'fact_inventory', COUNT(*) FROM bi.fact_inventory
+UNION ALL SELECT 'dim_date',       COUNT(*) FROM bi.dim_date
+UNION ALL SELECT 'dim_product',    COUNT(*) FROM bi.dim_product
+UNION ALL SELECT 'dim_account',    COUNT(*) FROM bi.dim_account
+UNION ALL SELECT 'dim_channel',    COUNT(*) FROM bi.dim_channel;
+```
+
+<!-- result -->
+
+| tabela | linhas |
+| --- | --- |
+| fact_sales | 335 |
+| fact_targets | 72 |
+| fact_inventory | 96 |
+| dim_date | 730 |
+| dim_product | 8 |
+| dim_account | 20 |
+| dim_channel | 3 |
+
+<p class="rows">7 linhas</p>
+
+<!-- /result -->
+
+**Como ler os blocos verdes "Resultado esperado".** O DAX só roda dentro do Power BI. Em cada aula do Módulo 3, as medidas importantes vêm com uma query SQL equivalente, executada de verdade nesta base; a tabela verde mostra o número que o seu visual deve exibir. A query fica recolhida embaixo, para você comparar a lógica do DAX com o SQL dos Módulos 1 e 2.

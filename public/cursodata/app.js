@@ -64,14 +64,32 @@
     }
     return out;
   }
+  /* ---------- Python highlighter: comments, strings (incl. triple-quoted and f-strings), numbers, keywords, builtins ---------- */
+  var PYKW = "False None True and as assert break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield".split(" ");
+  var PYFN = "print len range sum min max sorted round int float str bool list dict set tuple type isinstance enumerate zip open abs any all map filter".split(" ");
+  var PYKWS = {}, PYFNS = {};
+  PYKW.forEach(function (k) { PYKWS[k] = 1; }); PYFN.forEach(function (k) { PYFNS[k] = 1; });
+  function highlightPython(src) {
+    var re = /(#[^\n]*)|([rRbBfF]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'))|(@[A-Za-z_][\w.]*)|(\b\d+(?:_\d+)*(?:\.\d+)?(?:e-?\d+)?\b)|([A-Za-z_]\w*)|([\s\S])/g, out = "", m;
+    while ((m = re.exec(src))) {
+      if (m[1]) out += '<span class="tok-c">' + esc(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="tok-s">' + esc(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="tok-t">' + esc(m[3]) + "</span>";
+      else if (m[4]) out += '<span class="tok-n">' + m[4] + "</span>";
+      else if (m[5]) out += PYKWS[m[5]] ? '<span class="tok-k">' + m[5] + "</span>" : PYFNS[m[5]] ? '<span class="tok-f">' + m[5] + "</span>" : esc(m[5]);
+      else out += esc(m[6]);
+    }
+    return out;
+  }
   function enhanceCode(root) {
     Array.prototype.forEach.call(root.querySelectorAll("pre > code"), function (code) {
       var lang = (code.className.match(/language-(\w+)/) || [])[1] || "";
       var raw = code.textContent;
       if (lang === "sql") code.innerHTML = highlightSQL(raw);
       else if (lang === "dax" || lang === "m") code.innerHTML = highlightDAX(raw);
+      else if (lang === "python") code.innerHTML = highlightPython(raw);
       var pre = code.parentNode;
-      if (lang) { var t = document.createElement("span"); t.className = "lang-tag"; t.textContent = lang; pre.appendChild(t); }
+      if (lang && lang !== "text") { var t = document.createElement("span"); t.className = "lang-tag"; t.textContent = lang; pre.appendChild(t); }
       var b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copiar";
       b.addEventListener("click", function () {
         var done = function () { b.textContent = "Copiado ✓"; setTimeout(function () { b.textContent = "Copiar"; }, 1500); };

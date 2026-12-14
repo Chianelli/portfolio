@@ -85,3 +85,8 @@ li.task { list-style: none; margin-left: -1.3em; }
 details.check { margin: .25rem 0 1rem; font-size: .9rem; }
 details.check > summary { cursor: pointer; color: #475569; }
 details.check pre { margin-top: .5rem; }
+
+/* Módulo 4 (Python): gráficos gerados pelo código e erros esperados */
+img.plot { display: block; max-width: 100%; height: auto; margin: 8px 0 10px; border-radius: 6px; background: #fff; }
+.result.error { border-color: #f3b4b4; background: #fff7f7; }
+.result.error .result-h { color: #b42318; }

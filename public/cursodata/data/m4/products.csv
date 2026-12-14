@@ -1,0 +1,9 @@
+product_id,product_name,category,unit_cost,list_price
+101,Paracetamol 500mg x24,OTC,0.80,2.50
+102,Ibuprofen 400mg x24,OTC,1.10,3.20
+103,Vitamin D3 1000IU x90,Supplements,2.40,8.90
+104,Omega-3 x60,Supplements,3.10,11.50
+105,Hand Sanitiser 500ml,Hygiene,1.30,4.75
+106,Surgical Masks x50,Hygiene,2.00,6.40
+107,Blood Glucose Strips x50,Medical Devices,9.50,24.00
+108,Digital Thermometer,Medical Devices,4.20,12.99

@@ -13,9 +13,13 @@ function prep(md) {
     // "expected result" and tuck the SQL into a collapsible box under it.
     .replace(/```sql check\n([\s\S]*?)```\s*<!-- result -->([\s\S]*?)<!-- \/result -->/g,
       (_, sql, res) => `<div class="result expected"><div class="result-h">Resultado esperado no visual (conferido com SQL)</div>\n\n${res.trim()}\n\n<details class="check"><summary>Ver a query SQL de conferência</summary>\n\n\`\`\`sql\n${sql}\`\`\`\n\n</details>\n\n</div>`)
+    // Python lessons: a ```python error block shows the exception it raises, rendered as an "expected error".
+    .replace(/```python error\n([\s\S]*?)```\s*<!-- result -->\s*/g,
+      (_, code) => `\`\`\`python\n${code}\`\`\`\n\n<div class="result error"><div class="result-h">Erro esperado</div>\n\n`)
     .replace(/<!-- result -->\s*/g, '<div class="result"><div class="result-h">Resultado</div>\n\n')
     .replace(/\s*<!-- \/result -->/g, "\n\n</div>")
-    .replace(/```sql norun/g, "```sql");
+    .replace(/```sql norun/g, "```sql")
+    .replace(/```python (?:norun|error)/g, "```python");
 }
 function post(html) {
   return html

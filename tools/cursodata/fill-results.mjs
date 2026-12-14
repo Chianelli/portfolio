@@ -6,7 +6,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const dir = process.argv[2];
-const files = fs.readdirSync(dir).filter(f => /^1-\d\d\.md$/.test(f)).sort();
+const files = fs.readdirSync(dir).filter(f => /^\d-\d\d\.md$/.test(f)).sort();
 let failures = 0;
 const pg = (args, input) => execFileSync("su", ["postgres", "-c", args], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
 
@@ -24,7 +24,8 @@ function toTable(csv) {
   if (cur || row.length) { row.push(cur); rows.push(row); }
   if (!rows.length) return "";
   const [h, ...b] = rows;
-  const cell = v => (v === "" ? "NULL" : v.replace(/\|/g, "\\|"));
+  if (h.length === 1 && h[0] === "QUERY PLAN") return "```text\n" + b.map(r => r[0]).join("\n") + "\n```";
+  const cell = v => v.replace(/\|/g, "\\|");
   const out = ["| " + h.join(" | ") + " |", "|" + h.map(() => " --- ").join("|") + "|"];
   b.forEach(r => out.push("| " + r.map(cell).join(" | ") + " |"));
   return out.join("\n") + "\n\n" + `<p class="rows">${b.length} ${b.length === 1 ? "linha" : "linhas"}</p>`;

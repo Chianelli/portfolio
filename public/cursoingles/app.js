@@ -566,12 +566,12 @@
     } else if (t.kind === "soon") {
       cta = '<div class="card hl"><h2>Parabéns! Você concluiu todo o conteúdo publicado até agora.</h2><p>As próximas aulas estão sendo preparadas. Enquanto isso, mantenha a revisão diária em dia.</p></div>';
     } else {
-      cta = '<div class="card hl"><h2>🎉 Você concluiu o curso até o B1!</h2><p>Continue revisando todos os dias para manter o nível.</p></div>';
+      cta = '<div class="card hl"><h2>🎉 Você concluiu o curso até o B2!</h2><p>Continue revisando todos os dias para manter o nível.</p></div>';
     }
     var lp = levelProgress(lv);
     var weak = weakPoints(4);
     app.innerHTML =
-      '<h1>Olá, ' + esc(PROFILE.name) + '! 👋</h1><p class="muted">Seu caminho: A1 → A2 → A2+ → B1, com foco na vida real em Cork. Você só avança quando provar que aprendeu.</p>' +
+      '<h1>Olá, ' + esc(PROFILE.name) + '! 👋</h1><p class="muted">Seu caminho: A1 → A2 → A2+ → B1 → B2, com foco na vida real em Cork. Você só avança quando provar que aprendeu.</p>' +
       cta +
       '<div class="grid2">' +
       '<div class="card"><div class="spread"><h3>Revisão de hoje</h3>' + (due ? '<span class="pill warn">' + due + " itens</span>" : '<span class="pill ok">em dia</span>') + "</div>" +

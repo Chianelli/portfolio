@@ -207,3 +207,116 @@ SELECT * FROM employees;
 <p class="rows">7 linhas</p>
 
 <!-- /result -->
+
+## Módulo 2: a base de 18 meses
+
+O Módulo 2 precisa de histórico para YoY, coortes e Pareto. Rode o `setup_m2.sql` **depois** do `setup.sql` (ele usa a tabela `products`). Ele cria duas tabelas novas e não altera as do Módulo 1.
+
+<p><a class="btn" href="/cursodata/data/setup_m2.sql" download>⬇ Baixar setup_m2.sql</a></p>
+
+| Tabela | Grão (uma linha = ...) | Chave | Liga com |
+| --- | --- | --- | --- |
+| `accounts` | uma conta do CRM (20 contas; as 8 primeiras são os clientes do Módulo 1) | `account_id` | `orders.account_id` |
+| `orders` | uma linha de produto num pedido (jan/2025 a jun/2026) | `line_id` | `accounts`, `products` |
+
+Um pedido (`order_id`) pode ter várias linhas. Pedidos = `COUNT(DISTINCT order_id)`; linhas = `COUNT(*)`.
+
+### `accounts`
+
+```sql
+SELECT * FROM accounts;
+```
+
+<!-- result -->
+
+| account_id | account_name | city | country | segment | created_at |
+| --- | --- | --- | --- | --- | --- |
+| 1 | PharmaPlus Cork | Cork | Ireland | Retail Pharmacy | 2023-02-10 |
+| 2 | Liffey Health Group | Dublin | Ireland | Hospital | 2022-11-05 |
+| 3 | Corrib Care | Galway | Ireland | Retail Pharmacy | 2024-01-20 |
+| 4 | Shannon MedSupply | Limerick | Ireland | Wholesaler | 2023-06-15 |
+| 5 | Lagan Pharmacy Ltd | Belfast | United Kingdom | Retail Pharmacy | 2024-03-02 |
+| 6 | St. Fin Barre Clinic | Cork | Ireland | Hospital | 2024-05-18 |
+| 7 | Dodder Wellness | Dublin | Ireland | NULL | 2024-09-01 |
+| 8 | Thames Health Supplies | London | United Kingdom | Wholesaler | 2023-09-12 |
+| 9 | Kinsale Chemists | Cork | Ireland | Retail Pharmacy | 2025-01-28 |
+| 10 | Boyne Valley Pharmacy | Drogheda | Ireland | Retail Pharmacy | 2025-02-14 |
+| 11 | Mercy Wards Ltd | Cork | Ireland | Hospital | 2025-03-03 |
+| 12 | Suir Health Stores | Waterford | Ireland | Retail Pharmacy | 2025-03-21 |
+| 13 | Mersey MedSupplies | Liverpool | United Kingdom | Wholesaler | 2025-04-09 |
+| 14 | Galway Bay Clinic | Galway | Ireland | Hospital | 2025-05-12 |
+| 15 | Kilkenny Care Pharmacy | Kilkenny | Ireland | Retail Pharmacy | 2025-06-02 |
+| 16 | Clyde Health Wholesale | Glasgow | United Kingdom | Wholesaler | 2025-08-19 |
+| 17 | Blackwater Pharmacy | Mallow | Ireland | Retail Pharmacy | 2025-09-08 |
+| 18 | Tralee Medical Centre | Tralee | Ireland | Hospital | 2025-10-27 |
+| 19 | Lee Road Pharmacy | Cork | Ireland | Retail Pharmacy | 2026-01-13 |
+| 20 | Docklands Health | Dublin | Ireland | Retail Pharmacy | 2026-02-23 |
+
+<p class="rows">20 linhas</p>
+
+<!-- /result -->
+
+### `orders` (resumo por mês)
+
+```sql
+SELECT DATE_TRUNC('month', order_date)::date AS month,
+       COUNT(DISTINCT order_id)              AS orders,
+       COUNT(*)                              AS lines,
+       COUNT(DISTINCT account_id)            AS active_accounts,
+       SUM(quantity * unit_price)            AS revenue
+FROM orders
+GROUP BY 1
+ORDER BY 1;
+```
+
+<!-- result -->
+
+| month | orders | lines | active_accounts | revenue |
+| --- | --- | --- | --- | --- |
+| 2025-01-01 | 7 | 14 | 7 | 9975.70 |
+| 2025-02-01 | 8 | 14 | 8 | 8853.90 |
+| 2025-03-01 | 10 | 18 | 10 | 11261.75 |
+| 2025-04-01 | 8 | 13 | 8 | 6521.50 |
+| 2025-05-01 | 11 | 16 | 11 | 9422.65 |
+| 2025-06-01 | 13 | 21 | 13 | 7501.00 |
+| 2025-07-01 | 13 | 20 | 13 | 7947.05 |
+| 2025-08-01 | 12 | 22 | 12 | 11828.30 |
+| 2025-09-01 | 13 | 22 | 13 | 13525.05 |
+| 2025-10-01 | 14 | 21 | 14 | 8697.50 |
+| 2025-11-01 | 10 | 18 | 10 | 11001.65 |
+| 2025-12-01 | 11 | 17 | 11 | 17571.75 |
+| 2026-01-01 | 11 | 22 | 11 | 17955.75 |
+| 2026-02-01 | 9 | 13 | 9 | 13040.10 |
+| 2026-03-01 | 11 | 15 | 11 | 10747.25 |
+| 2026-04-01 | 14 | 27 | 14 | 16091.55 |
+| 2026-05-01 | 12 | 21 | 12 | 16118.10 |
+| 2026-06-01 | 13 | 21 | 13 | 10975.25 |
+
+<p class="rows">18 linhas</p>
+
+<!-- /result -->
+
+### `orders` (primeiras linhas)
+
+```sql
+SELECT * FROM orders ORDER BY line_id LIMIT 10;
+```
+
+<!-- result -->
+
+| line_id | order_id | order_date | account_id | product_id | quantity | unit_price | channel |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 5001 | 2025-01-06 | 1 | 102 | 95 | 3.14 | Online |
+| 2 | 5001 | 2025-01-06 | 1 | 104 | 45 | 11.27 | Online |
+| 3 | 5002 | 2025-01-01 | 2 | 101 | 40 | 2.35 | Direct |
+| 4 | 5002 | 2025-01-01 | 2 | 107 | 10 | 22.56 | Direct |
+| 5 | 5003 | 2025-01-15 | 3 | 102 | 55 | 3.20 | Online |
+| 6 | 5003 | 2025-01-15 | 3 | 105 | 100 | 4.75 | Online |
+| 7 | 5004 | 2025-01-12 | 4 | 106 | 275 | 5.63 | Distributor |
+| 8 | 5005 | 2025-01-05 | 5 | 101 | 105 | 2.45 | Online |
+| 9 | 5005 | 2025-01-05 | 5 | 108 | 35 | 12.99 | Online |
+| 10 | 5006 | 2025-01-08 | 6 | 101 | 55 | 2.30 | Direct |
+
+<p class="rows">10 linhas</p>
+
+<!-- /result -->

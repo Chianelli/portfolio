@@ -70,7 +70,7 @@
     function viewChooser() {
       app.innerHTML = '<h1>Qual curso agora?</h1><p class="muted">O progresso é salvo na sua conta e aparece em qualquer aparelho.</p>' +
         '<div class="courses">' +
-        '<a class="course en" href="/cursos/ingles/"><div class="ico">🍀</div><b>Inglês</b><span>English for Cork · A1 → B1</span></a>' +
+        '<a class="course en" href="/cursos/ingles/"><div class="ico">🍀</div><b>Inglês</b><span>English for Cork · A1 → B2</span></a>' +
         '<a class="course data" href="/cursos/data/"><div class="ico">📊</div><b>Data Analytics</b><span>Data &amp; BI Analyst Ireland</span></a>' +
         '</div><div class="foot"><span>Conectado como ' + esc(name(CURSOS.user())) + '</span><button class="link" id="out">Sair</button></div>';
       document.getElementById("out").onclick = function () { CURSOS.logout(); viewLogin(); };

@@ -79,6 +79,27 @@ window.COURSE = {
         "so / such, -ed / -ing adjectives, zero conditional",
         "Final review and free conversation"
       ]
+    },
+    {
+      id: "b2", name: "B2", title: "Confiança",
+      desc: "Fluência para trabalhar e estudar: futuro avançado, condicionais mistas, passiva com verbos de opinião, modais do passado, verbos de relato, ênfase, collocations e escrita formal de ensaios e relatórios.",
+      roadmap: [
+        "Future continuous and future perfect",
+        "Past habits and narrative: would, used to, past perfect continuous",
+        "Mixed conditionals and alternatives to if",
+        "Advanced passive: it is said that, have something done",
+        "Past modals: needn't have, could have, was able to",
+        "Advanced relative and participle clauses",
+        "Reporting verbs: suggest, deny, admit, warn",
+        "Wishes and preferences: I'd rather, it's time, if only",
+        "Advanced verb patterns: gerunds and infinitives",
+        "Quantifiers and articles: both, either, neither, few, the",
+        "Emphasis: cleft sentences and inversion",
+        "Work English: collocations and phrasal verbs",
+        "Writing at B2: essays, reports and reviews",
+        "Discussion and negotiation: agreeing, persuading, compromising",
+        "Final B2 review"
+      ]
     }
   ],
   tags: {
@@ -192,6 +213,29 @@ window.COURSE = {
     "deduction": "must / might / can't (+ have)",
     "ed-ing": "-ed x -ing (bored / boring)",
     "so-such": "so / such",
-    "review-b1": "Revisão geral B1"
+    "review-b1": "Revisão geral B1",
+    "fut-cont": "Future continuous (will be + -ing)",
+    "fut-perf": "Future perfect (will have + participle)",
+    "would-used": "would / used to / be used to",
+    "past-perf-cont": "Past perfect continuous",
+    "mixed-cond": "Mixed conditionals",
+    "if-alt": "unless / as long as / in case / otherwise",
+    "passive-adv": "It is said that / is believed to",
+    "causative": "have / get something done",
+    "past-modal": "needn't have / was able to / could have",
+    "relative-adv": "Non-defining clauses, most of whom",
+    "participle": "Participle clauses (Having finished...)",
+    "report-verbs": "Reporting verbs (suggest, deny, warn)",
+    "wish-pref": "wish / I'd rather / it's time",
+    "verb-patterns": "remember / stop / try + -ing or to",
+    "quantifiers": "both / either / neither / few / each",
+    "articles": "Articles (the / no article)",
+    "emphasis": "Cleft sentences, emphatic do",
+    "inversion": "Negative inversion (Never have I...)",
+    "work-eng": "Work collocations and phrasal verbs",
+    "b2-writing": "Formal writing and linkers",
+    "discussion": "Agreeing and disagreeing",
+    "negotiation": "Negotiating and compromising",
+    "review-b2": "Revisão geral B2"
   }
 };

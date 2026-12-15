@@ -1,4 +1,4 @@
-// Builds /cursodata/data/m1.js from the lesson markdown files.
+// Builds /cursos/data/data/m1.js from the lesson markdown files.
 // Usage: node build.mjs <lessonsDir> <outFile> <moduleId>
 import fs from "node:fs";
 import path from "node:path";

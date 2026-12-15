@@ -209,3 +209,5 @@ textarea.txt { min-height: 140px; resize: vertical; }
 .q-wrong { text-decoration: underline wavy #e3a1a1; text-underline-offset: 5px; }
 .feedback .given { text-decoration: line-through; color: var(--bad); }
 .feedback mark { background: #fde68a; padding: 0 2px; border-radius: 3px; }
+.sync-status { font-size: .78rem; color: rgba(255,255,255,.85); white-space: nowrap; }
+.sync-status.bad { color: #fecaca; }

@@ -2,14 +2,25 @@
    window.COURSE_CONTENT[moduleId] (aulas geradas a partir de Markdown). */
 (function () {
   "use strict";
+  // login partilhado (/cursos): sem sessão, volta para a tela de login
+  if (window.CURSOS && !CURSOS.requireLogin()) return;
   var C = window.COURSE, CONTENT = window.COURSE_CONTENT || {};
   var app = document.getElementById("app");
-  var KEY = "cursodata.progress.v1";
+  // cada conta tem a sua cópia local; a do Luan mantém a chave original (progresso que já existia)
+  var ACCOUNT = window.CURSOS ? CURSOS.user() : null;
+  var KEY = "cursodata.progress.v1" + (ACCOUNT && ACCOUNT !== "luan" ? "-" + ACCOUNT : "");
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { done: {} }; } catch (e) { return { done: {} }; } }
   var S = load();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var SYNC = null;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (SYNC) SYNC.save(); }
+  // aula desmarcada guarda a hora em S.undone: na mescla com a nuvem, vale a ação mais recente
+  function normalize(m) {
+    m.done = m.done || {}; m.undone = m.undone || {};
+    for (var k in m.undone) if (m.done[k] && m.done[k] <= m.undone[k]) delete m.done[k];
+    return m;
+  }
 
   function mod(id) { return C.levels.filter(function (m) { return m.id === id; })[0]; }
   function lessonsOf(m) { return (CONTENT[m.id] && CONTENT[m.id].lessons) || []; }
@@ -161,7 +172,8 @@
       "</div>";
     enhanceCode(app);
     document.getElementById("mark").addEventListener("click", function () {
-      if (S.done[id]) delete S.done[id]; else S.done[id] = Date.now();
+      S.undone = S.undone || {};
+      if (S.done[id]) { delete S.done[id]; S.undone[id] = Date.now(); } else S.done[id] = Date.now();
       save(); lessonView(id);
     });
   }
@@ -171,7 +183,8 @@
     enhanceCode(app);
   }
 
-  function route() {
+  function route() { render(); window.scrollTo(0, 0); }
+  function render() {
     var h = location.hash.replace(/^#\/?/, "").split("/");
     Array.prototype.forEach.call(document.querySelectorAll(".topnav a"), function (a) {
       a.classList.toggle("active", a.getAttribute("data-nav") === (h[0] === "" ? "home" : h[0] === "l" ? "m" : h[0]));
@@ -180,8 +193,14 @@
     else if (h[0] === "l") lessonView(h[1]);
     else if (h[0] === "base") baseView();
     else home();
-    window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
   route();
+  if (window.CURSOS) SYNC = CURSOS.attach({
+    course: "data", profile: "default",
+    get: function () { return S; },
+    set: function (m) { S = m; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} },
+    normalize: normalize,
+    onRemote: render
+  });
 })();

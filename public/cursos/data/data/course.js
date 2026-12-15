@@ -1,5 +1,5 @@
 /* /cursodata: estrutura do curso (módulos, roadmap de aulas e projetos).
-   Mesmo padrão de /cursoingles/data/course.js: o conteúdo de cada módulo fica em
+   Mesmo padrão de /cursos/ingles/data/course.js: o conteúdo de cada módulo fica em
    data/<moduleId>.js e se registra em window.COURSE_CONTENT[moduleId] = { lessons: [...] }.
 
    Formato proposto de uma aula (data/m1.js, m2.js, ...):

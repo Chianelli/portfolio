@@ -4,6 +4,9 @@
 (function () {
   "use strict";
 
+  // login partilhado (/cursos): sem sessão, volta para a tela de login
+  if (window.CURSOS && !CURSOS.requireLogin()) return;
+  var ACCOUNT = window.CURSOS ? CURSOS.user() : null;
   var C = window.COURSE;
   var CONTENT = window.COURSE_CONTENT;
   var app = document.getElementById("app");
@@ -50,11 +53,25 @@
     return blankState();
   }
   var S = blankState();
+  var SYNC = null;
   function setProfile(id) {
     PROFILE = PROFILES.filter(function (p) { return p.id === id; })[0] || null;
+    SYNC = null;
     if (!PROFILE) { STORE_KEY = null; S = blankState(); return; }
     STORE_KEY = PROFILE.key;
     S = loadState();
+    if (window.CURSOS) {
+      var pid = PROFILE.id, key = STORE_KEY;
+      var mine = function () { return PROFILE && PROFILE.id === pid; };
+      SYNC = CURSOS.attach({
+        course: "ingles", profile: pid,
+        get: function () { return mine() ? S : null; },
+        set: function (m) { if (!mine()) return; S = m; try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} },
+        // ajustes (velocidade da voz) ficam com o deste aparelho; o resto é mesclado sem perder progresso
+        normalize: function (m) { if (mine() && S.settings) m.settings = S.settings; return m; },
+        onRemote: function () { if (mine()) route(); }
+      });
+    }
     try { sessionStorage.setItem("efc-profile", PROFILE.id); localStorage.setItem("efc-last-profile", PROFILE.id); } catch (e) {}
     var who = document.getElementById("who");
     if (who) { who.textContent = "👤 " + PROFILE.name; who.hidden = false; }
@@ -64,6 +81,7 @@
     var d = today();
     if (S.days[S.days.length - 1] !== d) { S.days.push(d); if (S.days.length > 400) S.days = S.days.slice(-400); }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {}
+    if (SYNC) SYNC.save();
     updateBadge();
   }
   function LS(id) { return S.lessons[id] || (S.lessons[id] = { steps: {}, best: 0, passed: false, attempts: 0 }); }
@@ -1024,7 +1042,7 @@
       [0.8, 0.95, 1.1].map(function (r) { return '<button class="btn sm ' + (S.settings.rate === r ? "" : "ghost") + '" data-rate="' + r + '">' + (r < 0.9 ? "Mais devagar" : r < 1 ? "Normal" : "Mais rápido") + "</button>"; }).join("") +
       speakBtn("Hi! How's it going? Welcome to Cork.") + "</div>" +
       '<p class="small muted">Voz em uso: ' + esc(voices[0] ? voices[0].name + " (" + voices[0].lang + ")" : "padrão do navegador") + ". Para sotaque irlandês/britânico, instale a voz English (Ireland) ou (UK) no sistema.</p></div>";
-    html += '<div class="card"><h3>Backup do progresso</h3><p class="small muted">O progresso fica salvo só neste navegador. Para usar em outro aparelho, baixe o backup aqui e importe lá.</p>' +
+    html += '<div class="card"><h3>Backup do progresso</h3><p class="small muted">O progresso é salvo na sua conta e neste navegador. O backup é uma cópia extra, em arquivo.</p>' +
       '<div class="row"><button class="btn" id="exp">Baixar backup</button><label class="btn ghost">Importar backup<input type="file" id="imp" accept="application/json,.json" hidden></label>' +
       '<button class="btn ghost" id="reset" style="color:var(--bad);border-color:var(--bad)">Apagar tudo</button></div></div>';
     app.innerHTML = html;
@@ -1055,13 +1073,21 @@
     var last = ""; try { last = localStorage.getItem("efc-last-profile") || ""; } catch (e) {}
     var who = document.getElementById("who"); if (who) who.hidden = true;
     app.innerHTML = '<div class="profiles"><h1>Quem vai estudar agora?</h1>' +
-      '<p class="muted">Cada pessoa tem o seu próprio progresso, revisões e provas, salvos neste navegador.</p>' +
+      '<p class="muted">Cada pessoa tem o seu próprio progresso, revisões e provas, salvos na sua conta.</p>' +
       '<div class="profile-list">' + PROFILES.map(function (p) {
         var st = null; try { st = JSON.parse(localStorage.getItem(p.key)); } catch (e) {}
         var done = 0; if (st && st.lessons) for (var k in st.lessons) if (st.lessons[k].passed) done++;
         return '<button class="profile-btn' + (p.id === last ? " last" : "") + '" data-profile="' + p.id + '"><span class="avatar">' + esc(p.name[0]) + '</span>' +
           '<b>' + esc(p.name) + '</b><span class="small muted">' + (done ? done + (done === 1 ? " aula concluída" : " aulas concluídas") : "Começar do zero") + "</span></button>";
       }).join("") + "</div></div>";
+    if (window.CURSOS) PROFILES.forEach(function (p) {
+      CURSOS.pull("ingles", p.id).then(function (st) {
+        var loc = null; try { loc = JSON.parse(localStorage.getItem(p.key)); } catch (e) {}
+        st = CURSOS.merge(loc, st);
+        var done = 0; if (st && st.lessons) for (var k in st.lessons) if (st.lessons[k].passed) done++;
+        var b = $('[data-profile="' + p.id + '"] .small'); if (b && done) b.textContent = done + (done === 1 ? " aula concluída" : " aulas concluídas");
+      }, function () {});
+    });
     $all("[data-profile]").forEach(function (b) {
       b.onclick = function () {
         setProfile(b.dataset.profile);
@@ -1087,10 +1113,14 @@
   }
   window.addEventListener("hashchange", route);
   document.addEventListener("click", function (e) {
+    if (e.target.closest("#who") && LOCKED) { e.preventDefault(); location.href = "/cursos/"; return; }
     if (e.target.closest("#who")) { e.preventDefault(); setProfile(null); try { sessionStorage.removeItem("efc-profile"); } catch (x) {} viewProfiles(); }
   });
   // same tab (reload) keeps the chosen person; a new visit asks again
-  try { var sp = sessionStorage.getItem("efc-profile"); if (sp) setProfile(sp); } catch (e) {}
+  // com login, a conta é a pessoa: sem tela de escolha de perfil
+  var LOCKED = PROFILES.some(function (p) { return p.id === ACCOUNT; });
+  if (LOCKED) setProfile(ACCOUNT);
+  else try { var sp = sessionStorage.getItem("efc-profile"); if (sp) setProfile(sp); } catch (e) {}
   // a link to the page already open (e.g. "retake test") should re-render it
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href^='#']");

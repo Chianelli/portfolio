@@ -36,7 +36,8 @@ for (const f of files) {
   pg(`dropdb --if-exists ${db} && createdb -T curso ${db}`);
   let md = fs.readFileSync(path.join(dir, f), "utf8");
   // strip old results
-  md = md.replace(/<!-- result -->[\s\S]*?<!-- \/result -->/g, "<!-- result -->");
+  // only results of SQL blocks (Python results in mixed lessons belong to fill-python.py)
+  md = md.replace(/(```sql[^\n]*\n(?:(?!```)[\s\S])*?```\n\n?<!-- result -->)(?:(?!<!-- result -->)[\s\S])*?<!-- \/result -->/g, "$1");
   const re = /```sql([^\n]*)\n([\s\S]*?)```(\n\n?<!-- result -->)?/g;
   let out = "", last = 0, m, n = 0;
   while ((m = re.exec(md))) {

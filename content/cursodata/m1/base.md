@@ -9,7 +9,7 @@ Escolha um caminho:
 1. **Recomendado: PostgreSQL no seu computador.** Instale o PostgreSQL (postgresql.org/download) e um editor visual, como DBeaver ou pgAdmin. Crie um banco chamado `curso`, abra um editor SQL e rode o arquivo inteiro do `setup.sql`.
 2. **Sem instalar nada: um playground online de PostgreSQL** (por exemplo, DB Fiddle ou OneCompiler). Cole o `setup.sql` na área de schema e escreva as queries ao lado. Bom para treinar no celular ou num computador do trabalho.
 
-<p><a class="btn" href="/cursodata/data/setup.sql" download>⬇ Baixar setup.sql</a></p>
+<p><a class="btn" href="/cursos/data/data/setup.sql" download>⬇ Baixar setup.sql</a></p>
 
 O script apaga e recria as tabelas. Se você estragar algo na aula 1.9 (UPDATE sem WHERE acontece com todo mundo), é só rodar de novo.
 
@@ -212,7 +212,7 @@ SELECT * FROM employees;
 
 O Módulo 2 precisa de histórico para YoY, coortes e Pareto. Rode o `setup_m2.sql` **depois** do `setup.sql` (ele usa a tabela `products`). Ele cria duas tabelas novas e não altera as do Módulo 1.
 
-<p><a class="btn" href="/cursodata/data/setup_m2.sql" download>⬇ Baixar setup_m2.sql</a></p>
+<p><a class="btn" href="/cursos/data/data/setup_m2.sql" download>⬇ Baixar setup_m2.sql</a></p>
 
 | Tabela | Grão (uma linha = ...) | Chave | Liga com |
 | --- | --- | --- | --- |
@@ -328,17 +328,17 @@ O Módulo 3 usa a mesma história (os 18 meses do Módulo 2), reorganizada como 
 1. **Só Power BI (recomendado para o módulo):** baixe os 7 CSVs abaixo e carregue com **Obter dados → Texto/CSV**. Confira os tipos no Power Query (datas como *Data*, preços como *Número decimal*).
 2. **Power BI + PostgreSQL:** rode o `setup_m3.sql` **depois** do `setup.sql` e do `setup_m2.sql`. Ele cria o schema `bi` com as mesmas tabelas, que você pode ler no Power BI com o conector PostgreSQL (necessário para praticar *query folding* na aula 3.11) e consultar em SQL para conferir os seus números.
 
-<p><a class="btn" href="/cursodata/data/setup_m3.sql" download>⬇ Baixar setup_m3.sql</a></p>
+<p><a class="btn" href="/cursos/data/data/setup_m3.sql" download>⬇ Baixar setup_m3.sql</a></p>
 
 | Arquivo / tabela | Tipo | Grão (uma linha = ...) | Chave ou colunas de ligação |
 | --- | --- | --- | --- |
-| <a href="/cursodata/data/m3/fact_sales.csv" download>fact_sales.csv</a> | Fato | uma linha de produto num pedido | `order_date`, `ship_date`, `account_key`, `product_key`, `channel` |
-| <a href="/cursodata/data/m3/fact_targets.csv" download>fact_targets.csv</a> | Fato | um mês × um canal (2025 e 2026 inteiros) | `month_start`, `channel` |
-| <a href="/cursodata/data/m3/fact_inventory.csv" download>fact_inventory.csv</a> | Fato (semiaditiva) | foto de um produto num armazém, no fim de cada mês de 2026 | `snapshot_date`, `product_key` |
-| <a href="/cursodata/data/m3/dim_date.csv" download>dim_date.csv</a> | Dimensão | um dia, de 01/01/2025 a 31/12/2026 | `date` |
-| <a href="/cursodata/data/m3/dim_product.csv" download>dim_product.csv</a> | Dimensão | um produto | `product_key` |
-| <a href="/cursodata/data/m3/dim_account.csv" download>dim_account.csv</a> | Dimensão | uma conta (com `segment` sem nulos e `region`) | `account_key` |
-| <a href="/cursodata/data/m3/dim_channel.csv" download>dim_channel.csv</a> | Dimensão | um canal | `channel` |
+| <a href="/cursos/data/data/m3/fact_sales.csv" download>fact_sales.csv</a> | Fato | uma linha de produto num pedido | `order_date`, `ship_date`, `account_key`, `product_key`, `channel` |
+| <a href="/cursos/data/data/m3/fact_targets.csv" download>fact_targets.csv</a> | Fato | um mês × um canal (2025 e 2026 inteiros) | `month_start`, `channel` |
+| <a href="/cursos/data/data/m3/fact_inventory.csv" download>fact_inventory.csv</a> | Fato (semiaditiva) | foto de um produto num armazém, no fim de cada mês de 2026 | `snapshot_date`, `product_key` |
+| <a href="/cursos/data/data/m3/dim_date.csv" download>dim_date.csv</a> | Dimensão | um dia, de 01/01/2025 a 31/12/2026 | `date` |
+| <a href="/cursos/data/data/m3/dim_product.csv" download>dim_product.csv</a> | Dimensão | um produto | `product_key` |
+| <a href="/cursos/data/data/m3/dim_account.csv" download>dim_account.csv</a> | Dimensão | uma conta (com `segment` sem nulos e `region`) | `account_key` |
+| <a href="/cursos/data/data/m3/dim_channel.csv" download>dim_channel.csv</a> | Dimensão | um canal | `channel` |
 
 Relacionamentos (todos muitos-para-um, filtro em direção única, da dimensão para a fato):
 
@@ -420,13 +420,13 @@ Baixe todos para **a mesma pasta** do seu notebook:
 
 | Arquivo | O que é | Problemas de propósito (você vai corrigir) |
 | --- | --- | --- |
-| <a href="/cursodata/data/m4/orders_erp.csv" download>orders_erp.csv</a> | Export do ERP: 342 linhas de pedidos, jan/2025 a jun/2026 | Separador `;`, vírgula decimal, datas dd/mm/aaaa, canal escrito de jeitos diferentes, 6 linhas duplicadas, 3 linhas sem quantidade, 1 pedido de uma conta que não existe no CRM |
-| <a href="/cursodata/data/m4/accounts_crm.xlsx" download>accounts_crm.xlsx</a> | Cadastro de contas do CRM (aba `Accounts`), 21 linhas | Espaços sobrando na cidade, segmento vazio, uma conta repetida com o segmento em minúsculas |
-| <a href="/cursodata/data/m4/products.csv" download>products.csv</a> | Os 8 produtos, com custo e preço de lista | Nenhum: arquivo limpo |
-| <a href="/cursodata/data/m4/targets_2026_wide.csv" download>targets_2026_wide.csv</a> | Metas de 2026 por canal, um mês por coluna (como a planilha do comercial) | Formato largo, para treinar o `melt` (aula 4.7) |
-| <a href="/cursodata/data/m4/lee_valley.sqlite" download>lee_valley.sqlite</a> | Banco SQLite com `orders`, `accounts` e `products` na versão oficial (335 linhas de pedidos) | Nenhum: é a "fonte da verdade" para reconciliar com o ERP (aulas 4.6 e 4.10) |
-| <a href="/cursodata/data/m4/fx_eur_gbp_sample.json" download>fx_eur_gbp_sample.json</a> | Taxas EUR→GBP fictícias, uma por mês, no formato de uma resposta de API | Nenhum (aula 4.10) |
-| <a href="/cursodata/data/m4/lv_cleaning.py" download>lv_cleaning.py</a> | As funções de limpeza que você constrói na aula 4.5 | Use a partir da aula 4.6: `from lv_cleaning import load_clean_data` |
+| <a href="/cursos/data/data/m4/orders_erp.csv" download>orders_erp.csv</a> | Export do ERP: 342 linhas de pedidos, jan/2025 a jun/2026 | Separador `;`, vírgula decimal, datas dd/mm/aaaa, canal escrito de jeitos diferentes, 6 linhas duplicadas, 3 linhas sem quantidade, 1 pedido de uma conta que não existe no CRM |
+| <a href="/cursos/data/data/m4/accounts_crm.xlsx" download>accounts_crm.xlsx</a> | Cadastro de contas do CRM (aba `Accounts`), 21 linhas | Espaços sobrando na cidade, segmento vazio, uma conta repetida com o segmento em minúsculas |
+| <a href="/cursos/data/data/m4/products.csv" download>products.csv</a> | Os 8 produtos, com custo e preço de lista | Nenhum: arquivo limpo |
+| <a href="/cursos/data/data/m4/targets_2026_wide.csv" download>targets_2026_wide.csv</a> | Metas de 2026 por canal, um mês por coluna (como a planilha do comercial) | Formato largo, para treinar o `melt` (aula 4.7) |
+| <a href="/cursos/data/data/m4/lee_valley.sqlite" download>lee_valley.sqlite</a> | Banco SQLite com `orders`, `accounts` e `products` na versão oficial (335 linhas de pedidos) | Nenhum: é a "fonte da verdade" para reconciliar com o ERP (aulas 4.6 e 4.10) |
+| <a href="/cursos/data/data/m4/fx_eur_gbp_sample.json" download>fx_eur_gbp_sample.json</a> | Taxas EUR→GBP fictícias, uma por mês, no formato de uma resposta de API | Nenhum (aula 4.10) |
+| <a href="/cursos/data/data/m4/lv_cleaning.py" download>lv_cleaning.py</a> | As funções de limpeza que você constrói na aula 4.5 | Use a partir da aula 4.6: `from lv_cleaning import load_clean_data` |
 
 Depois da limpeza (aula 4.5), a base do ERP fica com **333 linhas** e **€ 205.769,80** de receita. A base oficial do SQLite tem 335 linhas e € 209.035,80; a diferença é explicada linha a linha na reconciliação da aula 4.6.
 
@@ -446,13 +446,13 @@ As aulas foram executadas com SciPy 1.18, statsmodels 0.15 e scikit-learn 1.10.
 
 | Arquivo | O que é | Usado em |
 | --- | --- | --- |
-| <a href="/cursodata/data/m5/online_customers.csv" download>online_customers.csv</a> | 2.351 clientes da loja online D2C (jan/2025 a jun/2026), com data de cadastro, canal de aquisição e país | 5.1, 5.3, 5.4, 5.5, 5.8 |
-| <a href="/cursodata/data/m5/online_orders.csv" download>online_orders.csv</a> | 5.519 pedidos desses clientes | 5.1 a 5.5, 5.8 |
-| <a href="/cursodata/data/m5/marketing_spend.csv" download>marketing_spend.csv</a> | Investimento mensal em aquisição por canal | 5.3, 5.4, 5.8 |
-| <a href="/cursodata/data/m5/checkout_ab_test.csv" download>checkout_ab_test.csv</a> | Teste A/B do novo checkout: 15.000 sessões em maio/2026 | 5.6 |
-| <a href="/cursodata/data/m5/forecast_2026.csv" download>forecast_2026.csv</a> | Plano de demanda de jan-jun/2026 em unidades, por produto e mês | 5.7 |
-| <a href="/cursodata/data/m5/payments_sample.csv" download>payments_sample.csv</a> | Um mês de transações com cartão (12.000), com score da regra antifraude e rótulo de fraude confirmada | 5.2, 5.3, 5.5, 5.10, 5.11 |
-| <a href="/cursodata/data/m5/finance_revenue_monthly.csv" download>finance_revenue_monthly.csv</a> | Receita líquida mensal segundo Finance, para reconciliar com o ERP | 5.11 |
+| <a href="/cursos/data/data/m5/online_customers.csv" download>online_customers.csv</a> | 2.351 clientes da loja online D2C (jan/2025 a jun/2026), com data de cadastro, canal de aquisição e país | 5.1, 5.3, 5.4, 5.5, 5.8 |
+| <a href="/cursos/data/data/m5/online_orders.csv" download>online_orders.csv</a> | 5.519 pedidos desses clientes | 5.1 a 5.5, 5.8 |
+| <a href="/cursos/data/data/m5/marketing_spend.csv" download>marketing_spend.csv</a> | Investimento mensal em aquisição por canal | 5.3, 5.4, 5.8 |
+| <a href="/cursos/data/data/m5/checkout_ab_test.csv" download>checkout_ab_test.csv</a> | Teste A/B do novo checkout: 15.000 sessões em maio/2026 | 5.6 |
+| <a href="/cursos/data/data/m5/forecast_2026.csv" download>forecast_2026.csv</a> | Plano de demanda de jan-jun/2026 em unidades, por produto e mês | 5.7 |
+| <a href="/cursos/data/data/m5/payments_sample.csv" download>payments_sample.csv</a> | Um mês de transações com cartão (12.000), com score da regra antifraude e rótulo de fraude confirmada | 5.2, 5.3, 5.5, 5.10, 5.11 |
+| <a href="/cursos/data/data/m5/finance_revenue_monthly.csv" download>finance_revenue_monthly.csv</a> | Receita líquida mensal segundo Finance, para reconciliar com o ERP | 5.11 |
 
 A loja online D2C, o teste A/B e a base de pagamentos são dados **simulados** com regras realistas (sazonalidade, retenção que cai com o tempo, fraude rara e concentrada em alguns sinais), gerados por um script determinístico. Os números das aulas são a saída real do código sobre esses arquivos.
 
@@ -464,7 +464,7 @@ A loja online D2C, o teste A/B e a base de pagamentos são dados **simulados** c
 
 | Arquivo | O que é |
 | --- | --- |
-| <a href="/cursodata/data/setup_p1.sql" download>setup_p1.sql</a> | Cria `bi.fact_forecast`: plano de demanda de jan-jun/2026 por produto e mês (48 linhas, 16.270 unidades) |
+| <a href="/cursos/data/data/setup_p1.sql" download>setup_p1.sql</a> | Cria `bi.fact_forecast`: plano de demanda de jan-jun/2026 por produto e mês (48 linhas, 16.270 unidades) |
 
 A aula 6.5 também usa `lee_valley.sqlite` e `targets_2026_wide.csv`, do Módulo 4, para gerar os gráficos do README.
 
@@ -472,8 +472,8 @@ A aula 6.5 também usa `lee_valley.sqlite` e `targets_2026_wide.csv`, do Módulo
 
 | Arquivo | O que é |
 | --- | --- |
-| <a href="/cursodata/data/m6/p2_transactions.csv" download>p2_transactions.csv</a> | Export bruto de 41.167 transações com cartão da *Liffey Pay* (abr-jun/2026, horário em UTC), com duplicadas, valores faltando, estornos e libras, além do score do fornecedor e do rótulo de fraude |
-| <a href="/cursodata/data/m6/p2_customers.csv" download>p2_customers.csv</a> | 4.000 clientes, com país de residência e data de cadastro |
-| <a href="/cursodata/data/m6/p2_pipeline.py" download>p2_pipeline.py</a> | As funções do pipeline (carga, features sem vazamento, regras e scorecard), usadas na aula 6.7 |
+| <a href="/cursos/data/data/m6/p2_transactions.csv" download>p2_transactions.csv</a> | Export bruto de 41.167 transações com cartão da *Liffey Pay* (abr-jun/2026, horário em UTC), com duplicadas, valores faltando, estornos e libras, além do score do fornecedor e do rótulo de fraude |
+| <a href="/cursos/data/data/m6/p2_customers.csv" download>p2_customers.csv</a> | 4.000 clientes, com país de residência e data de cadastro |
+| <a href="/cursos/data/data/m6/p2_pipeline.py" download>p2_pipeline.py</a> | As funções do pipeline (carga, features sem vazamento, regras e scorecard), usadas na aula 6.7 |
 
 A *Liffey Pay* é fictícia, e os dados são **simulados** por um script determinístico, com três padrões de fraude (invasão de conta, teste de cartão e, só em junho, fraude com gift cards). Para replicar o método em dados públicos maiores, a aula 6.7 mostra como adaptar o pipeline ao **PaySim**, um dataset sintético de cerca de 6,3 milhões de transações disponível no Kaggle.

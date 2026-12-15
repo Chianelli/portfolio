@@ -90,3 +90,5 @@ details.check pre { margin-top: .5rem; }
 img.plot { display: block; max-width: 100%; height: auto; margin: 8px 0 10px; border-radius: 6px; background: #fff; }
 .result.error { border-color: #f3b4b4; background: #fff7f7; }
 .result.error .result-h { color: #b42318; }
+.sync-status { font-size: .78rem; color: rgba(255,255,255,.85); white-space: nowrap; margin-left: auto; }
+.sync-status.bad { color: #fecaca; }

@@ -780,25 +780,70 @@
   function stepSpeak(L, stage) {
     var list = L.data.speaking.sentences, task = L.data.speaking.task;
     var best = {};
-    stage.innerHTML = '<div class="card"><h3>🎙️ Fala</h3>' +
-      (SR ? '<p class="small muted">Toque em 🔊 para ouvir o modelo, depois toque em 🎙️ e leia a frase em voz alta. O site compara o que entendeu com a frase. Meta: 70% ou mais em pelo menos ' + Math.min(4, list.length) + " frases.</p>" :
-        '<p class="tip">Seu navegador não tem reconhecimento de voz. Use o <b>Google Chrome</b> no celular ou computador para a correção automática. Por enquanto: ouça o modelo, repita em voz alta 3 vezes e marque como feito.</p>') +
+    // "type" mode: for places where the student can't speak out loud (remembered per device/profile)
+    var typing = S.settings.speakMode === "type";
+    var modeBar = '<div class="row seg" role="group" aria-label="Como fazer">' +
+      '<button class="btn sm ' + (typing ? "ghost" : "") + '" data-mode="voice">🎙️ Falar</button>' +
+      '<button class="btn sm ' + (typing ? "" : "ghost") + '" data-mode="type">⌨️ Escrever (não posso falar agora)</button></div>';
+    var intro = typing
+      ? '<p class="small muted">Modo escrita: toque em 🔊, ouça a frase e escreva o que ouviu (a frase fica escondida; toque em 👁️ se precisar ver). Meta: 70% ou mais em pelo menos ' + Math.min(4, list.length) + " frases. Quando puder, volte e pratique falando.</p>"
+      : SR ? '<p class="small muted">Toque em 🔊 para ouvir o modelo, depois toque em 🎙️ e leia a frase em voz alta. O site compara o que entendeu com a frase. Meta: 70% ou mais em pelo menos ' + Math.min(4, list.length) + " frases.</p>"
+        : '<p class="tip">Seu navegador não tem reconhecimento de voz. Use o <b>Google Chrome</b> no celular ou computador para a correção automática, ou toque em <b>⌨️ Escrever</b>. Por enquanto: ouça o modelo, repita em voz alta 3 vezes e marque como feito.</p>';
+    stage.innerHTML = '<div class="card"><h3>🎙️ Fala</h3>' + modeBar + intro +
       list.map(function (s, k) {
+        if (typing) return '<div class="speak-item" data-k="' + k + '"><div class="row">' + speakBtn(s) + speakBtn(s, "🐢").replace("data-say", "data-slow data-say") +
+          '<button class="icon-btn peek" title="Ver frase" aria-label="Ver frase">👁️</button><span class="target" hidden>' + esc(s) + '</span></div>' +
+          '<div class="row mt"><input class="txt typed" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Write what you hear..."><button class="btn sm chk">Conferir</button></div>' +
+          '<div class="heard small mt"></div></div>';
         return '<div class="speak-item" data-k="' + k + '"><div class="row">' + speakBtn(s) + (SR ? '<button class="icon-btn mic" title="Falar" aria-label="Falar">🎙️</button>' : "") +
           '<span class="target">' + esc(s) + '</span></div><div class="heard small mt"></div></div>';
       }).join("") +
       '<div class="feedback" id="spk-status" hidden></div></div>' +
-      (task ? '<div class="card"><h3>Tarefa de fala livre</h3><p>' + task + '</p><p class="small muted">Grave com o gravador do celular, ouça e confira: você disse o -s, o artigo, as palavras completas?</p></div>' : "") +
-      '<div class="row">' + (SR ? "" : '<button class="btn" id="selfdone">Repeti todas em voz alta ✓</button>') + '<span id="spk-next"></span></div>';
+      (task ? '<div class="card"><h3>Tarefa de fala livre</h3><p>' + task + '</p><p class="small muted">' +
+        (typing ? "Escreva sua resposta aqui como rascunho. Quando puder falar, leia em voz alta e grave com o celular." : "Grave com o gravador do celular, ouça e confira: você disse o -s, o artigo, as palavras completas?") + "</p>" +
+        (typing ? '<textarea class="txt" id="spk-task" placeholder="Write in English..."></textarea>' : "") + "</div>" : "") +
+      '<div class="row">' + (SR || typing ? "" : '<button class="btn" id="selfdone">Repeti todas em voz alta ✓</button>') + '<span id="spk-next"></span></div>';
+    $all("[data-mode]", stage).forEach(function (b) {
+      b.onclick = function () {
+        var m = b.dataset.mode; if ((m === "type") === typing) return;
+        if (window.speechSynthesis) speechSynthesis.cancel();
+        S.settings.speakMode = m; save(); stepSpeak(L, stage);
+      };
+    });
     var need = Math.min(4, list.length);
     function status() {
       var good = Object.keys(best).filter(function (k) { return best[k] >= 0.7; }).length;
       var s = $("#spk-status");
       s.hidden = false;
       if (good >= need) {
-        s.className = "feedback ok"; s.innerHTML = "✓ Muito bem! " + good + " frases com boa pronúncia.";
+        s.className = "feedback ok"; s.innerHTML = "✓ Muito bem! " + good + (typing ? " frases escritas corretamente." : " frases com boa pronúncia.");
         markStep(L, "speak"); $("#spk-next").innerHTML = nextStepLink(L, "speak");
       } else { s.className = "feedback"; s.innerHTML = good + " de " + need + " frases com 70% ou mais."; }
+    }
+    function showScore(out, target, heardText, label) {
+      var r = lcsMatch(words(target), words(heardText));
+      var shown = target.split(/\s+/).map(function (w, i) { return '<span class="' + (r.hit[i] ? "w-ok" : "w-miss") + '">' + esc(w) + "</span>"; }).join(" ");
+      out.innerHTML = '<div>' + label + ': “' + esc(heardText) + '”</div><div>' + shown + ' <b>' + pct(r.score) + "%</b></div>" +
+        (r.score < 0.7 ? '<div class="muted">' + (typing ? "As palavras sublinhadas estão faltando ou erradas. Ouça de novo (🐢 é mais devagar) e corrija." : "As palavras sublinhadas não foram entendidas. Ouça o modelo e tente de novo, mais devagar.") + "</div>" : "");
+      return r.score;
+    }
+    if (typing) {
+      var draft = LS(L.id).speakTask; if (draft && $("#spk-task")) $("#spk-task").value = draft;
+      if ($("#spk-task")) $("#spk-task").oninput = function () { LS(L.id).speakTask = this.value; save(); };
+      $all(".speak-item", stage).forEach(function (box) {
+        var k = +box.dataset.k, target = list[k], inp = $(".typed", box), out = $(".heard", box);
+        $(".peek", box).onclick = function () { var t = $(".target", box); t.hidden = !t.hidden; };
+        function check() {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          best[k] = Math.max(best[k] || 0, showScore(out, target, inp.value.trim(), "Você escreveu"));
+          if (best[k] >= 0.7) $(".target", box).hidden = false;
+          status();
+        }
+        $(".chk", box).onclick = check;
+        inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); check(); } };
+      });
+      if (LS(L.id).steps.speak) $("#spk-next").innerHTML = nextStepLink(L, "speak");
+      return;
     }
     if (!SR) {
       $("#selfdone").onclick = function () { markStep(L, "speak"); $("#spk-next").innerHTML = nextStepLink(L, "speak"); };
@@ -814,12 +859,9 @@
         rec = listen(function (alts, err) {
           mic.classList.remove("rec"); rec = null;
           if (!alts.length) { fails[k] = (fails[k] || 0) + 1; return noHear(box, k, err); }
-          var tw = words(target), bestR = null, bestAlt = "";
-          alts.forEach(function (a) { var r = lcsMatch(tw, words(a)); if (!bestR || r.score > bestR.score) { bestR = r; bestAlt = a; } });
-          best[k] = Math.max(best[k] || 0, bestR.score);
-          var shown = target.split(/\s+/).map(function (w, i) { return '<span class="' + (bestR.hit[i] ? "w-ok" : "w-miss") + '">' + esc(w) + "</span>"; }).join(" ");
-          out.innerHTML = '<div>Entendi: “' + esc(bestAlt) + '”</div><div>' + shown + ' <b>' + pct(bestR.score) + "%</b></div>" +
-            (bestR.score < 0.7 ? '<div class="muted">As palavras sublinhadas não foram entendidas. Ouça o modelo e tente de novo, mais devagar.</div>' : "");
+          var tw = words(target), bestAlt = "", bestS = -1;
+          alts.forEach(function (a) { var r = lcsMatch(tw, words(a)); if (r.score > bestS) { bestS = r.score; bestAlt = a; } });
+          best[k] = Math.max(best[k] || 0, showScore(out, target, bestAlt, "Entendi"));
           status();
         });
       };

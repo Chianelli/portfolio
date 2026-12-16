@@ -211,3 +211,5 @@ textarea.txt { min-height: 140px; resize: vertical; }
 .feedback mark { background: #fde68a; padding: 0 2px; border-radius: 3px; }
 .sync-status { font-size: .78rem; color: rgba(255,255,255,.85); white-space: nowrap; }
 .sync-status.bad { color: #fecaca; }
+.seg { gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
+.speak-item .typed { flex: 1; min-width: 0; }
